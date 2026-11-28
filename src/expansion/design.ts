@@ -140,7 +140,7 @@ function attr(name: string, value: string, prop = 'property') {
 function qrEscape(value: string) {
   return value.replace(/[\\;,":]/g, (char) => '\\' + char)
 }
-async function qr(payload: string) {
+export async function qr(payload: string) {
   if (new TextEncoder().encode(payload).length > 1200)
     invalid('Use QR content under 1,200 bytes.', 'استخدم محتوى QR بأقل من ١٢٠٠ بايت.')
   const uri = await QR.toDataURL(payload, { errorCorrectionLevel: 'M', width: 420, margin: 4 })

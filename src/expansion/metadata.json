@@ -171,6 +171,25 @@
     "keywords": "PDF pages and layout"
   },
   {
+    "number": 12,
+    "id": "pdf-blank-page-detector",
+    "group": "files",
+    "category": "pdf",
+    "name": [
+      "PDF blank-page detector",
+      "كشف صفحات PDF الفارغة بنيويًا"
+    ],
+    "description": [
+      "Find pages without content streams or annotations.",
+      "اعثر على الصفحات التي لا تضم تدفقات محتوى أو تعليقات."
+    ],
+    "instructions": [
+      "Provide PDF file, then run the tool.",
+      "أدخل ملف PDF، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF pages and layout"
+  },
+  {
     "number": 13,
     "id": "pdf-margin-cropper",
     "group": "files",
@@ -418,6 +437,25 @@
     "keywords": "PDF conversion, forms, and privacy"
   },
   {
+    "number": 32,
+    "id": "pdf-embedded-attachment-extractor",
+    "group": "files",
+    "category": "pdf",
+    "name": [
+      "PDF embedded attachment extractor",
+      "استخراج الملفات المرفقة داخل PDF"
+    ],
+    "description": [
+      "PDF embedded attachment extractor. Work locally with your own inputs.",
+      "استخراج الملفات المرفقة داخل PDF. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PDF file, then run the tool.",
+      "أدخل ملف PDF، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
     "number": 34,
     "id": "pdf-form-filler",
     "group": "files",
@@ -448,6 +486,25 @@
     "description": [
       "PDF form field inspector. Work locally with your own inputs.",
       "فحص حقول نموذج PDF. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PDF file, then run the tool.",
+      "أدخل ملف PDF، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
+    "number": 37,
+    "id": "pdf-annotation-extractor",
+    "group": "files",
+    "category": "pdf",
+    "name": [
+      "PDF annotation extractor",
+      "استخراج محتويات التعليقات من PDF"
+    ],
+    "description": [
+      "PDF annotation extractor. Work locally with your own inputs.",
+      "استخراج محتويات التعليقات من PDF. استخدم مدخلاتك محليًا."
     ],
     "instructions": [
       "Provide PDF file, then run the tool.",
@@ -490,6 +547,25 @@
     "instructions": [
       "Provide PDF file, then run the tool.",
       "أدخل ملف PDF، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
+    "number": 41,
+    "id": "pdf-link-editor",
+    "group": "files",
+    "category": "pdf",
+    "name": [
+      "PDF link editor",
+      "تحرير رابط خارجي داخل PDF"
+    ],
+    "description": [
+      "PDF link editor. Work locally with your own inputs.",
+      "تحرير رابط خارجي داخل PDF. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PDF file, Page number, Link index on that page, and New URL, then run the tool.",
+      "أدخل ملف PDF ورقم الصفحة وترتيب الرابط في الصفحة والرابط الجديد، ثم شغّل الأداة."
     ],
     "keywords": "PDF conversion, forms, and privacy"
   },
@@ -2014,6 +2090,25 @@
     "keywords": "File management and archives"
   },
   {
+    "number": 202,
+    "id": "archive-extractor-for-zip-tar-and-gzip",
+    "group": "files",
+    "category": "general",
+    "name": [
+      "Archive extractor for ZIP, TAR, and GZIP",
+      "فك ZIP وUSTAR وGZIP محليًا"
+    ],
+    "description": [
+      "Archive extractor for ZIP, TAR, and GZIP. Work locally with your own inputs.",
+      "فك ZIP وUSTAR وGZIP محليًا. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide ZIP, TAR, TAR.GZ, TGZ or GZIP, then run the tool.",
+      "أدخل ملف ZIP أو TAR أو TAR.GZ أو TGZ أو GZIP، ثم شغّل الأداة."
+    ],
+    "keywords": "File management and archives"
+  },
+  {
     "number": 203,
     "id": "archive-contents-viewer",
     "group": "files",
@@ -2025,6 +2120,25 @@
     "description": [
       "Archive contents viewer. Work locally with your own inputs.",
       "استعراض محتويات أرشيف ZIP. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide ZIP file, then run the tool.",
+      "أدخل ملف ZIP، ثم شغّل الأداة."
+    ],
+    "keywords": "File management and archives"
+  },
+  {
+    "number": 204,
+    "id": "archive-integrity-checker",
+    "group": "files",
+    "category": "general",
+    "name": [
+      "Archive integrity checker",
+      "التحقق من سلامة ملفات ZIP باستخدام CRC32"
+    ],
+    "description": [
+      "Archive integrity checker. Work locally with your own inputs.",
+      "التحقق من سلامة ملفات ZIP باستخدام CRC32. استخدم مدخلاتك محليًا."
     ],
     "instructions": [
       "Provide ZIP file, then run the tool.",
@@ -2147,6 +2261,25 @@
     "keywords": "File management and archives"
   },
   {
+    "number": 211,
+    "id": "folder-manifest-generator",
+    "group": "files",
+    "category": "general",
+    "name": [
+      "Folder manifest generator",
+      "إنشاء قائمة ملفات مجلد وأحجامها"
+    ],
+    "description": [
+      "Folder manifest generator. Work locally with your own inputs.",
+      "إنشاء قائمة ملفات مجلد وأحجامها. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Choose a folder, then run the tool.",
+      "أدخل اختر مجلدًا، ثم شغّل الأداة."
+    ],
+    "keywords": "File management and archives"
+  },
+  {
     "number": 212,
     "id": "folder-manifest-comparison",
     "group": "files",
@@ -2223,6 +2356,25 @@
     "keywords": "File management and archives"
   },
   {
+    "number": 216,
+    "id": "file-part-reassembler",
+    "group": "files",
+    "category": "general",
+    "name": [
+      "File part reassembler",
+      "إعادة تجميع أجزاء ملف بالترتيب"
+    ],
+    "description": [
+      "File part reassembler. Work locally with your own inputs.",
+      "إعادة تجميع أجزاء ملف بالترتيب. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Files, then run the tool.",
+      "أدخل الملفات، ثم شغّل الأداة."
+    ],
+    "keywords": "File management and archives"
+  },
+  {
     "number": 217,
     "id": "file-timestamp-inventory",
     "group": "files",
@@ -2295,6 +2447,25 @@
     "instructions": [
       "Provide Filename, then run the tool.",
       "أدخل اسم الملف، ثم شغّل الأداة."
+    ],
+    "keywords": "File management and archives"
+  },
+  {
+    "number": 222,
+    "id": "mime-type-lookup-by-extension",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "MIME type lookup by extension",
+      "البحث عن أنواع MIME لامتداد ملف"
+    ],
+    "description": [
+      "MIME type lookup by extension. Work locally with your own inputs.",
+      "البحث عن أنواع MIME لامتداد ملف. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide File extension, then run the tool.",
+      "أدخل امتداد الملف، ثم شغّل الأداة."
     ],
     "keywords": "File management and archives"
   },
@@ -3724,6 +3895,25 @@
     "keywords": "Languages and scripts"
   },
   {
+    "number": 318,
+    "id": "translation-memory-tmx-viewer",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "Translation memory TMX viewer",
+      "استعراض وحدات ذاكرة الترجمة TMX"
+    ],
+    "description": [
+      "Translation memory TMX viewer. Work locally with your own inputs.",
+      "استعراض وحدات ذاكرة الترجمة TMX. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input, then run the tool.",
+      "أدخل ألصق المدخل، ثم شغّل الأداة."
+    ],
+    "keywords": "Languages and scripts"
+  },
+  {
     "number": 320,
     "id": "localization-key-coverage-checker",
     "group": "text",
@@ -3857,6 +4047,25 @@
     "keywords": "Structured data"
   },
   {
+    "number": 329,
+    "id": "json-schema-validator",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "JSON Schema validator",
+      "التحقق من JSON وفق مخطط JSON"
+    ],
+    "description": [
+      "JSON Schema validator. Work locally with your own inputs.",
+      "التحقق من JSON وفق مخطط JSON. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide JSON input and JSON input, then run the tool.",
+      "أدخل مدخل JSON ومدخل JSON، ثم شغّل الأداة."
+    ],
+    "keywords": "Structured data"
+  },
+  {
     "number": 330,
     "id": "json-schema-generator-from-sample-data",
     "group": "data",
@@ -3944,6 +4153,25 @@
     "description": [
       "JSON object merger. Work locally with your own inputs.",
       "دمج كائنات JSON. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide JSON input and JSON input, then run the tool.",
+      "أدخل مدخل JSON ومدخل JSON، ثم شغّل الأداة."
+    ],
+    "keywords": "Structured data"
+  },
+  {
+    "number": 335,
+    "id": "json-patch-previewer",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "JSON Patch previewer",
+      "معاينة تطبيق رقعة JSON"
+    ],
+    "description": [
+      "JSON Patch previewer. Work locally with your own inputs.",
+      "معاينة تطبيق رقعة JSON. استخدم مدخلاتك محليًا."
     ],
     "instructions": [
       "Provide JSON input and JSON input, then run the tool.",
@@ -4047,6 +4275,25 @@
     "keywords": "Structured data"
   },
   {
+    "number": 341,
+    "id": "json-to-xml-converter",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "JSON to XML converter",
+      "تحويل JSON إلى XML منظم"
+    ],
+    "description": [
+      "JSON to XML converter. Work locally with your own inputs.",
+      "تحويل JSON إلى XML منظم. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide JSON input, then run the tool.",
+      "أدخل مدخل JSON، ثم شغّل الأداة."
+    ],
+    "keywords": "Structured data"
+  },
+  {
     "number": 342,
     "id": "json-to-yaml-converter",
     "group": "data",
@@ -4123,6 +4370,25 @@
     "keywords": "Structured data"
   },
   {
+    "number": 346,
+    "id": "xpath-query-runner",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "XPath query runner",
+      "تنفيذ استعلام XPath على XML"
+    ],
+    "description": [
+      "XPath query runner. Work locally with your own inputs.",
+      "تنفيذ استعلام XPath على XML. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input and XPath expression, then run the tool.",
+      "أدخل ألصق المدخل وتعبير XPath، ثم شغّل الأداة."
+    ],
+    "keywords": "Structured data"
+  },
+  {
     "number": 347,
     "id": "yaml-formatter-and-validator",
     "group": "data",
@@ -4157,6 +4423,25 @@
     "instructions": [
       "Provide Text input, then run the tool.",
       "أدخل النص المدخل، ثم شغّل الأداة."
+    ],
+    "keywords": "Structured data"
+  },
+  {
+    "number": 349,
+    "id": "ini-file-editor",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "INI file editor",
+      "تحرير قيمة في ملف INI"
+    ],
+    "description": [
+      "INI file editor. Work locally with your own inputs.",
+      "تحرير قيمة في ملف INI. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input, Section, Key, and Value, then run the tool.",
+      "أدخل ألصق المدخل والقسم والمفتاح والقيمة، ثم شغّل الأداة."
     ],
     "keywords": "Structured data"
   },
@@ -4522,6 +4807,25 @@
     "keywords": "Spreadsheets and tabular data"
   },
   {
+    "number": 372,
+    "id": "spreadsheet-formula-reference-checker",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "Spreadsheet formula reference checker",
+      "فحص مراجع الخلايا في صيغ الجداول"
+    ],
+    "description": [
+      "Spreadsheet formula reference checker. Work locally with your own inputs.",
+      "فحص مراجع الخلايا في صيغ الجداول. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input, then run the tool.",
+      "أدخل ألصق المدخل، ثم شغّل الأداة."
+    ],
+    "keywords": "Spreadsheets and tabular data"
+  },
+  {
     "number": 373,
     "id": "spreadsheet-date-serial-converter",
     "group": "data",
@@ -4807,6 +5111,44 @@
     "keywords": "Web development"
   },
   {
+    "number": 389,
+    "id": "markdown-to-html-renderer",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "Markdown to HTML renderer",
+      "تحويل Markdown إلى HTML آمن قابل للنسخ"
+    ],
+    "description": [
+      "Markdown to HTML renderer. Work locally with your own inputs.",
+      "تحويل Markdown إلى HTML آمن قابل للنسخ. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input, then run the tool.",
+      "أدخل ألصق المدخل، ثم شغّل الأداة."
+    ],
+    "keywords": "Web development"
+  },
+  {
+    "number": 390,
+    "id": "html-to-markdown-converter",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "HTML to Markdown converter",
+      "تحويل HTML إلى Markdown"
+    ],
+    "description": [
+      "HTML to Markdown converter. Work locally with your own inputs.",
+      "تحويل HTML إلى Markdown. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input, then run the tool.",
+      "أدخل ألصق المدخل، ثم شغّل الأداة."
+    ],
+    "keywords": "Web development"
+  },
+  {
     "number": 391,
     "id": "markdown-table-formatter",
     "group": "web",
@@ -4864,6 +5206,82 @@
     "keywords": "Web development"
   },
   {
+    "number": 394,
+    "id": "css-selector-tester",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "CSS selector tester",
+      "اختبار محدّد CSS على HTML ملصق"
+    ],
+    "description": [
+      "CSS selector tester. Work locally with your own inputs.",
+      "اختبار محدّد CSS على HTML ملصق. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input and CSS selector, then run the tool.",
+      "أدخل ألصق المدخل ومحدّد CSS، ثم شغّل الأداة."
+    ],
+    "keywords": "Web development"
+  },
+  {
+    "number": 395,
+    "id": "css-specificity-calculator",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "CSS specificity calculator",
+      "حساب خصوصية محدّد CSS"
+    ],
+    "description": [
+      "CSS specificity calculator. Work locally with your own inputs.",
+      "حساب خصوصية محدّد CSS. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Single selector, then run the tool.",
+      "أدخل محدّد واحد، ثم شغّل الأداة."
+    ],
+    "keywords": "Web development"
+  },
+  {
+    "number": 396,
+    "id": "css-variable-editor",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "CSS variable editor",
+      "تعديل قيمة متغيّر CSS"
+    ],
+    "description": [
+      "CSS variable editor. Work locally with your own inputs.",
+      "تعديل قيمة متغيّر CSS. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input, Custom property, and Replacement value, then run the tool.",
+      "أدخل ألصق المدخل واسم الخاصية والقيمة البديلة، ثم شغّل الأداة."
+    ],
+    "keywords": "Web development"
+  },
+  {
+    "number": 397,
+    "id": "css-unit-conversion-previewer",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "CSS unit conversion previewer",
+      "تحويل px وrem وem وvw وفق المقاسات المدخلة"
+    ],
+    "description": [
+      "CSS unit conversion previewer. Work locally with your own inputs.",
+      "تحويل px وrem وem وvw وفق المقاسات المدخلة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Source value, Source unit, Root font size (px), and Element font size (px) and the remaining fields, then run the tool.",
+      "أدخل القيمة الأصلية والوحدة الأصلية وحجم الخط الجذري بالبكسل وحجم خط العنصر بالبكسل والحقول المتبقية، ثم شغّل الأداة."
+    ],
+    "keywords": "Web development"
+  },
+  {
     "number": 398,
     "id": "css-grid-layout-generator",
     "group": "web",
@@ -4898,6 +5316,25 @@
     "instructions": [
       "Provide Direction, Justify content, and Gap (px), then run the tool.",
       "أدخل الاتجاه ومحاذاة المحتوى والفجوة (بكسل)، ثم شغّل الأداة."
+    ],
+    "keywords": "Web development"
+  },
+  {
+    "number": 400,
+    "id": "css-media-query-previewer",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "CSS media query previewer",
+      "معاينة استعلامات عرض منفذ CSS"
+    ],
+    "description": [
+      "CSS media query previewer. Work locally with your own inputs.",
+      "معاينة استعلامات عرض منفذ CSS. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Media query (min/max-width in px) and Viewport width (px), then run the tool.",
+      "أدخل استعلام الوسائط (min/max-width بالبكسل) وعرض المنفذ (بكسل)، ثم شغّل الأداة."
     ],
     "keywords": "Web development"
   },
@@ -5016,6 +5453,25 @@
     "keywords": "Programming utilities"
   },
   {
+    "number": 409,
+    "id": "ulid-generator-and-inspector",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "ULID generator and inspector",
+      "إنشاء ULID وفحص طابعه الزمني"
+    ],
+    "description": [
+      "ULID generator and inspector. Work locally with your own inputs.",
+      "إنشاء ULID وفحص طابعه الزمني. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide ULID (blank to generate), then run the tool.",
+      "أدخل معرّف ULID (فارغ للإنشاء)، ثم شغّل الأداة."
+    ],
+    "keywords": "Programming utilities"
+  },
+  {
     "number": 410,
     "id": "random-bytes-generator",
     "group": "privacy",
@@ -5069,6 +5525,44 @@
     "instructions": [
       "Provide Text input, then run the tool.",
       "أدخل النص المدخل، ثم شغّل الأداة."
+    ],
+    "keywords": "Programming utilities"
+  },
+  {
+    "number": 413,
+    "id": "glob-pattern-tester",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "Glob pattern tester",
+      "اختبار أنماط glob لمسارات الملفات"
+    ],
+    "description": [
+      "Glob pattern tester. Work locally with your own inputs.",
+      "اختبار أنماط glob لمسارات الملفات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Glob pattern and Paste input, then run the tool.",
+      "أدخل نمط glob وألصق المدخل، ثم شغّل الأداة."
+    ],
+    "keywords": "Programming utilities"
+  },
+  {
+    "number": 414,
+    "id": "cron-expression-parser-and-schedule-previewer",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "Cron expression parser and schedule previewer",
+      "معاينة مواعيد تنفيذ تعبير Cron"
+    ],
+    "description": [
+      "Cron expression parser and schedule previewer. Work locally with your own inputs.",
+      "معاينة مواعيد تنفيذ تعبير Cron. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Cron expression, Start instant (ISO UTC), Time zone (IANA), and Show next, then run the tool.",
+      "أدخل تعبير Cron ووقت البداية بصيغة ISO UTC والمنطقة الزمنية (IANA) والمواعيد التالية، ثم شغّل الأداة."
     ],
     "keywords": "Programming utilities"
   },
@@ -5187,6 +5681,82 @@
     "keywords": "Programming utilities"
   },
   {
+    "number": 421,
+    "id": "sql-formatter",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "SQL formatter",
+      "تنسيق استعلام SQL"
+    ],
+    "description": [
+      "SQL formatter. Work locally with your own inputs.",
+      "تنسيق استعلام SQL. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input and Dialect, then run the tool.",
+      "أدخل ألصق المدخل ولهجة SQL، ثم شغّل الأداة."
+    ],
+    "keywords": "Programming utilities"
+  },
+  {
+    "number": 422,
+    "id": "sql-to-markdown-table-renderer",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "SQL to Markdown table renderer",
+      "تحويل نتائج SQL الجدولية إلى Markdown"
+    ],
+    "description": [
+      "SQL to Markdown table renderer. Work locally with your own inputs.",
+      "تحويل نتائج SQL الجدولية إلى Markdown. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input, then run the tool.",
+      "أدخل ألصق المدخل، ثم شغّل الأداة."
+    ],
+    "keywords": "Programming utilities"
+  },
+  {
+    "number": 424,
+    "id": "unified-patch-generator-and-applier",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "Unified patch generator and applier",
+      "إنشاء رقعة موحّدة للنص أو تطبيقها"
+    ],
+    "description": [
+      "Unified patch generator and applier. Work locally with your own inputs.",
+      "إنشاء رقعة موحّدة للنص أو تطبيقها. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input, Paste input, and Action, then run the tool.",
+      "أدخل ألصق المدخل وألصق المدخل والإجراء، ثم شغّل الأداة."
+    ],
+    "keywords": "Programming utilities"
+  },
+  {
+    "number": 425,
+    "id": "git-ignore-rule-tester",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "Git ignore rule tester",
+      "اختبار قواعد gitignore"
+    ],
+    "description": [
+      "Git ignore rule tester. Work locally with your own inputs.",
+      "اختبار قواعد gitignore. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input and Paste input, then run the tool.",
+      "أدخل ألصق المدخل وألصق المدخل، ثم شغّل الأداة."
+    ],
+    "keywords": "Programming utilities"
+  },
+  {
     "number": 426,
     "id": "http-request-builder",
     "group": "data",
@@ -5206,6 +5776,44 @@
     "keywords": "APIs and logs"
   },
   {
+    "number": 427,
+    "id": "curl-to-fetch-converter",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "cURL to Fetch converter",
+      "تحويل أمر cURL إلى Fetch"
+    ],
+    "description": [
+      "cURL to Fetch converter. Work locally with your own inputs.",
+      "تحويل أمر cURL إلى Fetch. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input, then run the tool.",
+      "أدخل ألصق المدخل، ثم شغّل الأداة."
+    ],
+    "keywords": "APIs and logs"
+  },
+  {
+    "number": 428,
+    "id": "fetch-to-curl-converter",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "Fetch to cURL converter",
+      "تحويل خيارات Fetch إلى أمر cURL"
+    ],
+    "description": [
+      "Fetch to cURL converter. Work locally with your own inputs.",
+      "تحويل خيارات Fetch إلى أمر cURL. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Target URL and JSON input, then run the tool.",
+      "أدخل عنوان الهدف ومدخل JSON، ثم شغّل الأداة."
+    ],
+    "keywords": "APIs and logs"
+  },
+  {
     "number": 429,
     "id": "http-header-formatter",
     "group": "data",
@@ -5221,6 +5829,25 @@
     "instructions": [
       "Provide Text input, then run the tool.",
       "أدخل النص المدخل، ثم شغّل الأداة."
+    ],
+    "keywords": "APIs and logs"
+  },
+  {
+    "number": 430,
+    "id": "http-status-code-lookup",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "HTTP status code lookup",
+      "معرفة عبارة حالة HTTP"
+    ],
+    "description": [
+      "HTTP status code lookup. Work locally with your own inputs.",
+      "معرفة عبارة حالة HTTP. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Status code, then run the tool.",
+      "أدخل رمز الحالة، ثم شغّل الأداة."
     ],
     "keywords": "APIs and logs"
   },
@@ -5259,6 +5886,44 @@
     "instructions": [
       "Provide Media type and Charset (optional), then run the tool.",
       "أدخل نوع الوسائط وترميز المحارف (اختياري)، ثم شغّل الأداة."
+    ],
+    "keywords": "APIs and logs"
+  },
+  {
+    "number": 433,
+    "id": "accept-header-parser",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "Accept header parser",
+      "تحليل أنواع الوسائط وأولويتها في Accept"
+    ],
+    "description": [
+      "Accept header parser. Work locally with your own inputs.",
+      "تحليل أنواع الوسائط وأولويتها في Accept. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Accept header value, then run the tool.",
+      "أدخل قيمة رأس Accept، ثم شغّل الأداة."
+    ],
+    "keywords": "APIs and logs"
+  },
+  {
+    "number": 434,
+    "id": "cors-configuration-previewer",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "CORS configuration previewer",
+      "معاينة سياسة CORS لطلب بسيط"
+    ],
+    "description": [
+      "CORS configuration previewer. Work locally with your own inputs.",
+      "معاينة سياسة CORS لطلب بسيط. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Request origin, Access-Control-Allow-Origin header, Credentials mode, and Allow-Credentials header, then run the tool.",
+      "أدخل أصل الطلب ورأس Access-Control-Allow-Origin ووضع بيانات الاعتماد ورأس Allow-Credentials، ثم شغّل الأداة."
     ],
     "keywords": "APIs and logs"
   },
@@ -5316,6 +5981,139 @@
     "instructions": [
       "Provide Text input, then run the tool.",
       "أدخل النص المدخل، ثم شغّل الأداة."
+    ],
+    "keywords": "APIs and logs"
+  },
+  {
+    "number": 438,
+    "id": "jwt-signature-validator-with-a-supplied-key",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "JWT signature validator with a supplied key",
+      "التحقق من توقيع JWT ‏HS256 بمفتاح محلي"
+    ],
+    "description": [
+      "JWT signature validator with a supplied key. Work locally with your own inputs.",
+      "التحقق من توقيع JWT ‏HS256 بمفتاح محلي. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input and Shared key (UTF-8), then run the tool.",
+      "أدخل ألصق المدخل والمفتاح المشترك (UTF-8)، ثم شغّل الأداة."
+    ],
+    "keywords": "APIs and logs"
+  },
+  {
+    "number": 439,
+    "id": "openapi-specification-viewer",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "OpenAPI specification viewer",
+      "استعراض عمليات OpenAPI من JSON"
+    ],
+    "description": [
+      "OpenAPI specification viewer. Work locally with your own inputs.",
+      "استعراض عمليات OpenAPI من JSON. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide JSON input, then run the tool.",
+      "أدخل مدخل JSON، ثم شغّل الأداة."
+    ],
+    "keywords": "APIs and logs"
+  },
+  {
+    "number": 440,
+    "id": "openapi-operation-comparison",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "OpenAPI operation comparison",
+      "مقارنة مسارات عمليات OpenAPI"
+    ],
+    "description": [
+      "OpenAPI operation comparison. Work locally with your own inputs.",
+      "مقارنة مسارات عمليات OpenAPI. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide JSON input and JSON input, then run the tool.",
+      "أدخل مدخل JSON ومدخل JSON، ثم شغّل الأداة."
+    ],
+    "keywords": "APIs and logs"
+  },
+  {
+    "number": 441,
+    "id": "graphql-query-formatter",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "GraphQL query formatter",
+      "تنسيق استعلام GraphQL"
+    ],
+    "description": [
+      "GraphQL query formatter. Work locally with your own inputs.",
+      "تنسيق استعلام GraphQL. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input, then run the tool.",
+      "أدخل ألصق المدخل، ثم شغّل الأداة."
+    ],
+    "keywords": "APIs and logs"
+  },
+  {
+    "number": 442,
+    "id": "graphql-operation-validator-against-a-supplied-schema",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "GraphQL operation validator against a supplied schema",
+      "التحقق من استعلام GraphQL مقابل مخطط مدخل"
+    ],
+    "description": [
+      "GraphQL operation validator against a supplied schema. Work locally with your own inputs.",
+      "التحقق من استعلام GraphQL مقابل مخطط مدخل. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide GraphQL schema (SDL) and Operation, then run the tool.",
+      "أدخل مخطط GraphQL (SDL) والعملية، ثم شغّل الأداة."
+    ],
+    "keywords": "APIs and logs"
+  },
+  {
+    "number": 443,
+    "id": "har-request-waterfall-viewer",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "HAR request waterfall viewer",
+      "عرض مخطط توقيت طلبات HAR"
+    ],
+    "description": [
+      "HAR request waterfall viewer. Work locally with your own inputs.",
+      "عرض مخطط توقيت طلبات HAR. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide JSON input, then run the tool.",
+      "أدخل مدخل JSON، ثم شغّل الأداة."
+    ],
+    "keywords": "APIs and logs"
+  },
+  {
+    "number": 444,
+    "id": "network-capture-har-sensitive-data-scrubber",
+    "group": "developer",
+    "category": "developer",
+    "name": [
+      "Network capture HAR sensitive-data scrubber",
+      "تنقية بيانات HAR بإبقاء التوقيت وحالة الطلب فقط"
+    ],
+    "description": [
+      "Network capture HAR sensitive-data scrubber. Work locally with your own inputs.",
+      "تنقية بيانات HAR بإبقاء التوقيت وحالة الطلب فقط. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide JSON input, then run the tool.",
+      "أدخل مدخل JSON، ثم شغّل الأداة."
     ],
     "keywords": "APIs and logs"
   },
@@ -5453,6 +6251,25 @@
     "keywords": "Networking and URLs"
   },
   {
+    "number": 454,
+    "id": "cidr-block-merger",
+    "group": "developer",
+    "category": "networking",
+    "name": [
+      "CIDR block merger",
+      "دمج نطاقات CIDR المتجاورة والمتداخلة"
+    ],
+    "description": [
+      "CIDR block merger. Work locally with your own inputs.",
+      "دمج نطاقات CIDR المتجاورة والمتداخلة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste input, then run the tool.",
+      "أدخل ألصق المدخل، ثم شغّل الأداة."
+    ],
+    "keywords": "Networking and URLs"
+  },
+  {
     "number": 455,
     "id": "cidr-membership-checker",
     "group": "data",
@@ -5544,6 +6361,63 @@
     "instructions": [
       "Provide IP address, then run the tool.",
       "أدخل عنوان IP، ثم شغّل الأداة."
+    ],
+    "keywords": "Networking and URLs"
+  },
+  {
+    "number": 463,
+    "id": "spf-syntax-inspector",
+    "group": "developer",
+    "category": "networking",
+    "name": [
+      "SPF syntax inspector",
+      "فحص ترميز سجل SPF وحدود آلياته الأساسية"
+    ],
+    "description": [
+      "SPF syntax inspector. Work locally with your own inputs.",
+      "فحص ترميز سجل SPF وحدود آلياته الأساسية. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide SPF record, then run the tool.",
+      "أدخل سجل SPF، ثم شغّل الأداة."
+    ],
+    "keywords": "Networking and URLs"
+  },
+  {
+    "number": 464,
+    "id": "dmarc-record-builder",
+    "group": "developer",
+    "category": "networking",
+    "name": [
+      "DMARC record builder",
+      "إنشاء سجل سياسة DMARC"
+    ],
+    "description": [
+      "DMARC record builder. Work locally with your own inputs.",
+      "إنشاء سجل سياسة DMARC. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Policy, Aggregate reporting email (optional), and Percent of messages, then run the tool.",
+      "أدخل السياسة وبريد التقارير المجمّعة (اختياري) والنسبة المئوية للرسائل، ثم شغّل الأداة."
+    ],
+    "keywords": "Networking and URLs"
+  },
+  {
+    "number": 465,
+    "id": "dkim-public-record-viewer",
+    "group": "developer",
+    "category": "networking",
+    "name": [
+      "DKIM public record viewer",
+      "عرض حقول سجل DKIM العام"
+    ],
+    "description": [
+      "DKIM public record viewer. Work locally with your own inputs.",
+      "عرض حقول سجل DKIM العام. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide DKIM TXT record, then run the tool.",
+      "أدخل سجل TXT لـDKIM، ثم شغّل الأداة."
     ],
     "keywords": "Networking and URLs"
   },
@@ -6479,6 +7353,25 @@
     "keywords": "Vector graphics and typography"
   },
   {
+    "number": 552,
+    "id": "qr-code-scanner-from-camera-or-image",
+    "group": "codes",
+    "category": "general",
+    "name": [
+      "QR code scanner from camera or image",
+      "قراءة رمز QR من صورة"
+    ],
+    "description": [
+      "Scan a QR code from a local JPEG or PNG image.",
+      "اقرأ رمز QR من صورة JPEG أو PNG محلية."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG image, then run the tool.",
+      "أدخل صورة PNG أو JPEG، ثم شغّل الأداة."
+    ],
+    "keywords": "QR codes, barcodes, and labels"
+  },
+  {
     "number": 553,
     "id": "wi-fi-qr-code-generator",
     "group": "design",
@@ -6513,6 +7406,25 @@
     "instructions": [
       "Provide Name, Telephone, and Email, then run the tool.",
       "أدخل الاسم والهاتف والبريد الإلكتروني، ثم شغّل الأداة."
+    ],
+    "keywords": "QR codes, barcodes, and labels"
+  },
+  {
+    "number": 555,
+    "id": "calendar-event-qr-code-generator",
+    "group": "codes",
+    "category": "general",
+    "name": [
+      "Calendar event QR code generator",
+      "إنشاء رمز QR لموعد تقويم"
+    ],
+    "description": [
+      "Calendar event QR code generator. Work locally with your own inputs.",
+      "إنشاء رمز QR لموعد تقويم. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Event name, Start with ISO UTC offset, End with ISO UTC offset, and Event UID, then run the tool.",
+      "أدخل اسم الموعد ووقت البدء بإزاحة UTC ووقت الانتهاء بإزاحة UTC ومعرّف الموعد، ثم شغّل الأداة."
     ],
     "keywords": "QR codes, barcodes, and labels"
   },
@@ -6574,6 +7486,25 @@
     "keywords": "QR codes, barcodes, and labels"
   },
   {
+    "number": 559,
+    "id": "batch-qr-code-generator-from-csv",
+    "group": "codes",
+    "category": "general",
+    "name": [
+      "Batch QR code generator from CSV",
+      "إنشاء حزمة رموز QR من جدول CSV"
+    ],
+    "description": [
+      "Batch QR code generator from CSV. Work locally with your own inputs.",
+      "إنشاء حزمة رموز QR من جدول CSV. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with name,payload headers, then run the tool.",
+      "أدخل CSV يضم رأسَي name,payload، ثم شغّل الأداة."
+    ],
+    "keywords": "QR codes, barcodes, and labels"
+  },
+  {
     "number": 560,
     "id": "qr-code-print-size-calculator",
     "group": "design",
@@ -6589,6 +7520,25 @@
     "instructions": [
       "Provide Payload and Printed module pitch (mm), then run the tool.",
       "أدخل المحتوى وطول وحدة الرمز في الطباعة (ملم)، ثم شغّل الأداة."
+    ],
+    "keywords": "QR codes, barcodes, and labels"
+  },
+  {
+    "number": 561,
+    "id": "qr-code-damage-tolerance-previewer",
+    "group": "codes",
+    "category": "general",
+    "name": [
+      "QR code damage tolerance previewer",
+      "معاينة قابلية قراءة رمز QR بعد حجب الوسط"
+    ],
+    "description": [
+      "QR code damage tolerance previewer. Work locally with your own inputs.",
+      "معاينة قابلية قراءة رمز QR بعد حجب الوسط. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide QR payload, QR error correction, and Center patch width in modules (0 for none), then run the tool.",
+      "أدخل محتوى QR وتصحيح أخطاء QR وعرض حجب الوسط بالوحدات (٠ يعني عدم الحجب)، ثم شغّل الأداة."
     ],
     "keywords": "QR codes, barcodes, and labels"
   },
@@ -6745,6 +7695,44 @@
     "keywords": "QR codes, barcodes, and labels"
   },
   {
+    "number": 570,
+    "id": "barcode-scanner-from-an-image",
+    "group": "codes",
+    "category": "general",
+    "name": [
+      "Barcode scanner from an image",
+      "قراءة الباركود من صورة"
+    ],
+    "description": [
+      "Barcode scanner from an image. Work locally with your own inputs.",
+      "قراءة الباركود من صورة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG image, then run the tool.",
+      "أدخل صورة PNG أو JPEG، ثم شغّل الأداة."
+    ],
+    "keywords": "QR codes, barcodes, and labels"
+  },
+  {
+    "number": 571,
+    "id": "gs1-barcode-field-parser",
+    "group": "codes",
+    "category": "general",
+    "name": [
+      "GS1 barcode field parser",
+      "تحليل حقول GS1 من ترميز الأقواس"
+    ],
+    "description": [
+      "GS1 barcode field parser. Work locally with your own inputs.",
+      "تحليل حقول GS1 من ترميز الأقواس. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide GS1 using (AI) syntax, then run the tool.",
+      "أدخل GS1 بصيغة (المعرّف)، ثم شغّل الأداة."
+    ],
+    "keywords": "QR codes, barcodes, and labels"
+  },
+  {
     "number": 572,
     "id": "barcode-check-digit-calculator",
     "group": "design",
@@ -6760,6 +7748,25 @@
     "instructions": [
       "Provide GTIN digits without check digit (7, 11, 12 or 13 digits), then run the tool.",
       "أدخل أرقام GTIN دون رقم التحقق (٧ أو ١١ أو ١٢ أو ١٣ رقمًا)، ثم شغّل الأداة."
+    ],
+    "keywords": "QR codes, barcodes, and labels"
+  },
+  {
+    "number": 573,
+    "id": "barcode-label-sheet-layout-editor",
+    "group": "codes",
+    "category": "general",
+    "name": [
+      "Barcode label sheet layout editor",
+      "إنشاء ورقة ملصقات باركود Code 128"
+    ],
+    "description": [
+      "Barcode label sheet layout editor. Work locally with your own inputs.",
+      "إنشاء ورقة ملصقات باركود Code 128. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Payloads, one per line and Columns, then run the tool.",
+      "أدخل محتوى واحد لكل سطر والأعمدة، ثم شغّل الأداة."
     ],
     "keywords": "QR codes, barcodes, and labels"
   },
@@ -8683,6 +9690,44 @@
     "keywords": "Business administration and sales"
   },
   {
+    "number": 684,
+    "id": "recurring-invoice-schedule-builder",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Recurring invoice schedule builder",
+      "إنشاء جدول تواريخ فواتير متكررة"
+    ],
+    "description": [
+      "Recurring invoice schedule builder. Work locally with your own inputs.",
+      "إنشاء جدول تواريخ فواتير متكررة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide First invoice date, Months between invoices, and Invoice count, then run the tool.",
+      "أدخل تاريخ أول فاتورة والأشهر بين الفواتير وعدد الفواتير، ثم شغّل الأداة."
+    ],
+    "keywords": "Business administration and sales"
+  },
+  {
+    "number": 685,
+    "id": "invoice-due-date-and-aging-summary",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Invoice due date and aging summary",
+      "تلخيص أعمار أرصدة الفواتير حسب تاريخ الاستحقاق"
+    ],
+    "description": [
+      "Invoice due date and aging summary. Work locally with your own inputs.",
+      "تلخيص أعمار أرصدة الفواتير حسب تاريخ الاستحقاق. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide As of date and Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل التاريخ المرجعي وصفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Business administration and sales"
+  },
+  {
     "number": 686,
     "id": "sales-tax-and-vat-calculator-with-entered-rates",
     "group": "applied",
@@ -8892,6 +9937,63 @@
     "keywords": "Business administration and sales"
   },
   {
+    "number": 697,
+    "id": "supplier-quote-comparison-table",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Supplier quote comparison table",
+      "مقارنة عروض الموردين"
+    ],
+    "description": [
+      "Supplier quote comparison table. Work locally with your own inputs.",
+      "مقارنة عروض الموردين. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by | and Units to order, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة | والوحدات المطلوبة، ثم شغّل الأداة."
+    ],
+    "keywords": "Business administration and sales"
+  },
+  {
+    "number": 698,
+    "id": "product-sku-rule-generator",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Product SKU rule generator",
+      "إنشاء معرّفات SKU للمنتجات"
+    ],
+    "description": [
+      "Product SKU rule generator. Work locally with your own inputs.",
+      "إنشاء معرّفات SKU للمنتجات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Prefix, One item per line, and Starting number, then run the tool.",
+      "أدخل البادئة وعنصر واحد لكل سطر ورقم البداية، ثم شغّل الأداة."
+    ],
+    "keywords": "Business administration and sales"
+  },
+  {
+    "number": 699,
+    "id": "price-tier-table-generator",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Price tier table generator",
+      "إنشاء جدول أسعار لكميات متدرجة"
+    ],
+    "description": [
+      "Price tier table generator. Work locally with your own inputs.",
+      "إنشاء جدول أسعار لكميات متدرجة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Base unit price and Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل سعر الوحدة الأساسي وصفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Business administration and sales"
+  },
+  {
     "number": 700,
     "id": "payroll-hours-and-gross-pay-calculator",
     "group": "applied",
@@ -8909,6 +10011,63 @@
       "أدخل الساعات العادية وساعات العمل الإضافي وأجر الساعة ومعامل العمل الإضافي، ثم شغّل الأداة."
     ],
     "keywords": "Business administration and sales"
+  },
+  {
+    "number": 701,
+    "id": "monthly-budget-planner",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Monthly budget planner",
+      "تخطيط ميزانية شهرية"
+    ],
+    "description": [
+      "Monthly budget planner. Work locally with your own inputs.",
+      "تخطيط ميزانية شهرية. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Month income and Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل دخل الشهر وصفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Personal finance and budgeting"
+  },
+  {
+    "number": 702,
+    "id": "expense-category-tracker",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Expense category tracker",
+      "جمع نفقات كل فئة ومتابعتها"
+    ],
+    "description": [
+      "Expense category tracker. Work locally with your own inputs.",
+      "جمع نفقات كل فئة ومتابعتها. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Personal finance and budgeting"
+  },
+  {
+    "number": 703,
+    "id": "shared-expense-settlement-calculator",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Shared expense settlement calculator",
+      "حساب تسوية المصروفات المشتركة بالتساوي"
+    ],
+    "description": [
+      "Shared expense settlement calculator. Work locally with your own inputs.",
+      "حساب تسوية المصروفات المشتركة بالتساوي. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Personal finance and budgeting"
   },
   {
     "number": 704,
@@ -8983,6 +10142,25 @@
     "instructions": [
       "Provide Principal, Annual interest rate (%), and Term in months, then run the tool.",
       "أدخل المبلغ الأصلي والفائدة السنوية (٪) والمدة بالأشهر، ثم شغّل الأداة."
+    ],
+    "keywords": "Personal finance and budgeting"
+  },
+  {
+    "number": 708,
+    "id": "loan-amortization-table-exporter",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Loan amortization table exporter",
+      "تصدير جدول استهلاك قرض إلى CSV"
+    ],
+    "description": [
+      "Loan amortization table exporter. Work locally with your own inputs.",
+      "تصدير جدول استهلاك قرض إلى CSV. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Principal, Annual interest (%), and Term (months), then run the tool.",
+      "أدخل المبلغ الأصلي والفائدة السنوية (٪) والمدة (أشهر)، ثم شغّل الأداة."
     ],
     "keywords": "Personal finance and budgeting"
   },
@@ -9097,6 +10275,25 @@
     "instructions": [
       "Provide Outstanding balance and Credit limit, then run the tool.",
       "أدخل الرصيد المستحق والحد الائتماني، ثم شغّل الأداة."
+    ],
+    "keywords": "Personal finance and budgeting"
+  },
+  {
+    "number": 715,
+    "id": "debt-repayment-timeline-planner",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Debt repayment timeline planner",
+      "تقدير مدة سداد دين بقسط شهري ثابت"
+    ],
+    "description": [
+      "Debt repayment timeline planner. Work locally with your own inputs.",
+      "تقدير مدة سداد دين بقسط شهري ثابت. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Outstanding balance, Annual interest (%), and Fixed monthly payment, then run the tool.",
+      "أدخل الرصيد المستحق والفائدة السنوية (٪) والقسط الشهري الثابت، ثم شغّل الأداة."
     ],
     "keywords": "Personal finance and budgeting"
   },
@@ -9595,6 +10792,44 @@
     "keywords": "E-commerce and marketing"
   },
   {
+    "number": 743,
+    "id": "product-option-combination-generator",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Product option combination generator",
+      "إنشاء جميع تركيبات خيارات منتج"
+    ],
+    "description": [
+      "Product option combination generator. Work locally with your own inputs.",
+      "إنشاء جميع تركيبات خيارات منتج. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "E-commerce and marketing"
+  },
+  {
+    "number": 744,
+    "id": "product-variant-csv-template-builder",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Product variant CSV template builder",
+      "إنشاء نموذج CSV لخيارات المنتج"
+    ],
+    "description": [
+      "Product variant CSV template builder. Work locally with your own inputs.",
+      "إنشاء نموذج CSV لخيارات المنتج. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Product handle, Option name, and One item per line, then run the tool.",
+      "أدخل المعرّف المختصر للمنتج واسم الخيار وعنصر واحد لكل سطر، ثم شغّل الأداة."
+    ],
+    "keywords": "E-commerce and marketing"
+  },
+  {
     "number": 745,
     "id": "bundle-price-calculator",
     "group": "applied",
@@ -9614,6 +10849,25 @@
     "keywords": "E-commerce and marketing"
   },
   {
+    "number": 746,
+    "id": "coupon-code-batch-generator",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Coupon code batch generator",
+      "إنشاء دفعة رموز خصم فريدة"
+    ],
+    "description": [
+      "Coupon code batch generator. Work locally with your own inputs.",
+      "إنشاء دفعة رموز خصم فريدة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Code prefix, Code count, and Random suffix length, then run the tool.",
+      "أدخل بادئة الرمز وعدد الرموز وطول اللاحقة العشوائية، ثم شغّل الأداة."
+    ],
+    "keywords": "E-commerce and marketing"
+  },
+  {
     "number": 747,
     "id": "subscription-billing-interval-comparison",
     "group": "applied",
@@ -9629,6 +10883,25 @@
     "instructions": [
       "Provide Plan A fee, Plan A period (months), Plan B fee, and Plan B period (months), then run the tool.",
       "أدخل رسم الخطة أ وفترة الخطة أ بالأشهر ورسم الخطة ب وفترة الخطة ب بالأشهر، ثم شغّل الأداة."
+    ],
+    "keywords": "E-commerce and marketing"
+  },
+  {
+    "number": 748,
+    "id": "retail-markdown-schedule-planner",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Retail markdown schedule planner",
+      "تخطيط تخفيضات سعرية متتالية حسب التواريخ"
+    ],
+    "description": [
+      "Retail markdown schedule planner. Work locally with your own inputs.",
+      "تخطيط تخفيضات سعرية متتالية حسب التواريخ. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Starting price and Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل السعر الابتدائي وصفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
     ],
     "keywords": "E-commerce and marketing"
   },
@@ -9728,6 +11001,234 @@
     "keywords": "Education and studying"
   },
   {
+    "number": 755,
+    "id": "flashcard-deck-editor-and-reviewer",
+    "group": "planning",
+    "category": "education",
+    "name": [
+      "Flashcard deck editor and reviewer",
+      "إنشاء بطاقات مراجعة قابلة للتعديل والمذاكرة"
+    ],
+    "description": [
+      "Flashcard deck editor and reviewer. Work locally with your own inputs.",
+      "إنشاء بطاقات مراجعة قابلة للتعديل والمذاكرة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 758,
+    "id": "practice-quiz-generator-from-a-question-bank",
+    "group": "planning",
+    "category": "education",
+    "name": [
+      "Practice quiz generator from a question bank",
+      "إنشاء اختبار تدريبي عشوائي من بنك أسئلة"
+    ],
+    "description": [
+      "Practice quiz generator from a question bank. Work locally with your own inputs.",
+      "إنشاء اختبار تدريبي عشوائي من بنك أسئلة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, Questions, and Shuffle seed, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة | والأسئلة وبذرة الخلط، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 759,
+    "id": "multiple-choice-answer-sheet-maker",
+    "group": "planning",
+    "category": "education",
+    "name": [
+      "Multiple-choice answer sheet maker",
+      "إنشاء ورقة إجابة للاختيار من متعدد"
+    ],
+    "description": [
+      "Build a print-ready multiple-choice answer sheet from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Number of questions and Choices per question, then run the tool.",
+      "أدخل عدد الأسئلة وخيارات كل سؤال، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 760,
+    "id": "quiz-result-grader",
+    "group": "planning",
+    "category": "education",
+    "name": [
+      "Quiz result grader",
+      "تصحيح نتيجة اختبار قصير"
+    ],
+    "description": [
+      "Quiz result grader. Work locally with your own inputs.",
+      "تصحيح نتيجة اختبار قصير. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Correct answers separated by commas and Submitted answers, then run the tool.",
+      "أدخل الإجابات الصحيحة مفصولة بفواصل والإجابات المقدّمة، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 761,
+    "id": "question-bank-topic-and-difficulty-filter",
+    "group": "planning",
+    "category": "education",
+    "name": [
+      "Question bank topic and difficulty filter",
+      "تصفية بنك الأسئلة حسب الموضوع والصعوبة"
+    ],
+    "description": [
+      "Question bank topic and difficulty filter. Work locally with your own inputs.",
+      "تصفية بنك الأسئلة حسب الموضوع والصعوبة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, Topic, and Difficulty, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة | والموضوع والصعوبة، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 762,
+    "id": "classroom-seating-chart-maker",
+    "group": "planning",
+    "category": "education",
+    "name": [
+      "Classroom seating chart maker",
+      "إنشاء مخطط جلوس للفصل"
+    ],
+    "description": [
+      "Build a print-ready classroom seating chart from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide One item per line and Desks per row, then run the tool.",
+      "أدخل عنصر واحد لكل سطر والمقاعد لكل صف، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 763,
+    "id": "multiplication-table-practice",
+    "group": "planning",
+    "category": "education",
+    "name": [
+      "Multiplication table practice",
+      "إنشاء تدريب على جدول الضرب"
+    ],
+    "description": [
+      "Multiplication table practice. Work locally with your own inputs.",
+      "إنشاء تدريب على جدول الضرب. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Times table and Number of questions, then run the tool.",
+      "أدخل جدول ضرب الرقم وعدد المسائل، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 764,
+    "id": "arithmetic-worksheet-maker",
+    "group": "planning",
+    "category": "education",
+    "name": [
+      "Arithmetic worksheet maker",
+      "إنشاء ورقة عمليات حسابية"
+    ],
+    "description": [
+      "Build a print-ready arithmetic worksheet from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Problem count, Largest operand, Operation, and Seed, then run the tool.",
+      "أدخل عدد المسائل وأكبر مُعامل والعملية وبذرة التوليد، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 765,
+    "id": "vocabulary-matching-worksheet-creator",
+    "group": "planning",
+    "category": "education",
+    "name": [
+      "Vocabulary matching worksheet creator",
+      "إنشاء تدريب مطابقة مفردات"
+    ],
+    "description": [
+      "Build a print-ready vocabulary matching worksheet from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by | and Shuffle seed, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة | وبذرة الخلط، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 766,
+    "id": "fill-in-the-blank-exercise-maker",
+    "group": "planning",
+    "category": "education",
+    "name": [
+      "Fill-in-the-blank exercise maker",
+      "إنشاء تدريب ملء الفراغات"
+    ],
+    "description": [
+      "Fill-in-the-blank exercise maker. Work locally with your own inputs.",
+      "إنشاء تدريب ملء الفراغات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Mark hidden words with {braces}, then run the tool.",
+      "أدخل حدّد الكلمات المخفية بين {قوسين}، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 771,
+    "id": "lecture-note-template-builder",
+    "group": "planning",
+    "category": "education",
+    "name": [
+      "Lecture note template builder",
+      "إنشاء قالب تدوين ملاحظات محاضرة"
+    ],
+    "description": [
+      "Build a print-ready lecture notes from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Document title, Name, and Row count, then run the tool.",
+      "أدخل عنوان المستند والاسم وعدد الصفوف، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 772,
+    "id": "study-topic-progress-tracker",
+    "group": "planning",
+    "category": "education",
+    "name": [
+      "Study topic progress tracker",
+      "متابعة التقدم في مواضيع الدراسة"
+    ],
+    "description": [
+      "Study topic progress tracker. Work locally with your own inputs.",
+      "متابعة التقدم في مواضيع الدراسة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Topic | current score (0–100) per line and Mastery threshold (%), then run the tool.",
+      "أدخل الموضوع | النتيجة الحالية (٠–١٠٠) بكل سطر وحد الإتقان (٪)، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
     "number": 773,
     "id": "rubric-score-calculator",
     "group": "applied",
@@ -9743,6 +11244,44 @@
     "instructions": [
       "Provide Points earned, points possible (one pair per line), then run the tool.",
       "أدخل النقاط المكتسبة والممكنة (زوج لكل سطر)، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 774,
+    "id": "school-timetable-builder",
+    "group": "planning",
+    "category": "education",
+    "name": [
+      "School timetable builder",
+      "إنشاء جدول دروس أسبوعي"
+    ],
+    "description": [
+      "Build a print-ready school timetable from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 775,
+    "id": "grade-distribution-chart-maker",
+    "group": "planning",
+    "category": "education",
+    "name": [
+      "Grade distribution chart maker",
+      "إنشاء مخطط توزيع الدرجات"
+    ],
+    "description": [
+      "Grade distribution chart maker. Work locally with your own inputs.",
+      "إنشاء مخطط توزيع الدرجات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Grades (0–100), comma separated, then run the tool.",
+      "أدخل الدرجات (٠–١٠٠) مفصولة بفواصل، ثم شغّل الأداة."
     ],
     "keywords": "Education and studying"
   },
@@ -10773,6 +12312,63 @@
     "keywords": "Travel and geography"
   },
   {
+    "number": 849,
+    "id": "travel-itinerary-printable-builder",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Travel itinerary printable builder",
+      "إنشاء جدول رحلة قابل للطباعة"
+    ],
+    "description": [
+      "Build a print-ready travel itinerary from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Document title and Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل عنوان المستند وصفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Travel and geography"
+  },
+  {
+    "number": 852,
+    "id": "grocery-list-aisle-organizer",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Grocery list aisle organizer",
+      "ترتيب قائمة المشتريات حسب أقسام المتجر"
+    ],
+    "description": [
+      "Grocery list aisle organizer. Work locally with your own inputs.",
+      "ترتيب قائمة المشتريات حسب أقسام المتجر. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
+    "number": 853,
+    "id": "laundry-load-label-maker",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Laundry load label maker",
+      "إنشاء بطاقة غسيل"
+    ],
+    "description": [
+      "Build a print-ready laundry load label from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Document title, Cycle and temperature, and Drying instruction, then run the tool.",
+      "أدخل عنوان المستند والدورة والحرارة وتعليمات التجفيف، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
     "number": 854,
     "id": "laundry-detergent-ratio-calculator",
     "group": "applied",
@@ -10792,6 +12388,25 @@
     "keywords": "Home and everyday"
   },
   {
+    "number": 856,
+    "id": "clothing-measurement-chart-builder",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Clothing measurement chart builder",
+      "إنشاء جدول قياسات الملابس"
+    ],
+    "description": [
+      "Build a print-ready clothing measurement chart from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Document title and Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل عنوان المستند وصفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
     "number": 857,
     "id": "ring-circumference-sizing-calculator",
     "group": "applied",
@@ -10807,6 +12422,82 @@
     "instructions": [
       "Provide Inner circumference (mm), then run the tool.",
       "أدخل المحيط الداخلي بالملليمتر، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
+    "number": 858,
+    "id": "furniture-fit-and-clearance-checker",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Furniture fit and clearance checker",
+      "التحقق من ملاءمة الأثاث وترك مساحة خلوص"
+    ],
+    "description": [
+      "Furniture fit and clearance checker. Work locally with your own inputs.",
+      "التحقق من ملاءمة الأثاث وترك مساحة خلوص. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Furniture width, depth, height and Opening width, depth, height in same units, then run the tool.",
+      "أدخل عرض وعمق وارتفاع الأثاث وعرض وعمق وارتفاع الفراغ بالوحدة نفسها، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
+    "number": 859,
+    "id": "household-chore-rotation-planner",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Household chore rotation planner",
+      "توزيع المهام المنزلية بالتناوب"
+    ],
+    "description": [
+      "Household chore rotation planner. Work locally with your own inputs.",
+      "توزيع المهام المنزلية بالتناوب. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide One item per line, One item per line, and Weeks, then run the tool.",
+      "أدخل عنصر واحد لكل سطر وعنصر واحد لكل سطر والأسابيع، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
+    "number": 860,
+    "id": "household-item-inventory-sheet-generator",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Household item inventory sheet generator",
+      "إنشاء ورقة جرد أغراض المنزل"
+    ],
+    "description": [
+      "Build a print-ready household inventory from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
+    "number": 861,
+    "id": "moving-box-contents-index",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Moving box contents index",
+      "فهرسة محتويات صناديق النقل"
+    ],
+    "description": [
+      "Moving box contents index. Work locally with your own inputs.",
+      "فهرسة محتويات صناديق النقل. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
     ],
     "keywords": "Home and everyday"
   },
@@ -10845,6 +12536,25 @@
     "instructions": [
       "Provide Power (W), Hours used per day, Days of use, and Price per kWh, then run the tool.",
       "أدخل القدرة بالواط وساعات التشغيل يوميًا وأيام التشغيل وسعر الكيلوواط ساعة، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
+    "number": 864,
+    "id": "water-bill-estimate-with-entered-tier-rates",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Water bill estimate with entered tier rates",
+      "تقدير فاتورة المياه بالتعرفة الشرائحية المدخلة"
+    ],
+    "description": [
+      "Water bill estimate with entered tier rates. Work locally with your own inputs.",
+      "تقدير فاتورة المياه بالتعرفة الشرائحية المدخلة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Water used, Rows separated by new lines and cells by |, and Fixed fee, then run the tool.",
+      "أدخل المياه المستخدمة وصفوف تفصلها أسطر وخلايا تفصلها علامة | والرسوم الثابتة، ثم شغّل الأداة."
     ],
     "keywords": "Home and everyday"
   },
@@ -10925,6 +12635,82 @@
     "keywords": "Home and everyday"
   },
   {
+    "number": 871,
+    "id": "pet-care-routine-checklist-builder",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Pet care routine checklist builder",
+      "إنشاء قائمة روتين للعناية بالحيوانات الأليفة"
+    ],
+    "description": [
+      "Build a print-ready pet care routine from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Name and Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل الاسم وصفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
+    "number": 872,
+    "id": "recipe-filter-by-ingredients-to-exclude",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Recipe filter by ingredients to exclude",
+      "تصفية وصفات بإقصاء مكونات معيّنة"
+    ],
+    "description": [
+      "Recipe filter by ingredients to exclude. Work locally with your own inputs.",
+      "تصفية وصفات بإقصاء مكونات معيّنة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by | and One item per line, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة | وعنصر واحد لكل سطر، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
+    "number": 873,
+    "id": "gift-exchange-draw-tool",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Gift exchange draw tool",
+      "إجراء قرعة تبادل هدايا دون اختيار النفس"
+    ],
+    "description": [
+      "Gift exchange draw tool. Work locally with your own inputs.",
+      "إجراء قرعة تبادل هدايا دون اختيار النفس. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide One item per line and Shuffle seed, then run the tool.",
+      "أدخل عنصر واحد لكل سطر وبذرة الخلط، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
+    "number": 874,
+    "id": "decision-wheel-spinner-from-custom-options",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Decision wheel spinner from custom options",
+      "اختيار عنصر عشوائي بعجلة خيارات"
+    ],
+    "description": [
+      "Decision wheel spinner from custom options. Work locally with your own inputs.",
+      "اختيار عنصر عشوائي بعجلة خيارات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide One item per line, then run the tool.",
+      "أدخل عنصر واحد لكل سطر، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
     "number": 876,
     "id": "recipe-serving-scaler",
     "group": "applied",
@@ -10982,6 +12768,25 @@
     "keywords": "Cooking and nutrition math"
   },
   {
+    "number": 879,
+    "id": "recipe-ingredient-list-combiner",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Recipe ingredient list combiner",
+      "جمع كميات المكونات من عدة وصفات"
+    ],
+    "description": [
+      "Recipe ingredient list combiner. Work locally with your own inputs.",
+      "جمع كميات المكونات من عدة وصفات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Cooking and nutrition math"
+  },
+  {
     "number": 880,
     "id": "recipe-cost-calculator",
     "group": "applied",
@@ -11016,6 +12821,25 @@
     "instructions": [
       "Provide Label nutrient amount per serving, Label serving mass (g), and New serving mass (g), then run the tool.",
       "أدخل كمية العنصر الغذائي في الحصة المدرجة وكتلة الحصة المدرجة (غ) وكتلة الحصة الجديدة (غ)، ثم شغّل الأداة."
+    ],
+    "keywords": "Cooking and nutrition math"
+  },
+  {
+    "number": 882,
+    "id": "recipe-nutrition-total-from-entered-label-values",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Recipe nutrition total from entered label values",
+      "حساب مجموع القيم الغذائية من ملصقات المكونات"
+    ],
+    "description": [
+      "Recipe nutrition total from entered label values. Work locally with your own inputs.",
+      "حساب مجموع القيم الغذائية من ملصقات المكونات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by | and Recipe servings, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة | وحصص الوصفة، ثم شغّل الأداة."
     ],
     "keywords": "Cooking and nutrition math"
   },
@@ -11229,6 +13053,63 @@
     "keywords": "Cooking and nutrition math"
   },
   {
+    "number": 894,
+    "id": "water-hardness-unit-converter",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Water hardness unit converter",
+      "تحويل وحدات صلابة المياه"
+    ],
+    "description": [
+      "Water hardness unit converter. Work locally with your own inputs.",
+      "تحويل وحدات صلابة المياه. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Milligrams per litre as CaCO₃, then run the tool.",
+      "أدخل ملغم لكل لتر محسوبة على CaCO₃، ثم شغّل الأداة."
+    ],
+    "keywords": "Cooking and nutrition math"
+  },
+  {
+    "number": 895,
+    "id": "cooking-time-task-scheduler",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Cooking time task scheduler",
+      "حساب أوقات بدء مهام الطبخ لتكتمل معًا"
+    ],
+    "description": [
+      "Cooking time task scheduler. Work locally with your own inputs.",
+      "حساب أوقات بدء مهام الطبخ لتكتمل معًا. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Serve at (HH:MM) and Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل موعد التقديم (HH:MM) وصفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Cooking and nutrition math"
+  },
+  {
+    "number": 896,
+    "id": "conventional-and-convection-oven-setting-converter",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Conventional and convection oven setting converter",
+      "تقدير درجة الفرن التقليدي والحمل الحراري"
+    ],
+    "description": [
+      "Conventional and convection oven setting converter. Work locally with your own inputs.",
+      "تقدير درجة الفرن التقليدي والحمل الحراري. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Temperature (°C), Your recipe or oven offset (°C), and Direction, then run the tool.",
+      "أدخل درجة الحرارة (°م) وفرق الحرارة من الوصفة أو الفرن (°م) والاتجاه، ثم شغّل الأداة."
+    ],
+    "keywords": "Cooking and nutrition math"
+  },
+  {
     "number": 897,
     "id": "meal-prep-container-count-calculator",
     "group": "applied",
@@ -11263,6 +13144,25 @@
     "instructions": [
       "Provide Food label, Frozen on, and User-specified days to use by, then run the tool.",
       "أدخل اسم الطعام وتاريخ التجميد وأيام الاستخدام التي يحددها المستخدم، ثم شغّل الأداة."
+    ],
+    "keywords": "Cooking and nutrition math"
+  },
+  {
+    "number": 900,
+    "id": "weekly-meal-plan-layout-generator",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Weekly meal plan layout generator",
+      "إنشاء جدول وجبات أسبوعي"
+    ],
+    "description": [
+      "Build a print-ready weekly meal plan from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
     ],
     "keywords": "Cooking and nutrition math"
   },
@@ -11533,6 +13433,196 @@
     "keywords": "Fitness and sports tracking"
   },
   {
+    "number": 916,
+    "id": "barbell-plate-loading-calculator",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Barbell plate loading calculator",
+      "حساب ألواح الأثقال لكل جانب"
+    ],
+    "description": [
+      "Barbell plate loading calculator. Work locally with your own inputs.",
+      "حساب ألواح الأثقال لكل جانب. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Target total weight, Bar weight, and Available plate weights (one pair per entry), then run the tool.",
+      "أدخل الوزن الإجمالي المطلوب ووزن القضيب وأوزان الألواح المتاحة (زوج واحد لكل قيمة)، ثم شغّل الأداة."
+    ],
+    "keywords": "Fitness and sports tracking"
+  },
+  {
+    "number": 920,
+    "id": "round-robin-fixture-generator",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Round-robin fixture generator",
+      "إنشاء جدول مباريات الدوري من دور واحد"
+    ],
+    "description": [
+      "Round-robin fixture generator. Work locally with your own inputs.",
+      "إنشاء جدول مباريات الدوري من دور واحد. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide One item per line, then run the tool.",
+      "أدخل عنصر واحد لكل سطر، ثم شغّل الأداة."
+    ],
+    "keywords": "Fitness and sports tracking"
+  },
+  {
+    "number": 921,
+    "id": "single-elimination-tournament-bracket-maker",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Single-elimination tournament bracket maker",
+      "إنشاء قرعة بطولة خروج المغلوب"
+    ],
+    "description": [
+      "Single-elimination tournament bracket maker. Work locally with your own inputs.",
+      "إنشاء قرعة بطولة خروج المغلوب. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide One item per line, then run the tool.",
+      "أدخل عنصر واحد لكل سطر، ثم شغّل الأداة."
+    ],
+    "keywords": "Fitness and sports tracking"
+  },
+  {
+    "number": 924,
+    "id": "sports-team-attendance-sheet",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Sports team attendance sheet",
+      "إنشاء سجل حضور فريق رياضي"
+    ],
+    "description": [
+      "Build a print-ready team attendance sheet from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide One item per line and Session date, then run the tool.",
+      "أدخل عنصر واحد لكل سطر وتاريخ الجلسة، ثم شغّل الأداة."
+    ],
+    "keywords": "Fitness and sports tracking"
+  },
+  {
+    "number": 925,
+    "id": "personal-best-record-tracker",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Personal best record tracker",
+      "استخراج أفضل رقم شخصي من سجل محاولات"
+    ],
+    "description": [
+      "Personal best record tracker. Work locally with your own inputs.",
+      "استخراج أفضل رقم شخصي من سجل محاولات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by | and Better score, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة | والنتيجة الأفضل، ثم شغّل الأداة."
+    ],
+    "keywords": "Fitness and sports tracking"
+  },
+  {
+    "number": 926,
+    "id": "task-checklist-builder",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Task checklist builder",
+      "إنشاء قائمة مهام"
+    ],
+    "description": [
+      "Build a print-ready task checklist from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Document title and One item per line, then run the tool.",
+      "أدخل عنوان المستند وعنصر واحد لكل سطر، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 927,
+    "id": "stakeholder-responsibility-matrix-builder",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Stakeholder responsibility matrix builder",
+      "إنشاء مصفوفة مسؤوليات أصحاب المصلحة"
+    ],
+    "description": [
+      "Build a print-ready responsibility matrix from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 929,
+    "id": "project-milestone-timeline-builder",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Project milestone timeline builder",
+      "إنشاء جدول مراحل مشروع بالترتيب الزمني"
+    ],
+    "description": [
+      "Project milestone timeline builder. Work locally with your own inputs.",
+      "إنشاء جدول مراحل مشروع بالترتيب الزمني. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 933,
+    "id": "eisenhower-priority-matrix",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Eisenhower priority matrix",
+      "تصنيف المهام في مصفوفة أيزنهاور"
+    ],
+    "description": [
+      "Eisenhower priority matrix. Work locally with your own inputs.",
+      "تصنيف المهام في مصفوفة أيزنهاور. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 934,
+    "id": "weighted-decision-matrix",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Weighted decision matrix",
+      "إنشاء مصفوفة قرار بأوزان"
+    ],
+    "description": [
+      "Weighted decision matrix. Work locally with your own inputs.",
+      "إنشاء مصفوفة قرار بأوزان. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Weights, comma-separated and Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل الأوزان مفصولة بفواصل وصفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
     "number": 935,
     "id": "rice-prioritization-calculator",
     "group": "applied",
@@ -11548,6 +13638,101 @@
     "instructions": [
       "Provide Reach, Impact score, Confidence (%), and Effort (person-months), then run the tool.",
       "أدخل الوصول ودرجة الأثر والثقة (٪) والجهد (أشهر عمل)، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 936,
+    "id": "daily-time-block-planner",
+    "group": "planning",
+    "category": "general",
+    "name": [
+      "Daily time-block planner",
+      "إنشاء مخطط فترات يومية"
+    ],
+    "description": [
+      "Build a print-ready daily time-block plan from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 938,
+    "id": "meeting-agenda-builder",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Meeting agenda builder",
+      "إنشاء جدول أعمال اجتماع"
+    ],
+    "description": [
+      "Build a print-ready meeting agenda from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Document title and Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل عنوان المستند وصفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 939,
+    "id": "meeting-minutes-formatter",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Meeting minutes formatter",
+      "تنسيق محضر اجتماع"
+    ],
+    "description": [
+      "Build a print-ready meeting minutes from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Document title, Decisions, and Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل عنوان المستند والقرارات وصفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 942,
+    "id": "room-booking-conflict-checker",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Room booking conflict checker",
+      "كشف تعارض حجوزات غرف الاجتماعات"
+    ],
+    "description": [
+      "Room booking conflict checker. Work locally with your own inputs.",
+      "كشف تعارض حجوزات غرف الاجتماعات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 943,
+    "id": "focus-time-report-from-logged-sessions",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Focus time report from logged sessions",
+      "حساب زمن التركيز من سجل الجلسات"
+    ],
+    "description": [
+      "Focus time report from logged sessions. Work locally with your own inputs.",
+      "حساب زمن التركيز من سجل الجلسات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
     ],
     "keywords": "Productivity and planning"
   },
@@ -11666,6 +13851,63 @@
     "keywords": "Documents and printable forms"
   },
   {
+    "number": 955,
+    "id": "business-card-print-sheet-generator",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Business card print sheet generator",
+      "إنشاء ورقة بطاقات أعمال"
+    ],
+    "description": [
+      "Build a print-ready business card sheet from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Name, Role and company, Contact, and Copies, then run the tool.",
+      "أدخل الاسم والدور والمؤسسة والتواصل والنسخ، ثم شغّل الأداة."
+    ],
+    "keywords": "Documents and printable forms"
+  },
+  {
+    "number": 956,
+    "id": "address-label-sheet-generator",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Address label sheet generator",
+      "إنشاء ورقة ملصقات عناوين"
+    ],
+    "description": [
+      "Build a print-ready address labels from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Documents and printable forms"
+  },
+  {
+    "number": 957,
+    "id": "envelope-address-layout-builder",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Envelope address layout builder",
+      "إنشاء تنسيق عنوان الظرف"
+    ],
+    "description": [
+      "Build a print-ready envelope address layout from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Return address and Recipient address, then run the tool.",
+      "أدخل عنوان المرسل وعنوان المرسل إليه، ثم شغّل الأداة."
+    ],
+    "keywords": "Documents and printable forms"
+  },
+  {
     "number": 958,
     "id": "attendance-sign-in-sheet-generator",
     "group": "design",
@@ -11704,6 +13946,44 @@
     "keywords": "Documents and printable forms"
   },
   {
+    "number": 960,
+    "id": "meeting-name-placard-generator",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Meeting name placard generator",
+      "إنشاء بطاقات أسماء للاجتماع"
+    ],
+    "description": [
+      "Build a print-ready meeting name placards from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide One item per line, then run the tool.",
+      "أدخل عنصر واحد لكل سطر، ثم شغّل الأداة."
+    ],
+    "keywords": "Documents and printable forms"
+  },
+  {
+    "number": 961,
+    "id": "event-ticket-layout-builder",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Event ticket layout builder",
+      "إنشاء تذكرة حضور فعالية"
+    ],
+    "description": [
+      "Build a print-ready event ticket from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Document title, Name, Event date, and Ticket ID, then run the tool.",
+      "أدخل عنوان المستند والاسم وتاريخ الفعالية ومعرّف التذكرة، ثم شغّل الأداة."
+    ],
+    "keywords": "Documents and printable forms"
+  },
+  {
     "number": 962,
     "id": "award-certificate-maker",
     "group": "design",
@@ -11738,6 +14018,82 @@
     "instructions": [
       "Provide Organization, Name, Amount and currency, and Received date, then run the tool.",
       "أدخل المؤسسة والاسم والمبلغ والعملة وتاريخ الاستلام، ثم شغّل الأداة."
+    ],
+    "keywords": "Documents and printable forms"
+  },
+  {
+    "number": 964,
+    "id": "expense-claim-form-generator",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Expense claim form generator",
+      "إنشاء نموذج مطالبة مصروفات"
+    ],
+    "description": [
+      "Build a print-ready expense claim from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Name, Rows separated by new lines and cells by |, and Currency, then run the tool.",
+      "أدخل الاسم وصفوف تفصلها أسطر وخلايا تفصلها علامة | والعملة، ثم شغّل الأداة."
+    ],
+    "keywords": "Documents and printable forms"
+  },
+  {
+    "number": 965,
+    "id": "time-off-request-form-builder",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Time-off request form builder",
+      "إنشاء نموذج طلب إجازة"
+    ],
+    "description": [
+      "Build a print-ready time-off request from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Name, First day, Last day, and Reason or type, then run the tool.",
+      "أدخل الاسم وأول يوم وآخر يوم والسبب أو النوع، ثم شغّل الأداة."
+    ],
+    "keywords": "Documents and printable forms"
+  },
+  {
+    "number": 966,
+    "id": "feedback-survey-form-editor",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Feedback survey form editor",
+      "إنشاء نموذج استبيان للتقييم"
+    ],
+    "description": [
+      "Build a print-ready feedback survey from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Document title and One item per line, then run the tool.",
+      "أدخل عنوان المستند وعنصر واحد لكل سطر، ثم شغّل الأداة."
+    ],
+    "keywords": "Documents and printable forms"
+  },
+  {
+    "number": 967,
+    "id": "equipment-checkout-form-generator",
+    "group": "planning",
+    "category": "business",
+    "name": [
+      "Equipment checkout form generator",
+      "إنشاء نموذج تسليم واستلام معدات"
+    ],
+    "description": [
+      "Build a print-ready equipment checkout from your details.",
+      "أنشئ مستندًا قابلاً للطباعة من بياناتك."
+    ],
+    "instructions": [
+      "Provide Name and Rows separated by new lines and cells by |, then run the tool.",
+      "أدخل الاسم وصفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
     ],
     "keywords": "Documents and printable forms"
   },

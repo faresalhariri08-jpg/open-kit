@@ -1,4 +1,4 @@
-import { gzipSync, unzipSync, zipSync, type Zippable } from 'fflate'
+import { Gunzip, Unzlib, gzipSync, unzipSync, zipSync, type Zippable } from 'fflate'
 import {
   PDFArray,
   PDFBool,
@@ -9,6 +9,8 @@ import {
   PDFName,
   PDFNumber,
   PDFRef,
+  PDFRawStream,
+  decodePDFRawStream,
   PDFString,
   PDFTextField,
   StandardFonts,
@@ -1237,5 +1239,431 @@ operations.push(
       )
     },
     verify: verifyPdf((doc) => doc.getPageCount() === 3 && doc.getTitle() === 'Example PDF'),
+  },
+)
+
+const archiveLimit = 32 * 1024 * 1024
+
+function safeRegularPath(raw: string) {
+  const normalized = raw.replaceAll('\\', '/')
+  if (normalized.startsWith('/') || /^[A-Za-z]:/.test(normalized) || normalized.split('/').includes('..')) {
+    invalid('Archive contains a path outside its folder.', 'يحتوي الأرشيف على مسار يتجاوز مجلده.')
+  }
+  return archiveItem(normalized)
+}
+
+function zipFiles(data: Uint8Array) {
+  let declaredBytes = 0
+  let count = 0
+  const content = unzipSync(data, {
+    filter: (item) => {
+      declaredBytes += item.originalSize
+      if (++count > 500 || declaredBytes > archiveLimit) {
+        invalid('Archive expansion exceeds 500 entries or 32 MiB.', 'يتجاوز الأرشيف ٥٠٠ بند أو ٣٢ ميبيبايت.')
+      }
+      safeRegularPath(item.name)
+      return !item.name.endsWith('/')
+    },
+  })
+  const output: Record<string, Uint8Array> = Object.create(null)
+  for (const [path, value] of Object.entries(content)) {
+    const name = safeRegularPath(path)
+    if (!name || Object.hasOwn(output, name))
+      invalid('Archive names overlap after cleanup.', 'تتداخل أسماء الأرشيف بعد التنقية.')
+    output[name] = value
+  }
+  return output
+}
+
+function tarFiles(data: Uint8Array) {
+  const view = (index: number, length: number) =>
+    new TextDecoder()
+      .decode(data.subarray(index, index + length))
+      .split('\0')[0]
+      .trimEnd()
+  const result: Record<string, Uint8Array> = Object.create(null)
+  let i = 0,
+    count = 0
+  while (i + 512 <= data.length) {
+    if (data.subarray(i, i + 512).every((byte) => byte === 0)) return result
+    if (++count > 500 || view(i + 257, 6) !== 'ustar')
+      invalid('Use a USTAR archive without extended records.', 'استخدم أرشيف USTAR دون سجلات موسّعة.')
+    const sizeText = view(i + 124, 12).trim()
+    if (!/^[0-7]+$/.test(sizeText)) invalid()
+    const size = parseInt(sizeText, 8)
+    const sum = data
+      .subarray(i, i + 512)
+      .reduce((total, byte, index) => total + (index >= 148 && index < 156 ? 32 : byte), 0)
+    if (sum !== Number.parseInt(view(i + 148, 8).trim(), 8) || i + 512 + size > data.length)
+      invalid('TAR header or checksum is invalid.', 'رأس TAR أو بصمته غير صالح.')
+    const type = data[i + 156]
+    const next = i + 512 + Math.ceil(size / 512) * 512
+    const prefix = view(i + 345, 155)
+    const name = safeRegularPath([prefix, view(i, 100)].filter(Boolean).join('/'))
+    if (type === 0 || type === 48) {
+      if (!name || Object.hasOwn(result, name)) invalid()
+      result[name] = data.subarray(i + 512, i + 512 + size)
+    } else if (type !== 53)
+      invalid('Only regular files and directories are supported.', 'تُدعم الملفات العادية والمجلدات فقط.')
+    i = next
+  }
+  return invalid('Archive is missing its end marker.', 'علامة نهاية الأرشيف مفقودة.')
+}
+
+function decompressGzip(data: Uint8Array) {
+  const parts: Uint8Array[] = []
+  let total = 0
+  const unzip = new Gunzip((part) => {
+    total += part.length
+    if (total > archiveLimit)
+      invalid('Limit expanded GZIP data to 32 MiB.', 'يُحدّد حجم بيانات GZIP بعد الفك بـ٣٢ ميبيبايت.')
+    parts.push(part)
+  })
+  for (let i = 0; i < data.length; i += 1024) unzip.push(data.subarray(i, i + 1024), i + 1024 >= data.length)
+  const output = new Uint8Array(total)
+  let cursor = 0
+  for (const part of parts) {
+    output.set(part, cursor)
+    cursor += part.length
+  }
+  return output
+}
+
+function archiveFiles(data: Uint8Array, name: string) {
+  if (data[0] === 80 && data[1] === 75) return zipFiles(data)
+  if (data[0] === 31 && data[1] === 139) {
+    const raw = decompressGzip(data)
+    if (/\.(?:tgz|tar\.gz)$/i.test(name)) return tarFiles(raw)
+    return { [safeFilename(name.replace(/\.gz$/i, ''))]: raw }
+  }
+  return tarFiles(data)
+}
+function crcOf(bytes: Uint8Array) {
+  let crc = -1
+  for (const byte of bytes) {
+    crc ^= byte
+    for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0)
+  }
+  return (crc ^ -1) >>> 0
+}
+function verifyZip(data: Uint8Array) {
+  const items = zipFiles(data)
+  const view = new DataView(data.buffer, data.byteOffset, data.byteLength)
+  let locator = data.length - 22
+  const endMinimum = Math.max(0, data.length - 65557)
+  while (locator >= endMinimum && view.getUint32(locator, true) !== 0x06054b50) locator--
+  if (locator < endMinimum || view.getUint16(locator + 4, true) || view.getUint16(locator + 6, true)) invalid()
+  const count = view.getUint16(locator + 10, true),
+    offset = view.getUint32(locator + 16, true)
+  let next = offset
+  let verified = 0
+  for (let i = 0; i < count; i++) {
+    if (next + 46 > locator || view.getUint32(next, true) !== 0x02014b50) invalid()
+    const size = view.getUint32(next + 24, true)
+    const nameLength = view.getUint16(next + 28, true)
+    const length = 46 + nameLength + view.getUint16(next + 30, true) + view.getUint16(next + 32, true)
+    const filename = new TextDecoder().decode(data.subarray(next + 46, next + 46 + nameLength))
+    if (!filename.endsWith('/')) {
+      const value = items[safeRegularPath(filename)]
+      if (!value || value.length !== size || crcOf(value) !== view.getUint32(next + 16, true))
+        invalid('ZIP entry failed checksum verification.', 'فشل بند ZIP في فحص البصمة.')
+      verified++
+    }
+    next += length
+  }
+  if (verified !== Object.keys(items).length) invalid()
+  return 'Verified ' + verified + ' ZIP entries'
+}
+
+async function attachmentSample() {
+  const sample = await open(await samplePdf())
+  await sample.attach(new Uint8Array([65, 66, 67]), 'fixture.txt', { mimeType: 'text/plain' })
+  return new File([new Uint8Array(await sample.save())], 'attached.pdf', { type: pdfType })
+}
+function pdfAttachments(doc: PDFDocument) {
+  const tree = doc.catalog.lookupMaybe(PDFName.of('Names'), PDFDict)?.lookupMaybe(PDFName.of('EmbeddedFiles'), PDFDict)
+  const output: Record<string, Uint8Array> = Object.create(null)
+  const visited = new Set<PDFDict>()
+  let expanded = 0
+  function collect(tree: PDFDict) {
+    if (visited.has(tree)) return
+    if (visited.size >= 500) invalid()
+    visited.add(tree)
+    const files = tree.lookupMaybe(PDFName.of('Names'), PDFArray)
+    if (files)
+      for (let i = 0; i + 1 < files.size(); i += 2) {
+        const key = files.lookup(i)
+        if (!(key instanceof PDFString) && !(key instanceof PDFHexString)) continue
+        const record = files.lookupMaybe(i + 1, PDFDict)
+        const group = record?.lookupMaybe(PDFName.of('EF'), PDFDict)
+        const stream = doc.context.lookup(group?.get(PDFName.of('UF')) ?? group?.get(PDFName.of('F')))
+        if (!(stream instanceof PDFRawStream)) continue
+        const name = safeFilename(key.decodeText())
+        if (Object.hasOwn(output, name)) invalid()
+        const filter = stream.dict.get(PDFName.of('Filter'))
+        if (filter && String(filter) !== '/FlateDecode')
+          invalid('Attachment uses an unsupported stream filter.', 'يستخدم المرفق مرشحًا غير مدعوم.')
+        const raw = stream.getContents()
+        if (raw.length > archiveLimit) invalid()
+        if (filter) {
+          const original = stream.dict
+            .lookupMaybe(PDFName.of('Params'), PDFDict)
+            ?.lookupMaybe(PDFName.of('Size'), PDFNumber)
+            ?.asNumber()
+          if (original === undefined || original > archiveLimit)
+            invalid('Attachment expanded size is missing or too large.', 'الحجم الموسّع للمرفق مفقود أو كبير جدًا.')
+          let expandedBytes = 0
+          const verify = new Unzlib((chunk) => {
+            expandedBytes += chunk.length
+            if (expandedBytes > original || expanded + expandedBytes > archiveLimit)
+              invalid('Attachment expands beyond the declared size.', 'يتجاوز المرفق حجمه المعلن.')
+          })
+          for (let i = 0; i < raw.length; i += 2048) verify.push(raw.subarray(i, i + 2048), i + 2048 >= raw.length)
+        }
+        const bytes = decodePDFRawStream(stream).decode()
+        expanded += bytes.length
+        if (expanded > archiveLimit) invalid()
+        output[name] = bytes
+      }
+    const children = tree.lookupMaybe(PDFName.of('Kids'), PDFArray)
+    if (children)
+      for (let i = 0; i < children.size(); i++) {
+        const item = children.lookupMaybe(i, PDFDict)
+        if (item) collect(item)
+      }
+  }
+  if (tree) collect(tree)
+  return output
+}
+async function taggedPageFixture() {
+  const doc = await open(await samplePdf())
+  const page = doc.getPage(0)
+  const tagged = doc.context.register(
+    doc.context.obj({
+      Type: 'Annot',
+      Subtype: 'Link',
+      Rect: [35, 35, 130, 60],
+      Contents: PDFHexString.fromText('Example reference'),
+      A: { S: 'URI', URI: PDFString.of('https://example.com/') },
+    }),
+  )
+  page.node.addAnnot(tagged)
+  return new File([new Uint8Array(await doc.save())], 'links.pdf', { type: pdfType })
+}
+function pageLinks(page: PDFPage) {
+  const links: PDFDict[] = []
+  const all = page.node.Annots()
+  if (all)
+    for (let i = 0; i < all.size(); i++) {
+      const action = all.lookupMaybe(i, PDFDict)?.lookupMaybe(PDFName.of('A'), PDFDict)
+      if (action?.get(PDFName.of('S')) === PDFName.of('URI')) links.push(action)
+    }
+  return links
+}
+operations.push(
+  {
+    ...pdfTool(
+      12,
+      'كشف صفحات PDF الفارغة بنيويًا',
+      [],
+      (doc) => {
+        const indexes = doc.getPages().flatMap((page, i) => {
+          const contents = page.node.Contents(),
+            annotations = page.node.Annots()
+          return !annotations?.size() && (!contents || (contents instanceof PDFArray && !contents.size()))
+            ? [i + 1]
+            : []
+        })
+        return indexes.length ? 'Structurally empty pages: ' + indexes.join(', ') : 'No structurally empty pages'
+      },
+      'Structurally empty pages: 4',
+    ),
+    prepare: async () => {
+      const doc = await open(await samplePdf())
+      doc.addPage()
+      return [[new File([new Uint8Array(await doc.save())], 'blank.pdf', { type: pdfType })]]
+    },
+    description: p(
+      'Find pages without content streams or annotations.',
+      'اعثر على الصفحات التي لا تضم تدفقات محتوى أو تعليقات.',
+    ),
+  },
+  {
+    ...pdfTool(
+      32,
+      'استخراج الملفات المرفقة داخل PDF',
+      [],
+      (doc) => {
+        const entries = pdfAttachments(doc)
+        const names = Object.keys(entries)
+        if (!names.length) return 'No embedded attachments'
+        return dataFile(zipSync(entries, { level: 0 }), zipType, 'embedded-attachments.zip', names.join('\n'))
+      },
+      'fixture.txt',
+      {
+        verify: async (result) => {
+          const found = unzipSync(new Uint8Array(await result.file!.blob.arrayBuffer()))
+          if (new TextDecoder().decode(found['fixture.txt']) !== 'ABC')
+            throw new Error('Extracted attachment bytes differed')
+        },
+      },
+    ),
+    prepare: async () => [[await attachmentSample()]],
+  },
+  {
+    ...pdfTool(
+      37,
+      'استخراج محتويات التعليقات من PDF',
+      [],
+      (doc) => {
+        return (
+          doc
+            .getPages()
+            .flatMap((page, index) => {
+              const items = page.node.Annots()
+              const annotations: string[] = []
+              for (let i = 0; i < (items?.size() ?? 0); i++) {
+                const entry = items?.lookupMaybe(i, PDFDict)
+                const type = entry?.get(PDFName.of('Subtype')),
+                  content = entry?.get(PDFName.of('Contents'))
+                if (type && type !== PDFName.of('Widget'))
+                  annotations.push(
+                    index +
+                      1 +
+                      '\t' +
+                      String(type).replace(/^\//, '') +
+                      '\t' +
+                      (content instanceof PDFHexString || content instanceof PDFString ? content.decodeText() : ''),
+                  )
+              }
+              return annotations
+            })
+            .join('\n') || 'No non-form annotations'
+        )
+      },
+      '1\tLink\tExample reference',
+    ),
+    prepare: async () => [[await taggedPageFixture()]],
+  },
+  {
+    ...pdfTool(
+      41,
+      'تحرير رابط خارجي داخل PDF',
+      [
+        n('Page number', 'رقم الصفحة', 1),
+        n('Link index on that page', 'ترتيب الرابط في الصفحة', 1),
+        f('New URL', 'الرابط الجديد', 'https://example.org/'),
+      ],
+      async (doc, [page, index, value]) => {
+        const newUrl = new URL(value)
+        if (!['https:', 'http:'].includes(newUrl.protocol) || newUrl.username || newUrl.password) invalid()
+        const pageNumber = between(integer(page), 1, doc.getPageCount())
+        const links = pageLinks(doc.getPage(pageNumber - 1))
+        if (!links.length)
+          invalid('The page contains no editable external links.', 'الصفحة لا تحتوي على روابط خارجية قابلة للتحرير.')
+        links[between(integer(index), 1, links.length) - 1].set(PDFName.of('URI'), PDFString.of(newUrl.href))
+        return portable(doc, 'updated-link.pdf')
+      },
+      'Pages: 3',
+      {
+        verify: verifyPdf(
+          (doc) => String(pageLinks(doc.getPage(0))[0].get(PDFName.of('URI'))) === '(https://example.org/)',
+        ),
+      },
+    ),
+    prepare: async () => [[await taggedPageFixture()], '1', '1', 'https://example.org/'],
+  },
+  {
+    number: 202,
+    arabic: 'فك ZIP وUSTAR وGZIP محليًا',
+    category: 'general',
+    fields: [
+      files(p('ZIP, TAR, TAR.GZ, TGZ or GZIP', 'ملف ZIP أو TAR أو TAR.GZ أو TGZ أو GZIP'), '.zip,.tar,.gz,.tgz'),
+    ],
+    expected: 'a.txt',
+    prepare: () => [[new File([new Uint8Array(zipSync({ 'a.txt': new Uint8Array([1, 2, 3]) }))], 'sample.zip')]],
+    run: async ([input]) => {
+      const file = first(input)[0],
+        entries = archiveFiles(await bytes(file), file.name),
+        names = Object.keys(entries)
+      if (!names.length) invalid('Archive contains no regular files.', 'لا يحتوي الأرشيف على ملفات عادية.')
+      const output = dataFile(zipSync(entries, { level: 0 }), zipType, 'extracted-files.zip', names.join('\n'))
+      const downloads =
+        names.length <= 120
+          ? names.map((path) => ({
+              label: path,
+              name: path.split('/').at(-1)!,
+              blob: new Blob([new Uint8Array(entries[path])], { type: 'application/octet-stream' }),
+            }))
+          : undefined
+      return { ...output, downloads }
+    },
+    verify: async (output) => {
+      const found = unzipSync(new Uint8Array(await output.file!.blob.arrayBuffer()))
+      const direct = output.downloads?.find((download) => download.name === 'a.txt')
+      if (
+        found['a.txt']?.join(',') !== '1,2,3' ||
+        !direct ||
+        new Uint8Array(await direct.blob.arrayBuffer()).join(',') !== '1,2,3'
+      ) {
+        throw new Error('Extracted output contents did not match')
+      }
+    },
+  },
+  testZip(204, 'التحقق من سلامة ملفات ZIP باستخدام CRC32', verifyZip, 'Verified 1 ZIP entries'),
+  {
+    number: 211,
+    arabic: 'إنشاء قائمة ملفات مجلد وأحجامها',
+    category: 'general',
+    fields: [{ ...files(p('Choose a folder', 'اختر مجلدًا'), '', true), directory: true }],
+    expected: 'path\tbytes\nfolder/one.txt\t3',
+    prepare: () => {
+      const file = new File(['abc'], 'one.txt')
+      Object.defineProperty(file, 'webkitRelativePath', { value: 'folder/one.txt' })
+      return [[file]]
+    },
+    run: ([input]) => {
+      if (!Array.isArray(input) || input.some((file) => !file.webkitRelativePath))
+        invalid(
+          'Select a folder using a browser with directory selection.',
+          'اختر مجلدًا باستخدام متصفح يدعم اختيار المجلدات.',
+        )
+      const data = input
+        .map((file) => [safeRegularPath(file.webkitRelativePath), file.size] as const)
+        .sort(([a], [b]) => a.localeCompare(b, 'en'))
+      return outputFile(
+        'path\tbytes\n' + data.map(([name, size]) => name + '\t' + size).join('\n'),
+        'folder-manifest.tsv',
+        'text/tab-separated-values',
+      )
+    },
+  },
+  {
+    number: 216,
+    arabic: 'إعادة تجميع أجزاء ملف بالترتيب',
+    category: 'general',
+    fields: [multi],
+    expected: '3 bytes reassembled',
+    prepare: () => [[new File(['c'], 'hello.txt.part-0002'), new File(['ab'], 'hello.txt.part-0001')]],
+    run: async ([input]) => {
+      if (!Array.isArray(input) || input.length > 40) invalid()
+      const parts = input
+        .map((file) => {
+          const match = /^(.+)\.part-(\d{4})$/.exec(file.name)
+          if (!match) invalid('Choose numbered .part-0001 files.', 'اختر ملفات مرقّمة بصيغة part-0001.')
+          return { file, name: match[1], i: Number(match[2]) }
+        })
+        .sort((a, b) => a.i - b.i)
+      if (parts.some((item, i) => item.i !== i + 1 || item.name !== parts[0].name))
+        invalid('Part numbers must be consecutive and share a name.', 'يجب أن تكون الأجزاء متتالية وتحمل الاسم نفسه.')
+      const file = new Blob(
+        parts.map((item) => item.file),
+        { type: 'application/octet-stream' },
+      )
+      return { file: { name: safeFilename(parts[0].name), blob: file }, text: file.size + ' bytes reassembled' }
+    },
+    verify: async (output) => {
+      if ((await output.file!.blob.text()) !== 'abc') throw new Error('Part order failed')
+    },
   },
 )

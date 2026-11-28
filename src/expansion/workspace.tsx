@@ -3,7 +3,7 @@ import { t, type Locale, type Translation } from '../registry'
 import { Action, Busy, DownloadLink, ErrorLine, Field, ResultText, say, useJob, useObjectUrl } from '../tools/ui'
 import { ToolError } from '../tools/logic'
 import type { Group } from './groups'
-import { execute, type FieldSpec, type Input, type Operation, type Output } from './model'
+import { execute, type Download, type FieldSpec, type Input, type Operation, type Output } from './model'
 
 function initial(field: FieldSpec): Input {
   if (field.kind === 'file' || field.kind === 'files') return []
@@ -43,6 +43,15 @@ function runInWorker(group: Group, number: number, inputs: Input[]) {
   })
 }
 
+function IndividualDownload({ download }: { download: Download }) {
+  const url = useObjectUrl(download.blob)
+  return url ? (
+    <a className="button secondary" href={url} download={download.name}>
+      {download.label ?? download.name}
+    </a>
+  ) : null
+}
+
 export function ExpansionWorkspace({
   operation,
   locale,
@@ -64,7 +73,9 @@ export function ExpansionWorkspace({
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const isolated = ['image', 'audio', 'video', 'files', 'web', 'privacy'].includes(group)
+    const isolated =
+      ['image', 'audio', 'video', 'files', 'web', 'developer', 'codes', 'privacy'].includes(group) &&
+      operation.number !== 390
     void job.run(() => (isolated ? runInWorker(group, operation.number, inputs) : execute(operation, inputs)))
   }
 
@@ -90,6 +101,7 @@ export function ExpansionWorkspace({
               <input
                 {...common}
                 type="file"
+                {...(field.directory ? { webkitdirectory: '' } : {})}
                 accept={field.accept}
                 multiple={field.kind === 'files'}
                 onChange={(event) => update(index, Array.from(event.currentTarget.files ?? []))}
@@ -148,6 +160,13 @@ export function ExpansionWorkspace({
         <audio controls preload="metadata" src={url} aria-label={say(locale, 'Generated audio', 'الصوت الناتج')} />
       )}
       {result?.file && <DownloadLink url={url} name={result.file.name} locale={locale} />}
+      {result?.downloads?.length ? (
+        <div className="toolbar" aria-label={say(locale, 'Extracted files', 'الملفات المستخرجة')}>
+          {result.downloads.map((download) => (
+            <IndividualDownload key={download.label ?? download.name} download={download} />
+          ))}
+        </div>
+      ) : null}
     </form>
   )
 }

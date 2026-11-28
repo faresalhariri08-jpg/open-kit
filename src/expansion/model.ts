@@ -7,10 +7,12 @@ export type FieldSpec = {
   sample: string
   choices?: readonly { value: string; label: Translation }[]
   accept?: string
+  directory?: boolean
   empty?: boolean
 }
 export type Input = string | File[]
-export type Output = { text?: string; file?: { blob: Blob; name: string }; preview?: boolean }
+export type Download = { blob: Blob; name: string; label?: string }
+export type Output = { text?: string; file?: Download; downloads?: Download[]; preview?: boolean }
 type Result = string | Output
 export type Operation = {
   number: number

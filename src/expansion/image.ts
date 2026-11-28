@@ -142,7 +142,7 @@ function sanitizePng(input: Uint8Array) {
   }
   return clean
 }
-function decode(image: Uint8Array): PixelImage {
+export function decode(image: Uint8Array): PixelImage {
   if (image[0] === 0xff && image[1] === 0xd8) {
     const raw = decodeJpeg(image, {
       useTArray: true,

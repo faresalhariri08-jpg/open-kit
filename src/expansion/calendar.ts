@@ -30,8 +30,8 @@ const n = (en: string, ar: string, sample: number, int = false) => decimal(p(en,
 function tool(id: number, ar: string, fields: FieldSpec[], run: Parameters<typeof operation>[4], expected: string) {
   return operation(id, ar, 'general', fields, run, expected)
 }
-const dayMs = 86_400_000
-function day(value: string) {
+export const dayMs = 86_400_000
+export function day(value: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number(value.slice(0, 4)) < 1000)
     invalid('Use a Gregorian date in YYYY-MM-DD.', 'استخدم تاريخًا ميلاديًا بصيغة سنة-شهر-يوم.')
   const result = new Date(value + 'T00:00:00.000Z')
@@ -39,13 +39,13 @@ function day(value: string) {
     invalid('Enter a real calendar date.', 'أدخل تاريخًا حقيقيًا.')
   return +result
 }
-function iso(ms: number) {
+export function iso(ms: number) {
   const value = new Date(ms)
   if (!Number.isFinite(ms) || value.getUTCFullYear() > 9999 || value.getUTCFullYear() < 1000)
     invalid('The date is outside the supported calendar range.', 'التاريخ خارج نطاق التقويم المدعوم.')
   return value.toISOString().slice(0, 10)
 }
-function absolute(value: string) {
+export function absolute(value: string) {
   const matched =
     /^(\d{4}-\d\d-\d\d)T([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d)(?:\.\d{1,3})?)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.exec(
       value,
@@ -85,7 +85,7 @@ function workday(ms: number, off: string, skip: Set<number>) {
   const weekday = new Date(ms).getUTCDay()
   return weekday !== 6 && weekday !== (off === 'ss' ? 0 : 5) && !skip.has(ms)
 }
-function minutes(value: string, allow24 = false) {
+export function minutes(value: string, allow24 = false) {
   const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(value.trim())
   if (!match)
     return allow24 && value.trim() === '24:00'
@@ -93,20 +93,20 @@ function minutes(value: string, allow24 = false) {
       : invalid('Use 24-hour HH:MM time.', 'استخدم الوقت بصيغة ٢٤ ساعة HH:MM.')
   return Number(match[1]) * 60 + Number(match[2])
 }
-function localTime(value: number) {
+export function localTime(value: number) {
   return String(Math.floor(value / 60)).padStart(2, '0') + ':' + String(value % 60).padStart(2, '0')
 }
 const from = d('Start date', 'تاريخ البداية', '2026-11-28')
 const end = d('End date', 'تاريخ النهاية', '2026-12-01')
 const holidayField = b('Holidays (optional dates, one per line)', 'العطلات (اختياري، تاريخ لكل سطر)', '', true)
 const zones = (sample: string) => f('Time zone (IANA name)', 'المنطقة الزمنية (اسم IANA)', sample)
-function eventText(value: string) {
+export function eventText(value: string) {
   return value
     .replace(/\\/g, '\\\\')
     .replace(/\r\n|\n|\r/g, '\\n')
     .replace(/[;,]/g, (value) => '\\' + value)
 }
-function compactDate(ms: number) {
+export function compactDate(ms: number) {
   return new Date(ms)
     .toISOString()
     .replace(/[-:]/g, '')
@@ -146,11 +146,11 @@ function names(input: string) {
 }
 
 const radians = (degrees: number) => (degrees * Math.PI) / 180
-function longitudes(values: number[]) {
+export function longitudes(values: number[]) {
   if (values.length !== 2) invalid('Use a latitude, longitude pair.', 'استخدم زوجًا من خط العرض وخط الطول.')
   return [between(values[0], -90, 90), between(values[1], -180, 180)] as const
 }
-function distance(a: readonly number[], b: readonly number[]) {
+export function distance(a: readonly number[], b: readonly number[]) {
   const [lat1, lon1] = a.map(radians),
     [lat2, lon2] = b.map(radians)
   const h = Math.sin((lat2 - lat1) / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin((lon2 - lon1) / 2) ** 2

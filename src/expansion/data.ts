@@ -95,7 +95,7 @@ function xml(value: string) {
     parseTagValue: false,
   }).parse(value)
 }
-function csv(value: string, delimiter = ',') {
+export function csv(value: string, delimiter = ',') {
   const input = value.replace(/^\uFEFF/, '')
   const result: string[][] = []
   let row: string[] = []
