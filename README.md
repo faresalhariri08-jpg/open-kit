@@ -2,7 +2,7 @@
 
 [Use Open Kit](https://open-kit.pages.dev/)
 
-Open Kit is a bilingual collection of free browser-based utilities. The static production build contains 80 English and Arabic pages, two localized 404 pages, a sitemap, and a robots file. Tool forms and instructions are pre-rendered. JavaScript supplies interactivity, and no backend or account is required to use the application on a public static host.
+Open Kit is a bilingual collection of free browser-based utilities. The static production build includes English and Arabic tool pages, localized 404 pages, a sitemap, and a robots file. Tool forms and instructions are pre-rendered. JavaScript supplies interactivity, and no backend or account is required to use the application on a public static host.
 
 ## Run locally
 
@@ -30,21 +30,11 @@ The build packages `_headers` for Cloudflare Pages. Directory-index routing serv
 
 Official Cloudflare references: [Static HTML](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/) and [Custom headers](https://developers.cloudflare.com/pages/configuration/headers/).
 
-## Launch tools
+## Tool catalog
 
-| Category | Tools |
-| --- | --- |
-| PDF | Merge PDF, Extract PDF Pages |
-| Images | Compress Image, Resize Image, Remove Image Metadata |
-| Video & audio | Trim Audio |
-| Privacy | Password Generator, File Encryption |
-| Developer | JSON Formatter, Base64 Converter, Hash Generator |
-| Networking | Subnet Calculator |
-| Text | Word Counter, Case Converter |
-| Business | Invoice Generator |
-| Education | GPA Calculator, Study Timer |
-| Design | Color Palette Generator |
-| General | QR Code Generator, Unit Converter |
+Open Kit includes the 20 original routes and the verified operation registry under `src/expansion/`. The source catalog contains 1,000 proposed entries. Run `npm run catalog:status` for the published and remaining counts or `npm run catalog:status -- --list-pending` for the remaining entries.
+
+Most tools work on local files or supplied values. Image editors accept PNG and JPEG unless specified otherwise. Audio editors accept uncompressed WAV. The video tools inspect file tracks and move compatible codecs between containers without re-encoding. A supported input format and any output constraints appear on the tool's page.
 
 ## Contact and optional revenue
 
@@ -64,7 +54,8 @@ Partner placements are below the directory. They stay hidden until configured an
 
 - `src/registry.ts` defines tools, categories, translations, routes and related tools.
 - `src/app.tsx` renders navigation, bilingual search, directories, tool pages and informational pages.
-- `src/tools/` contains reusable controls, lazy tool modules, tested calculation routines and a processing Worker.
+- `src/tools/` contains reusable controls and the original tool views.
+- `src/expansion/` contains the numbered catalog, implemented operations, and shared workspace. The generated registry exposes only implemented operations.
 - `src/prerender.ts` emits static HTML, localized metadata, XML sitemap and crawler directives.
 - `public/` holds static hosting headers and the mark.
 - `tests/` verifies tool logic, malformed inputs, authenticated encryption and generated output.

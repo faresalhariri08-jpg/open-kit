@@ -6,11 +6,11 @@ import { base64, changeCase, convertUnit, digest, formatJson, generatePassword, 
 import { decryptFile, encryptFile } from '../src/tools/crypto'
 import { processPdf } from '../src/tools/pdf'
 import { encodeWav } from '../src/tools/wav'
-import { href, lookup, popular, routes, tools } from '../src/registry'
+import { coreTools, href, lookup, popular, routes, tools } from '../src/registry'
 
-test('20 tools have unique IDs and independently routable English and Arabic pages', () => {
-  assert.equal(tools.length, 20)
-  assert.equal(new Set(tools.map(tool => tool.id)).size, 20)
+test('tool registry has unique IDs and independently routable English and Arabic pages', () => {
+  assert.equal(coreTools.length, 20)
+  assert.equal(new Set(tools.map(tool => tool.id)).size, tools.length)
   assert.equal(new Set(routes).size, routes.length)
   for (const route of routes) assert(lookup(route).found, route)
   for (const tool of tools) for (const locale of ['en', 'ar'] as const) {

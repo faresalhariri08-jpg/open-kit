@@ -1,3 +1,6 @@
+import expansion from './expansion/metadata.json'
+import type { Group } from './expansion/groups'
+
 export type Locale = 'en' | 'ar'
 export type Translation = readonly [string, string]
 export const t = (text: Translation, locale: Locale) => text[locale === 'ar' ? 1 : 0]
@@ -21,7 +24,7 @@ function tool<const Id extends string>(id: Id, category: Category, icon: string,
   return { id, category, icon, name, description, instructions, keywords }
 }
 
-export const tools = [
+export const coreTools = [
   tool('merge-pdf', 'pdf', 'files', ['Merge PDF', 'دمج PDF'],
     ['Combine multiple PDFs into one document.', 'اجمع عدة ملفات PDF في مستند واحد.'],
     ['Select two or more unencrypted PDFs. Use the reorder buttons to set the document order, then download the merged PDF.', 'اختر ملفين أو أكثر دون تشفير. رتّب الملفات باستخدام الأزرار، ثم نزّل الملف المدمج.'], 'join combine documents دمج'),
@@ -84,8 +87,25 @@ export const tools = [
     ['Choose a measurement type, value, source unit and target unit. The result updates as you type.', 'اختر نوع القياس والقيمة ووحدة المصدر والهدف. تُحدّث النتيجة أثناء الكتابة.'], 'meter fahrenheit kilogram liters miles temperature conversion وحدات طول حرارة'),
 ] as const
 
+function translation(values: string[]): Translation {
+  return [values[0], values[1]]
+}
+
+export const expansionTools = expansion.map(item => ({
+  ...item,
+  group: item.group as Group,
+  category: item.category as Category,
+  icon: item.category,
+  name: translation(item.name),
+  description: translation(item.description),
+  instructions: translation(item.instructions),
+}))
+export type ExpansionTool = typeof expansionTools[number]
+export const tools = [...coreTools, ...expansionTools]
+export type CoreToolId = typeof coreTools[number]['id']
 export type Tool = typeof tools[number]
 export type ToolId = Tool['id']
+export const toolsById = new Map<ToolId, Tool>(tools.map(item => [item.id, item]))
 export const popular: readonly ToolId[] = ['merge-pdf', 'compress-image', 'qr-code', 'json-formatter', 'password-generator', 'word-counter']
 export const infoPages = ['about', 'contact', 'privacy', 'terms', 'support'] as const
 export type InfoPage = typeof infoPages[number]
@@ -103,7 +123,7 @@ export function lookup(pathname: string) {
   const locale: Locale = parts[0] === 'ar' ? 'ar' : 'en'
   if (locale === 'ar') parts.shift()
   const path = parts.join('/')
-  const tool = parts[0] === 'tools' && parts.length === 2 ? tools.find(item => item.id === parts[1]) : undefined
+  const tool = parts[0] === 'tools' && parts.length === 2 ? toolsById.get(parts[1]) : undefined
   const category = parts[0] === 'categories' && parts.length === 2 && Object.hasOwn(categories, parts[1]) ? parts[1] as Category : undefined
   const info = infoPages.find(item => item === path)
   const collection = path === 'favorites' || path === 'recent' ? path : undefined

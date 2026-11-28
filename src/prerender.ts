@@ -21,8 +21,8 @@ const escape = (input: string) => input.replace(/[&<>"']/g, char => ({ '&': '&am
 const absolute = (path: string) => origin + path
 
 const homeDescription: Translation = [
-  '20 free online tools for PDFs, images, audio, text, code and more. Process files locally in your browser.',
-  '20 أداة مجانية لملفات PDF والصور والصوت والنصوص والشيفرات وغيرها. عالج ملفاتك محليًا في متصفحك.',
+  `${tools.length} free online tools for PDFs, images, audio, text, code and more. Process files locally in your browser.`,
+  `${tools.length} أداة مجانية لملفات PDF والصور والصوت والنصوص والشيفرات وغيرها. عالج ملفاتك محليًا في متصفحك.`,
 ]
 const descriptions: Record<string, Translation> = {
   about: ['Meet Open Kit, a free browser-based utility workspace.', 'تعرّف على Open Kit، مساحة أدوات مجانية تعمل في المتصفح.'],
@@ -32,7 +32,7 @@ const descriptions: Record<string, Translation> = {
   support: ['Ways to support the independent Open Kit project.', 'طرق دعم مشروع Open Kit المستقل.'],
   recent: ['Reopen tools recently used on this browser.', 'افتح الأدوات التي استخدمتها مؤخرًا في هذا المتصفح.'],
   favorites: ['Open your favorite tools on this browser.', 'افتح أدواتك المفضلة في هذا المتصفح.'],
-  tools: ['Browse 20 free tools across 11 categories in the Open Kit directory.', 'تصفّح 20 أداة مجانية ضمن 11 فئة في دليل Open Kit.'],
+  tools: [`Browse ${tools.length} free tools across 11 categories in the Open Kit directory.`, `تصفّح ${tools.length} أداة مجانية ضمن 11 فئة في دليل Open Kit.`],
 }
 
 function metadata(route: Route) {
@@ -44,8 +44,8 @@ function metadata(route: Route) {
       ['Free Online Tools', 'أدوات مجانية عبر الإنترنت'], locale)
   const description = tool ? t(tool.description, locale) :
     category ? t([
-      'Free browser-based ' + categories[category][0] + ' tools. ' + tools.filter(item => item.category === category).map(item => item.name[0]).join(', ') + '.',
-      'أدوات مجانية لفئة ' + categories[category][1] + ' تعمل في المتصفح. ' + tools.filter(item => item.category === category).map(item => item.name[1]).join('، ') + '.',
+      'Free browser-based ' + categories[category][0] + ' tools. ' + tools.filter(item => item.category === category).slice(0, 4).map(item => item.name[0]).join(', ') + '.',
+      'أدوات مجانية لفئة ' + categories[category][1] + ' تعمل في المتصفح. ' + tools.filter(item => item.category === category).slice(0, 4).map(item => item.name[1]).join('، ') + '.',
     ], locale) : t(descriptions[path] ?? homeDescription, locale)
   const title = name + ' | Open Kit'
   const canonical = absolute(href(locale, path))
@@ -73,7 +73,7 @@ function metadata(route: Route) {
 }
 
 async function render(route: Route) {
-  const toolComponent = route.tool ? await loadTool[route.tool.id]() : undefined
+  const toolComponent = route.tool ? await loadTool(route.tool.id) : undefined
   return new Promise<string>((resolve, reject) => {
     const output: Buffer[] = []
     const destination = new Writable({ write(chunk: Buffer, _encoding, callback) { output.push(chunk); callback() } })

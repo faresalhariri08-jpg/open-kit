@@ -1,9 +1,10 @@
 # Adding a tool
 
-1. Give the tool a stable, lowercase hyphenated ID. Add its category, icon, English and Arabic name, description and steps, and search keywords to `src/registry.ts`. Use descriptions specific to that tool.
-2. Implement the view with the `Props` locale type and the shared controls in `src/tools/ui.tsx`. Use proper labels, directional text handling, explicit limits, keyboard-operable controls and localized errors. Add an icon mapping to `src/icons.ts` if needed.
-3. Add a lazy import to the typed component map in `src/tools/components.ts`. The registry drives the route, category directory, search, SEO, language alternatives and sitemap automatically.
-4. Put pure processing in a tested module. For expensive work, add an operation to the typed Worker protocol, transfer large byte buffers instead of cloning them, and lazy-load large engines. Keep tool inputs out of browser persistence and network calls.
-5. Add success, invalid-input and boundary tests. Update launch counts in docs and the build coverage tests when the total changes. Run type checking, both test suites and a production build. In a browser, exercise the direct English/Arabic links and at least one representative input and download.
+1. Find the catalog entry in `src/expansion/catalog.json`. Existing launch routes that cover catalog entries are mapped in `src/expansion/core-coverage.ts`.
+2. Add an operation to the matching group in `src/expansion/`. Supply the catalog number, Arabic title, localized field labels, implementation, and an example with an independently known expected result. Give specific descriptions for format, compatibility, or processing limits when they affect the outcome.
+3. Use the shared inputs and results in `src/expansion/model.ts`. Check size, format, dimensions, and other constraints before expensive work. Put large binary or user-pattern work in a Worker. Keep user inputs in memory and prevent downloads from containing active or unintended content.
+4. Use `prepare` to supply fixture files and `verify` to check generated content beyond the result summary. Use deterministic fixtures. For cryptographic randomness, verify output format and meaningful invariants.
+5. Run `npm run catalog:generate` to update `src/expansion/metadata.json`. The generated registry creates the English and Arabic routes, directory search, related links, metadata and sitemap.
+6. Run `npm run check`, `npm test`, `npm run build` and `npm run test:dist`. Exercise the tool from its normal UI entry point and confirm any file download in a browser.
 
-For 100–200 tools, continue splitting UI and engines into lazy chunks and keep metadata centralized. Add focused tests for each processing engine. Related results currently prioritize tools in the same category and fill any remaining slots from the registry.
+Use `npm run catalog:status -- --list-pending` to see catalog ideas that still need an implementation. An entry in the source catalog alone does not create a public tool route.

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import { test } from 'node:test'
 import { join } from 'node:path'
+import { lookup, routes } from '../src/registry.ts'
 
 async function htmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true })
@@ -12,7 +13,7 @@ async function htmlFiles(directory) {
 
 test('all static routes include localized metadata, page content, working internal links and matching assets', async () => {
   const files = await htmlFiles('dist')
-  assert.equal(files.length, 80)
+  assert.equal(files.length, routes.length)
   const paths = new Set(files.map(file => (file.slice(4, -10) || '/')))
   const titles = new Set()
   const assetFiles = await readdir('dist/assets')
@@ -47,8 +48,9 @@ test('all static routes include localized metadata, page content, working intern
 test('sitemap, robots and both 404s are present with appropriate indexing directives', async () => {
   const sitemap = await readFile('dist/sitemap.xml', 'utf8')
   const robots = await readFile('dist/robots.txt', 'utf8')
-  assert.equal([...sitemap.matchAll(/<loc>/g)].length, 76)
-  assert.equal([...sitemap.matchAll(/hreflang="ar"/g)].length, 76)
+  const indexable = routes.filter(path => !lookup(path).collection).length
+  assert.equal([...sitemap.matchAll(/<loc>/g)].length, indexable)
+  assert.equal([...sitemap.matchAll(/hreflang="ar"/g)].length, indexable)
   assert.match(robots, /Sitemap: https:\/\/.+\/sitemap\.xml/)
   assert(!sitemap.includes('/favorites/') && !sitemap.includes('/recent/'))
   for (const file of ['dist/404.html', 'dist/ar/404.html']) assert.match(await readFile(file, 'utf8'), /noindex,follow/)

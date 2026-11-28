@@ -1,19 +1,14 @@
 # Expansion roadmap
 
-Only working tools have routes and directory entries. This backlog tracks the remaining brief by implementation dependency.
+The numbered catalog in `src/expansion/catalog.json` tracks all 1,000 proposals. Run `npm run catalog:status -- --list-pending` to list entries awaiting an implementation.
 
-| Category | Deferred utilities | Dependency and acceptance criteria |
-| --- | --- | --- |
-| PDF | Rotate, watermark, compress, convert, redact | Use page transforms for rotation and watermarks. Compression and conversion need worker-based rendering/encoding, fidelity tests and memory limits. Redaction requires irreversible removal of underlying content, annotations and metadata, with text and object extraction checks. |
-| Images | Crop, dedicated format converter, background removal | Crop and conversion can reuse the canvas pipeline. Background removal needs a license-reviewed on-device segmentation model, lazy weight delivery and mobile benchmarks. The launch compressor already supports WebP and JPEG output. |
-| Video & audio | Full format conversion, video trimming, compression, audio extraction, GIFs | Investigate WebCodecs with container parsing/muxing and a compatible WASM fallback. Verify codec support and memory on low-end devices before exposing formats. |
-| Privacy | Password strength, metadata inspection and additional file types | Use a local strength-estimation library and format-aware metadata parsers, with removal verified by reinspection. |
-| Developer | Regex tester, UUID generator, minifiers, Unix timestamps | Use a timeout-scoped Worker for untrusted regex, Web Crypto for UUIDs, local parsers for minification, and explicit timestamp units. |
-| Networking | Public IP information, DNS lookup, URL analyzer | IP and DNS lookup require an explicitly disclosed external endpoint. URL structure analysis can remain local. |
-| Text | Duplicate removal, comparison, formatting | Use Unicode-aware matching and a bounded diff algorithm. |
-| Business | Quotations, VAT and profit calculators, CV builder | Reuse print templates and money logic. Keep rates user-configurable and avoid jurisdiction-specific claims without verified rules. |
-| Education | Flashcards, scientific calculator, equation solver | Add local flashcard persistence with explicit export and deletion. Use a mathematical expression parser with bounded computation. |
-| Design | Standalone color picker, gradients, SVG editing, favicons | Reuse the palette color control, add sandboxed SVG handling and generate icons locally. |
-| General | Barcodes, date, age and time zones | Use a local barcode encoder with checksum validation and IANA timezone-aware date calculations. |
+| Pending area | Implementation and verification |
+| --- | --- |
+| PDF rendering and redaction | Add a local renderer for raster exports, page comparisons and OCR. Verify permanent redaction by reopening the saved file and checking both rendered pixels and extracted objects. |
+| Advanced image tools | Add offline engines for subject segmentation, document OCR, and higher-quality image restoration. Keep large models out of the page's initial load. |
+| Video and audio editing | Test compatible browser codecs before transcoding. Verify any new trim, crop, subtitle, or compression feature on real files and check output timing, dimensions, and tracks. |
+| DNS and public IP information | Choose a free endpoint, describe which inputs it receives, and require an explicit user action for the request. |
+| Data and document tools | Select maintainable parsers for remaining file formats. Verify generated output in the target application, including formats with embedded metadata. |
+| Stateful study and planning tools | Build keyboard-accessible interfaces and test edit, undo, import, export and reload behavior where those actions apply. |
 
-Prioritize low-dependency tools first, then benchmark CPU-heavy engines and review any service that could receive network identifiers or user inputs. Keep third-party services optional and explicitly disclosed.
+Use representative input and failure cases for each engine. Add an operation to the public registry once its working implementation and fixture are in place.

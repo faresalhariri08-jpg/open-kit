@@ -2,7 +2,7 @@
 
 ## Data flow
 
-The launch build uses local browser APIs and bundled dependencies. It contains no file upload API, analytics SDK, account, database or server-side processor. The only persisted application data is a theme preference and lists of tool IDs. External payment, contact, affiliate, and sponsor actions require a click. A host can still log requests for pages and assets.
+The site uses local browser APIs and bundled dependencies. It contains no file upload API, analytics SDK, account, database or server-side processor. Persisted application data consists of a theme preference and lists of tool IDs. External payment, contact, affiliate, and sponsor actions require a click. A host can still log requests for pages and assets.
 
 The HTML and Cloudflare Pages headers restrict requests, workers and scripts to this origin. The policy also blocks form submissions and active object embeds. React renders user text as text. Image inputs are restricted to supported raster formats and output downloads use Blob URLs. Serve over HTTPS and review dependencies before public release.
 
@@ -23,6 +23,6 @@ The HTML and Cloudflare Pages headers restrict requests, workers and scripts to 
 | Invoice | Up to 20 line items. Print export depends on the browser print dialog. |
 | Storage and timer | Preferences are device-local. Countdown state is page-local and accounts for background-tab throttling while the page remains open. |
 
-Heavy PDF, JSON, Base64, crypto and hashing operations run in a Worker with a one-minute timeout. Browser image and audio decoders may allocate memory before client code confirms the decoded dimensions or duration. Do not open untrusted documents merely because processing is client-side. A PDF page copy is not sanitization or redaction.
+Large media and PDF tasks, code parsing, and expanded privacy tools run in a Worker with a one-minute timeout. The expanded file forms accept up to 96 MiB per field and 40 files. Individual engines impose additional limits: PDF up to 300 pages, raster output up to six megapixels, and WAV up to eight million frames. The original tools use the limits in the table. Supported video conversions copy encoded tracks into compatible containers. Browser image and audio decoders may allocate memory before client code confirms the decoded dimensions or duration. Do not open untrusted documents merely because processing is client-side. A PDF page copy is not sanitization or redaction.
 
 References: [Web Crypto AES-GCM parameters](https://developer.mozilla.org/en-US/docs/Web/API/AesGcmParams) and [Web Crypto SubtleCrypto](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto).

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
 import { ChevronRight, Clock3, Globe2, Heart, LayoutGrid, Menu, Moon, Search, ShieldCheck, Star, Sun, X } from 'lucide-react'
-import { categories, href, infoNames, infoPages, popular, related, t, tools, type Category, type Locale, type Route, type Tool, type ToolId } from './registry'
+import { categories, href, infoNames, infoPages, popular, related, t, tools, toolsById, type Category, type Locale, type Route, type Tool, type ToolId } from './registry'
 import { icon } from './icons'
 import type { Props as ToolProps } from './tools/ui'
 import { config } from './config'
@@ -12,7 +12,7 @@ const prefix = 'commonkit.'
 function readIds(key: string): ToolId[] {
   try {
     const value: unknown = JSON.parse(localStorage.getItem(prefix + key) || '[]')
-    return Array.isArray(value) ? [...new Set(value.filter(id => typeof id === 'string' && validIds.has(id)))].slice(0, 20) : []
+    return Array.isArray(value) ? [...new Set(value.filter(id => typeof id === 'string' && validIds.has(id)))] : []
   } catch { return [] }
 }
 function store(key: string, value: string) {
@@ -140,10 +140,12 @@ function SearchBox({ locale, query, onQuery, input, ready }: { locale: Locale, q
 function Directory({ route, favorites, toggleFavorite, recent, ready }: Favorites & { route: Route, recent: ToolId[], ready: boolean }) {
   const { locale, category, path, collection } = route
   const [query, setQuery] = useState('')
+  const [page, setPage] = useState(0)
+  const pageSize = 36
   const input = useRef<HTMLInputElement>(null)
   const isHome = path === ''
   const order = collection === 'favorites' ? favorites : recent
-  const byId = (id: ToolId) => tools.find(tool => tool.id === id)!
+  const byId = (id: ToolId) => toolsById.get(id)!
   useEffect(() => {
     function keyboard(event: KeyboardEvent) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && input.current) {
@@ -160,8 +162,16 @@ function Directory({ route, favorites, toggleFavorite, recent, ready }: Favorite
   ].join(' ')).includes(term)))
   const baseTools = collection ? order.map(byId) : category ? tools.filter(tool => tool.category === category) : tools
   const displayed = terms.length ? matching : baseTools
+  const pageCount = Math.ceil(displayed.length / pageSize)
+  const currentPage = Math.min(page, Math.max(0, pageCount - 1))
+  const pageItems = displayed.slice(currentPage * pageSize, (currentPage + 1) * pageSize)
+  const sectionTitle = useRef<HTMLHeadingElement>(null)
+  function moveTo(next: number) {
+    setPage(next)
+    sectionTitle.current?.focus()
+  }
   const gridProps = { locale, favorites, toggleFavorite }
-  const search = <SearchBox locale={locale} query={query} onQuery={setQuery} input={input} ready={ready} />
+  const search = <SearchBox locale={locale} query={query} onQuery={value => { setQuery(value); setPage(0) }} input={input} ready={ready} />
   const pageTitle = collection === 'favorites' ? label(locale, 'Favorites', 'المفضلة') : collection === 'recent' ? label(locale, 'Recently used', 'المستخدمة مؤخرًا') :
     category ? t(categories[category], locale) : label(locale, 'All tools', 'كل الأدوات')
   return <>
@@ -196,11 +206,11 @@ function Directory({ route, favorites, toggleFavorite, recent, ready }: Favorite
       <ToolGrid items={recent.slice(0, 3).map(byId)} {...gridProps} />
     </section>}
     <section className="directory-section">
-      <div className="section-head"><h2>{terms.length ? label(locale, 'Search results', 'نتائج البحث') : isHome ? label(locale, 'All tools', 'كل الأدوات') :
+      <div className="section-head"><h2 tabIndex={-1} ref={sectionTitle}>{terms.length ? label(locale, 'Search results', 'نتائج البحث') : isHome ? label(locale, 'All tools', 'كل الأدوات') :
         collection ? label(locale, 'Saved tools', 'الأدوات المحفوظة') : label(locale, 'Available tools', 'الأدوات المتاحة')}</h2>
         <span className="section-count" aria-live="polite">{displayed.length.toLocaleString(locale)} {label(locale, displayed.length === 1 ? 'tool' : 'tools', 'أداة')}</span>
       </div>
-      {displayed.length ? <ToolGrid items={displayed} {...gridProps} /> : <div className="empty">
+      {displayed.length ? <ToolGrid items={pageItems} {...gridProps} /> : <div className="empty">
         <Search size={24} aria-hidden="true" />
         <p>{collection && !ready ? label(locale, 'Loading tools…', 'جارٍ تحميل الأدوات…') :
           collection === 'favorites' ? label(locale, 'Your favorites will appear here.', 'ستظهر أدواتك المفضلة هنا.') :
@@ -208,6 +218,11 @@ function Directory({ route, favorites, toggleFavorite, recent, ready }: Favorite
           label(locale, 'No tools match this search.', 'لا توجد أدوات تطابق البحث.')}</p>
         {collection && ready && <a className="button secondary" href={href(locale, 'tools')}>{label(locale, 'Browse tools', 'تصفّح الأدوات')}</a>}
       </div>}
+      {pageCount > 1 && <nav className="directory-pagination" aria-label={label(locale, 'Tool directory pages', 'صفحات دليل الأدوات')}>
+        <button type="button" className="button secondary" disabled={currentPage === 0} onClick={() => moveTo(currentPage - 1)}>{label(locale, 'Previous', 'السابق')}</button>
+        <span aria-live="polite">{(currentPage + 1).toLocaleString(locale)} / {pageCount.toLocaleString(locale)}</span>
+        <button type="button" className="button secondary" disabled={currentPage + 1 === pageCount} onClick={() => moveTo(currentPage + 1)}>{label(locale, 'Next', 'التالي')}</button>
+      </nav>}
     </section>
     {isHome && !terms.length && <PartnerLinks locale={locale} />}
   </>
@@ -272,7 +287,7 @@ function Information({ route }: { route: Route }) {
   const l = (en: string, ar: string) => label(locale, en, ar)
   const text = {
     about: [
-      l('Open Kit brings everyday utilities into one workspace. The first release includes 20 tools covering documents, media, privacy, code, text, networking, business, education, design and conversions.', 'يجمع Open Kit الأدوات اليومية في مساحة عمل واحدة. يضم الإصدار الأول 20 أداة للمستندات والوسائط والخصوصية والشيفرات والنصوص والشبكات والأعمال والتعليم والتصميم والتحويلات.'),
+      l('Open Kit brings everyday utilities into one workspace. It includes a growing collection of tools covering documents, media, privacy, code, text, networking, business, education, design and conversions.', 'يجمع Open Kit الأدوات اليومية في مساحة عمل واحدة. يضم مجموعة متنامية من الأدوات للمستندات والوسائط والخصوصية والشيفرات والنصوص والشبكات والأعمال والتعليم والتصميم والتحويلات.'),
       l('Tools run in the browser and are free to use. You can save favorites, revisit recent tools and switch between English and Arabic.', 'تعمل الأدوات داخل المتصفح وهي مجانية. يمكنك حفظ الأدوات المفضلة والعودة إلى الأدوات الأخيرة والتبديل بين الإنجليزية والعربية.'),
     ],
     contact: [

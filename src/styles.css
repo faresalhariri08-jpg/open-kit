@@ -327,3 +327,20 @@ td:not(:first-child) { white-space: nowrap; }
   .invoice-document .invoice-totals { margin-block-start: 1rem; }
   .invoice-document .key-values dt { color: #333; }
 }
+
+.expansion-preview {
+  display: block;
+  max-width: 100%;
+  max-height: 24rem;
+  object-fit: contain;
+  border-radius: .5rem;
+  background: #fff;
+}
+
+.directory-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1rem;
+}

@@ -6,7 +6,7 @@ import './styles.css'
 
 const root = document.getElementById('root')!
 const route = lookup(window.location.pathname)
-const toolComponent = route.tool ? await loadTool[route.tool.id]().catch(() => undefined) : undefined
+const toolComponent = route.tool ? await loadTool(route.tool.id).catch(() => undefined) : undefined
 const app = <App route={route} toolComponent={toolComponent} />
 if (root.querySelector('main') && (!route.tool || toolComponent) && !location.pathname.endsWith('.html')) hydrateRoot(root, app)
 else createRoot(root).render(app)

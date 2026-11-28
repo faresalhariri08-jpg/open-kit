@@ -1,8 +1,9 @@
 import type { ComponentType } from 'react'
-import type { ToolId } from '../registry'
+import { toolsById, type CoreToolId, type ToolId } from '../registry'
+import { groups } from '../expansion/groups'
 import type { Props } from './ui'
 
-export const loadTool: Record<ToolId, () => Promise<ComponentType<Props>>> = {
+const core: Record<CoreToolId, () => Promise<ComponentType<Props>>> = {
   'merge-pdf': () => import('./file-tools').then(module => module.MergePdfTool),
   'extract-pdf-pages': () => import('./file-tools').then(module => module.ExtractPdfTool),
   'compress-image': () => import('./file-tools').then(module => module.CompressImageTool),
@@ -23,4 +24,17 @@ export const loadTool: Record<ToolId, () => Promise<ComponentType<Props>>> = {
   'study-timer': () => import('./everyday-tools').then(module => module.TimerTool),
   'color-palette': () => import('./everyday-tools').then(module => module.PaletteTool),
   'invoice-generator': () => import('./everyday-tools').then(module => module.InvoiceTool),
+}
+
+export async function loadTool(id: ToolId): Promise<ComponentType<Props>> {
+  const tool = toolsById.get(id)
+  if (!tool) throw new Error('Unknown tool')
+  if (!('group' in tool)) return core[tool.id]()
+
+  const [{ operations }, { ExpansionWorkspace }, { createElement }] = await Promise.all([
+    groups[tool.group](), import('../expansion/workspace'), import('react'),
+  ])
+  const operation = operations.find(candidate => candidate.number === tool.number)
+  if (!operation) throw new Error('Missing implementation for ' + id)
+  return props => createElement(ExpansionWorkspace, { ...props, operation, group: tool.group })
 }
