@@ -344,3 +344,19 @@ td:not(:first-child) { white-space: nowrap; }
   gap: .75rem;
   margin-top: 1rem;
 }
+
+.utility-live-panel {
+  display: grid;
+  gap: .9rem;
+  border: 1px solid currentColor;
+  border-radius: .7rem;
+  padding: 1rem;
+}
+.utility-live-panel p { margin: 0; }
+.utility-timer-value { font-size: clamp(2rem, 5vw, 4rem); font-variant-numeric: tabular-nums; }
+.utility-typing-passage { padding: .8rem; border-inline-start: .2rem solid #8a3e61; line-height: 1.6; }
+.utility-symbol-keys { display: flex; flex-wrap: wrap; gap: .4rem; }
+.utility-symbol-keys .button { min-inline-size: 2.5rem; padding-inline: .65rem; }
+.utility-clock-list { display: grid; gap: .55rem; padding-inline-start: 1.5rem; }
+.utility-focus-solid :is(button,input):focus-visible { outline: 3px solid #c75e99; outline-offset: .2rem; }
+.utility-focus-dotted :is(button,input):focus-visible { outline: 3px dotted currentColor; outline-offset: .2rem; }

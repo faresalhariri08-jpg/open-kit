@@ -32,9 +32,11 @@ Official Cloudflare references: [Static HTML](https://developers.cloudflare.com/
 
 ## Tool catalog
 
-Open Kit includes the 20 original routes and the verified operation registry under `src/expansion/`. The source catalog contains 1,000 proposed entries. Run `npm run catalog:status` for the published and remaining counts or `npm run catalog:status -- --list-pending` for the remaining entries.
+Open Kit includes 1,000 tool pages per language. The 20 original routes remain available and the operation registry under `src/expansion/` maps 997 of the numbered proposals. Run `npm run catalog:status -- --list-pending` to view current counts and deferred entries.
 
-Most tools work on local files or supplied values. Image editors accept PNG and JPEG unless specified otherwise. Audio editors accept uncompressed WAV. The video tools inspect file tracks and move compatible codecs between containers without re-encoding. A supported input format and any output constraints appear on the tool's page.
+Files stay on your device. Video and audio conversion use a pinned FFmpeg WebAssembly build loaded on demand. PDFs use PDF.js and QPDF for local rendering and password operations. OCR models support English and Arabic and load from this site. The app can save drafts in browser storage when you select **Save draft locally**.
+
+See the [security and input limits](docs/security.md) for supported formats, file sizes, and processing limits.
 
 ## Contact and optional revenue
 

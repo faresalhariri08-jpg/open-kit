@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFile, readdir } from 'node:fs/promises'
+import { readFile, readdir, stat } from 'node:fs/promises'
 import { test } from 'node:test'
 import { join } from 'node:path'
 import { lookup, routes } from '../src/registry.ts'
@@ -23,6 +23,7 @@ test('all static routes include localized metadata, page content, working intern
     assert.match(html, /<h1>/, file)
     assert.match(html, /name="description"/, file)
     assert.match(html, /Content-Security-Policy/, file)
+    assert.match(html, /script-src 'self' 'wasm-unsafe-eval';/, file)
     assert(!html.includes('<!-- app -->') && !html.includes('renderToString') && !html.includes('<!--$?-->'), file)
     const title = /<title>(.*?)<\/title>/.exec(html)?.[1]
     assert(title && !titles.has(title), file + ' ' + title)
@@ -58,10 +59,20 @@ test('sitemap, robots and both 404s are present with appropriate indexing direct
 
 test('static host policy prohibits external uploads, forbids native form posts and scopes Workers', async () => {
   const headers = await readFile('dist/_headers', 'utf8')
-  assert.match(headers, /script-src 'self';/)
+  assert.match(headers, /script-src 'self' 'wasm-unsafe-eval';/)
   assert.match(headers, /connect-src 'self';/)
   assert.match(headers, /worker-src 'self';/)
   assert.match(headers, /form-action 'none'/)
   assert.match(headers, /X-Content-Type-Options: nosniff/)
   assert.match(headers, /Referrer-Policy: no-referrer/)
+})
+
+test('deployment assets fit the Cloudflare Pages free plan and ship one compressed FFmpeg core', async () => {
+  const files = (await readdir('dist', { recursive: true, withFileTypes: true })).filter(entry => entry.isFile())
+  assert(files.length <= 20_000)
+  for (const file of files) {
+    assert((await stat(join(file.parentPath, file.name))).size <= 25 * 1024 ** 2, file.name)
+  }
+  assert.equal(files.filter(file => /^ffmpeg-core\.wasm-.*\.gz$/.test(file.name)).length, 1)
+  assert(!files.some(file => /^ffmpeg-core-.*\.wasm$/.test(file.name)))
 })

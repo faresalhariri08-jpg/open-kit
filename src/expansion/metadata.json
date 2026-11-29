@@ -266,6 +266,25 @@
     "keywords": "PDF pages and layout"
   },
   {
+    "number": 17,
+    "id": "pdf-poster-tiler",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF poster tiler",
+      "تقسيم ملصق PDF إلى أوراق متداخلة"
+    ],
+    "description": [
+      "Process a PDF locally. Scanned pages need OCR for text extraction.",
+      "عالج PDF محليًا. تحتاج الصفحات الممسوحة إلى OCR لاستخراج نصها."
+    ],
+    "instructions": [
+      "Provide PDF document, Page number (starts at 1), Tile width (pt), and Tile height (pt) and the remaining fields, then run the tool.",
+      "أدخل مستند PDF ورقم الصفحة بدءًا من ١ وعرض البلاطة بالنقاط وارتفاع البلاطة بالنقاط والحقول المتبقية، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF pages and layout"
+  },
+  {
     "number": 18,
     "id": "pdf-header-and-footer-stamper",
     "group": "files",
@@ -338,6 +357,25 @@
     "instructions": [
       "Provide PDF file and Background color, then run the tool.",
       "أدخل ملف PDF ولون الخلفية، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF pages and layout"
+  },
+  {
+    "number": 22,
+    "id": "pdf-bleed-and-crop-mark-generator",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF bleed and crop mark generator",
+      "إضافة مساحة نزف وعلامات قص إلى PDF"
+    ],
+    "description": [
+      "Add crop marks and PDF trim/bleed boxes around unrotated pages. The bleed padding is blank.",
+      "أضف علامات القص وحدود النزف والقص إلى الصفحات غير المدوّرة. يبقى هامش النزف فارغًا."
+    ],
+    "instructions": [
+      "Provide PDF document, Bleed padding (pt), and Crop mark length (pt), then run the tool.",
+      "أدخل مستند PDF وهامش النزف بالنقاط وطول علامة القص بالنقاط، ثم شغّل الأداة."
     ],
     "keywords": "PDF pages and layout"
   },
@@ -418,6 +456,25 @@
     "keywords": "PDF conversion, forms, and privacy"
   },
   {
+    "number": 27,
+    "id": "pdf-to-image-converter",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF to image converter",
+      "تحويل صفحة PDF إلى صورة PNG"
+    ],
+    "description": [
+      "Process a PDF locally. Scanned pages need OCR for text extraction.",
+      "عالج PDF محليًا. تحتاج الصفحات الممسوحة إلى OCR لاستخراج نصها."
+    ],
+    "instructions": [
+      "Provide PDF document, Page number (starts at 1), and Render DPI (72–216), then run the tool.",
+      "أدخل مستند PDF ورقم الصفحة بدءًا من ١ والدقة من ٧٢ إلى ٢١٦ نقطة في البوصة، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
     "number": 28,
     "id": "images-to-pdf-converter",
     "group": "files",
@@ -437,6 +494,63 @@
     "keywords": "PDF conversion, forms, and privacy"
   },
   {
+    "number": 29,
+    "id": "pdf-to-plain-text-extractor",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF to plain text extractor",
+      "استخراج النص العادي من PDF"
+    ],
+    "description": [
+      "Process a PDF locally. Scanned pages need OCR for text extraction.",
+      "عالج PDF محليًا. تحتاج الصفحات الممسوحة إلى OCR لاستخراج نصها."
+    ],
+    "instructions": [
+      "Provide PDF document, then run the tool.",
+      "أدخل مستند PDF، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
+    "number": 30,
+    "id": "scanned-pdf-ocr",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "Scanned PDF OCR",
+      "التعرّف على النص في PDF الممسوح"
+    ],
+    "description": [
+      "Recognize English or Arabic text on one selected PDF page. OCR models load from Open Kit.",
+      "تعرّف على النص الإنجليزي أو العربي في صفحة PDF تختارها. تُحمّل النماذج من Open Kit."
+    ],
+    "instructions": [
+      "Provide PDF document, Page number (starts at 1), and Recognition language, then run the tool.",
+      "أدخل مستند PDF ورقم الصفحة بدءًا من ١ ولغة التعرف، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
+    "number": 31,
+    "id": "pdf-embedded-image-extractor",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF embedded image extractor",
+      "استخراج الصور المضمّنة من PDF"
+    ],
+    "description": [
+      "Process a PDF locally. Scanned pages need OCR for text extraction.",
+      "عالج PDF محليًا. تحتاج الصفحات الممسوحة إلى OCR لاستخراج نصها."
+    ],
+    "instructions": [
+      "Provide PDF document and Page number (starts at 1), then run the tool.",
+      "أدخل مستند PDF ورقم الصفحة بدءًا من ١، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
     "number": 32,
     "id": "pdf-embedded-attachment-extractor",
     "group": "files",
@@ -452,6 +566,25 @@
     "instructions": [
       "Provide PDF file, then run the tool.",
       "أدخل ملف PDF، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
+    "number": 33,
+    "id": "pdf-table-to-csv-extractor",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF table to CSV extractor",
+      "استخراج جدول PDF إلى CSV بإحداثيات الأعمدة"
+    ],
+    "description": [
+      "Extract a text table using left column coordinates in PDF points. Review merged cells and unusual layouts after export.",
+      "استخرج جدولاً نصيًا باستخدام إحداثيات حدود الأعمدة اليسرى بنقاط PDF. راجع الخلايا المدمجة والتنسيقات غير المعتادة."
+    ],
+    "instructions": [
+      "Provide PDF document, Page number (starts at 1), and Column left positions in PDF points, comma-separated, then run the tool.",
+      "أدخل مستند PDF ورقم الصفحة بدءًا من ١ وحدود الأعمدة اليسرى بنقاط PDF مفصولة بفواصل، ثم شغّل الأداة."
     ],
     "keywords": "PDF conversion, forms, and privacy"
   },
@@ -494,6 +627,25 @@
     "keywords": "PDF conversion, forms, and privacy"
   },
   {
+    "number": 36,
+    "id": "pdf-form-and-annotation-flattener",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF form and annotation flattener",
+      "تسطيح حقول PDF والتعليقات المرئية"
+    ],
+    "description": [
+      "Rasterize each page and its visible annotations to a fresh PDF. Text selection, links and interactive fields are removed. Up to 20 pages.",
+      "حوّل كل صفحة وتعليقاتها المرئية إلى صور في PDF جديد. تزال إمكانية تحديد النص والروابط والحقول التفاعلية. الحد ٢٠ صفحة."
+    ],
+    "instructions": [
+      "Provide PDF document and Render DPI (72–216), then run the tool.",
+      "أدخل مستند PDF والدقة من ٧٢ إلى ٢١٦ نقطة في البوصة، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
     "number": 37,
     "id": "pdf-annotation-extractor",
     "group": "files",
@@ -528,6 +680,25 @@
     "instructions": [
       "Provide PDF file, then run the tool.",
       "أدخل ملف PDF، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
+    "number": 39,
+    "id": "pdf-bookmark-editor",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF bookmark editor",
+      "تحرير الإشارات المرجعية في PDF"
+    ],
+    "description": [
+      "Replace the PDF outline with named page bookmarks from a list.",
+      "استبدل فهرس PDF بإشارات مرجعية مسماة من القائمة."
+    ],
+    "instructions": [
+      "Provide PDF document and New bookmarks: Title | page number, one per line, then run the tool.",
+      "أدخل مستند PDF والإشارات الجديدة: العنوان | رقم الصفحة، واحدة في كل سطر، ثم شغّل الأداة."
     ],
     "keywords": "PDF conversion, forms, and privacy"
   },
@@ -608,6 +779,139 @@
     "keywords": "PDF conversion, forms, and privacy"
   },
   {
+    "number": 44,
+    "id": "pdf-password-protector",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF password protector",
+      "حماية PDF بكلمة مرور باستخدام AES-256"
+    ],
+    "description": [
+      "Process a PDF locally. Scanned pages need OCR for text extraction.",
+      "عالج PDF محليًا. تحتاج الصفحات الممسوحة إلى OCR لاستخراج نصها."
+    ],
+    "instructions": [
+      "Provide PDF document and Password (8–100 characters), then run the tool.",
+      "أدخل مستند PDF وكلمة مرور من ٨ إلى ١٠٠ محرف، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
+    "number": 45,
+    "id": "pdf-password-remover-with-the-current-password",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF password remover with the current password",
+      "إزالة كلمة مرور PDF باستخدام كلمة المرور الحالية"
+    ],
+    "description": [
+      "Process a PDF locally. Scanned pages need OCR for text extraction.",
+      "عالج PDF محليًا. تحتاج الصفحات الممسوحة إلى OCR لاستخراج نصها."
+    ],
+    "instructions": [
+      "Provide PDF document and Current password, then run the tool.",
+      "أدخل مستند PDF وكلمة المرور الحالية، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
+    "number": 46,
+    "id": "pdf-permanent-redactor",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF permanent redactor",
+      "تنقيح PDF نهائيًا بحذف بكسلات المناطق المحددة"
+    ],
+    "description": [
+      "Create a new image-only PDF with black pixels replacing the listed regions. Original text, attachments and annotations are excluded. Review every region visually before sharing.",
+      "أنشئ PDF جديدًا من الصور باستبدال بكسلات المناطق المذكورة بالأسود. يُزال النص والمرفقات والتعليقات الأصلية. راجع كل منطقة بصريًا قبل المشاركة."
+    ],
+    "instructions": [
+      "Provide PDF document, One rectangle per line: page, x, y from top left, width, height (pt), and Render DPI (72–216), then run the tool.",
+      "أدخل مستند PDF ومستطيل لكل سطر: الصفحة، س، ص من أعلى اليسار، العرض، الارتفاع بالنقاط والدقة من ٧٢ إلى ٢١٦ نقطة في البوصة، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
+    "number": 47,
+    "id": "pdf-digital-signature-inspector",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF digital signature inspector",
+      "فحص حقول التوقيعات الرقمية في PDF"
+    ],
+    "description": [
+      "Inspect signature metadata and byte ranges. Cryptographic validity and certificate trust are outside this inspection.",
+      "افحص البيانات الوصفية ونطاقات البايت للتوقيع. لا يتضمن الفحص الصلاحية التشفيرية أو الثقة بالشهادة."
+    ],
+    "instructions": [
+      "Provide PDF document, then run the tool.",
+      "أدخل مستند PDF، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
+    "number": 48,
+    "id": "pdf-text-search-with-page-references",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF text search with page references",
+      "البحث في نص PDF مع أرقام الصفحات"
+    ],
+    "description": [
+      "Process a PDF locally. Scanned pages need OCR for text extraction.",
+      "عالج PDF محليًا. تحتاج الصفحات الممسوحة إلى OCR لاستخراج نصها."
+    ],
+    "instructions": [
+      "Provide PDF document and Search phrase, then run the tool.",
+      "أدخل مستند PDF وعبارة البحث، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
+    "number": 49,
+    "id": "pdf-page-thumbnail-contact-sheet",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF page thumbnail contact sheet",
+      "عمل لوحة صور مصغرة من صفحات PDF"
+    ],
+    "description": [
+      "Process a PDF locally. Scanned pages need OCR for text extraction.",
+      "عالج PDF محليًا. تحتاج الصفحات الممسوحة إلى OCR لاستخراج نصها."
+    ],
+    "instructions": [
+      "Provide PDF document and Columns, then run the tool.",
+      "أدخل مستند PDF وعدد الأعمدة، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
+    "number": 50,
+    "id": "pdf-visual-comparison",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF visual comparison",
+      "مقارنة صفحتين بصريًا من ملفي PDF"
+    ],
+    "description": [
+      "Process a PDF locally. Scanned pages need OCR for text extraction.",
+      "عالج PDF محليًا. تحتاج الصفحات الممسوحة إلى OCR لاستخراج نصها."
+    ],
+    "instructions": [
+      "Provide Two PDF files in order and Page number (starts at 1), then run the tool.",
+      "أدخل ملفا PDF بالترتيب ورقم الصفحة بدءًا من ١، ثم شغّل الأداة."
+    ],
+    "keywords": "PDF conversion, forms, and privacy"
+  },
+  {
     "number": 52,
     "id": "image-cropper",
     "group": "image",
@@ -661,6 +965,25 @@
     "instructions": [
       "Provide PNG or JPEG image and Direction, then run the tool.",
       "أدخل صورة PNG أو JPEG والاتجاه، ثم شغّل الأداة."
+    ],
+    "keywords": "Image editing"
+  },
+  {
+    "number": 55,
+    "id": "image-perspective-straightener",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "Image perspective straightener",
+      "تصحيح منظور الصورة من أربع زوايا"
+    ],
+    "description": [
+      "Image perspective straightener. Work locally with your own inputs.",
+      "تصحيح منظور الصورة من أربع زوايا. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG image, Corners from top left clockwise: x,y; x,y; x,y; x,y, Output width (px), and Output height (px), then run the tool.",
+      "أدخل صورة PNG أو JPEG والزوايا مع عقارب الساعة بدءًا من أعلى اليسار: س،ص؛ س،ص؛ س،ص؛ س،ص وعرض الناتج بالبكسل وارتفاع الناتج بالبكسل، ثم شغّل الأداة."
     ],
     "keywords": "Image editing"
   },
@@ -794,6 +1117,44 @@
     "instructions": [
       "Provide PNG or JPEG images, Columns, and Cell size (px), then run the tool.",
       "أدخل صور PNG أو JPEG والأعمدة وحجم الخلية بالبكسل، ثم شغّل الأداة."
+    ],
+    "keywords": "Image editing"
+  },
+  {
+    "number": 63,
+    "id": "panorama-photo-stitcher",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "Panorama photo stitcher",
+      "دمج صور بانوراما أفقية مع مزج التداخل"
+    ],
+    "description": [
+      "Panorama photo stitcher. Work locally with your own inputs.",
+      "دمج صور بانوراما أفقية مع مزج التداخل. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG images and Overlap between neighboring photos (px), then run the tool.",
+      "أدخل صور PNG أو JPEG والتداخل بين الصور المجاورة بالبكسل، ثم شغّل الأداة."
+    ],
+    "keywords": "Image editing"
+  },
+  {
+    "number": 64,
+    "id": "photo-grid-splitter",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "Photo grid splitter",
+      "تقسيم الصورة إلى شبكة أجزاء"
+    ],
+    "description": [
+      "Photo grid splitter. Work locally with your own inputs.",
+      "تقسيم الصورة إلى شبكة أجزاء. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG image, Columns, and Rows, then run the tool.",
+      "أدخل صورة PNG أو JPEG والأعمدة والصفوف، ثم شغّل الأداة."
     ],
     "keywords": "Image editing"
   },
@@ -1026,6 +1387,44 @@
     "keywords": "Image optimization and formats"
   },
   {
+    "number": 77,
+    "id": "image-compressor-with-target-file-size",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "Image compressor with target file size",
+      "ضغط الصورة إلى حجم JPEG مستهدف"
+    ],
+    "description": [
+      "Image compressor with target file size. Work locally with your own inputs.",
+      "ضغط الصورة إلى حجم JPEG مستهدف. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG image and Maximum file size (KiB), then run the tool.",
+      "أدخل صورة PNG أو JPEG وأقصى حجم للملف بالكيلوبايت الثنائي، ثم شغّل الأداة."
+    ],
+    "keywords": "Image optimization and formats"
+  },
+  {
+    "number": 78,
+    "id": "image-encoding-quality-comparison",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "Image encoding quality comparison",
+      "مقارنة مقاسي وجودة ترميز JPEG"
+    ],
+    "description": [
+      "Image encoding quality comparison. Work locally with your own inputs.",
+      "مقارنة مقاسي وجودة ترميز JPEG. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG image, First quality, and Second quality, then run the tool.",
+      "أدخل صورة PNG أو JPEG والجودة الأولى والجودة الثانية، ثم شغّل الأداة."
+    ],
+    "keywords": "Image optimization and formats"
+  },
+  {
     "number": 79,
     "id": "batch-image-optimization",
     "group": "image",
@@ -1121,6 +1520,25 @@
     "keywords": "Image optimization and formats"
   },
   {
+    "number": 84,
+    "id": "animated-image-frame-extractor",
+    "group": "animations",
+    "category": "image",
+    "name": [
+      "Animated image frame extractor",
+      "استخراج إطارات GIF متحرك كصور PNG"
+    ],
+    "description": [
+      "Extract composited frames from an animated GIF as individual PNG files in a ZIP.",
+      "استخرج إطارات GIF المتحرك كصور PNG داخل ملف ZIP."
+    ],
+    "instructions": [
+      "Provide Animated GIF file, then run the tool.",
+      "أدخل ملف GIF متحرك، ثم شغّل الأداة."
+    ],
+    "keywords": "Image optimization and formats"
+  },
+  {
     "number": 85,
     "id": "transparent-image-background-flattener",
     "group": "image",
@@ -1155,6 +1573,44 @@
     "instructions": [
       "Provide PNG or JPEG image, then run the tool.",
       "أدخل صورة PNG أو JPEG، ثم شغّل الأداة."
+    ],
+    "keywords": "Image optimization and formats"
+  },
+  {
+    "number": 87,
+    "id": "svg-to-raster-image-converter",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "SVG to raster image converter",
+      "تصيير SVG إلى صورة PNG"
+    ],
+    "description": [
+      "Render safe vector shapes to PNG. External references, scripts and system fonts are excluded.",
+      "صيّر الأشكال المتجهية الآمنة إلى PNG. تُستبعد المراجع الخارجية والنصوص البرمجية وخطوط النظام."
+    ],
+    "instructions": [
+      "Provide SVG source and Raster width (px), then run the tool.",
+      "أدخل شيفرة SVG وعرض الصورة بالبكسل، ثم شغّل الأداة."
+    ],
+    "keywords": "Image optimization and formats"
+  },
+  {
+    "number": 88,
+    "id": "raster-image-to-svg-tracer",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "Raster image to SVG tracer",
+      "تتبع صورة نقطية إلى مسارات SVG"
+    ],
+    "description": [
+      "Generate editable SVG paths by tracing color runs of a reduced-resolution image.",
+      "أنشئ مسارات SVG قابلة للتحرير بتتبع مقاطع الألوان لصورة منخفضة الدقة."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG image and Sampling width (pixels), then run the tool.",
+      "أدخل صورة PNG أو JPEG وعرض العينة بالبكسل، ثم شغّل الأداة."
     ],
     "keywords": "Image optimization and formats"
   },
@@ -1212,6 +1668,25 @@
     "instructions": [
       "Provide PNG or JPEG image and Levels per color channel, then run the tool.",
       "أدخل صورة PNG أو JPEG والدرجات لكل قناة لونية، ثم شغّل الأداة."
+    ],
+    "keywords": "Image optimization and formats"
+  },
+  {
+    "number": 92,
+    "id": "jpeg-chroma-subsampling-preview",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "JPEG chroma subsampling preview",
+      "معاينة تقليل عينات اللون 4:2:0 في JPEG"
+    ],
+    "description": [
+      "JPEG chroma subsampling preview. Work locally with your own inputs.",
+      "معاينة تقليل عينات اللون 4:2:0 في JPEG. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG image, then run the tool.",
+      "أدخل صورة PNG أو JPEG، ثم شغّل الأداة."
     ],
     "keywords": "Image optimization and formats"
   },
@@ -1330,6 +1805,25 @@
     "keywords": "Image optimization and formats"
   },
   {
+    "number": 99,
+    "id": "image-captioned-contact-sheet",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "Image captioned contact sheet",
+      "إنشاء لوحة صور مع عناوين الملفات"
+    ],
+    "description": [
+      "Image captioned contact sheet. Work locally with your own inputs.",
+      "إنشاء لوحة صور مع عناوين الملفات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG and JPEG photos and Columns, then run the tool.",
+      "أدخل صور PNG وJPEG وعدد الأعمدة، ثم شغّل الأداة."
+    ],
+    "keywords": "Image optimization and formats"
+  },
+  {
     "number": 100,
     "id": "image-file-format-identifier",
     "group": "image",
@@ -1347,6 +1841,82 @@
       "أدخل ملف الصورة، ثم شغّل الأداة."
     ],
     "keywords": "Image optimization and formats"
+  },
+  {
+    "number": 101,
+    "id": "exif-and-iptc-metadata-viewer",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "EXIF and IPTC metadata viewer",
+      "عرض وسوم EXIF وIPTC للصور"
+    ],
+    "description": [
+      "EXIF and IPTC metadata viewer. Work locally with your own inputs.",
+      "عرض وسوم EXIF وIPTC للصور. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG image, then run the tool.",
+      "أدخل صورة PNG أو JPEG، ثم شغّل الأداة."
+    ],
+    "keywords": "Image cleanup and analysis"
+  },
+  {
+    "number": 103,
+    "id": "exif-date-and-caption-editor",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "EXIF date and caption editor",
+      "تعديل تاريخ EXIF ووصف الصورة"
+    ],
+    "description": [
+      "EXIF date and caption editor. Work locally with your own inputs.",
+      "تعديل تاريخ EXIF ووصف الصورة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide JPEG photo, Capture date/time (YYYY:MM:DD HH:mm:ss), and ASCII caption, then run the tool.",
+      "أدخل صورة JPEG وتاريخ التصوير بصيغة سنة:شهر:يوم ساعة:دقيقة:ثانية والوصف بمحارف ASCII، ثم شغّل الأداة."
+    ],
+    "keywords": "Image cleanup and analysis"
+  },
+  {
+    "number": 104,
+    "id": "image-gps-coordinate-extractor",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "Image GPS coordinate extractor",
+      "استخراج إحداثيات GPS من بيانات الصورة"
+    ],
+    "description": [
+      "Image GPS coordinate extractor. Work locally with your own inputs.",
+      "استخراج إحداثيات GPS من بيانات الصورة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide JPEG photo, then run the tool.",
+      "أدخل صورة JPEG، ثم شغّل الأداة."
+    ],
+    "keywords": "Image cleanup and analysis"
+  },
+  {
+    "number": 105,
+    "id": "exif-orientation-fixer",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "EXIF orientation fixer",
+      "تصحيح اتجاه الصورة وفق EXIF"
+    ],
+    "description": [
+      "EXIF orientation fixer. Work locally with your own inputs.",
+      "تصحيح اتجاه الصورة وفق EXIF. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide JPEG photo, then run the tool.",
+      "أدخل صورة JPEG، ثم شغّل الأداة."
+    ],
+    "keywords": "Image cleanup and analysis"
   },
   {
     "number": 106,
@@ -1425,6 +1995,25 @@
     "keywords": "Image cleanup and analysis"
   },
   {
+    "number": 110,
+    "id": "near-duplicate-photo-finder",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "Near-duplicate photo finder",
+      "البحث عن الصور المتشابهة"
+    ],
+    "description": [
+      "Near-duplicate photo finder. Work locally with your own inputs.",
+      "البحث عن الصور المتشابهة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG photos and Maximum perceptual hash distance, then run the tool.",
+      "أدخل صور PNG أو JPEG وأقصى فرق في البصمة الإدراكية، ثم شغّل الأداة."
+    ],
+    "keywords": "Image cleanup and analysis"
+  },
+  {
     "number": 111,
     "id": "image-edge-detector",
     "group": "image",
@@ -1463,6 +2052,44 @@
     "keywords": "Image cleanup and analysis"
   },
   {
+    "number": 113,
+    "id": "photo-red-eye-reduction",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "Photo red-eye reduction",
+      "تقليل احمرار العين في منطقة محددة"
+    ],
+    "description": [
+      "Photo red-eye reduction. Work locally with your own inputs.",
+      "تقليل احمرار العين في منطقة محددة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG image, Eye area center (x, y, pixels), and Radius (px), then run the tool.",
+      "أدخل صورة PNG أو JPEG ومركز منطقة العين (س، ص بالبكسل) ونصف القطر بالبكسل، ثم شغّل الأداة."
+    ],
+    "keywords": "Image cleanup and analysis"
+  },
+  {
+    "number": 114,
+    "id": "scanned-document-shadow-cleanup",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "Scanned-document shadow cleanup",
+      "تقليل ظلال المستندات الممسوحة"
+    ],
+    "description": [
+      "Scanned-document shadow cleanup. Work locally with your own inputs.",
+      "تقليل ظلال المستندات الممسوحة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG image and Background radius (px), then run the tool.",
+      "أدخل صورة PNG أو JPEG ونصف قطر تقدير الخلفية بالبكسل، ثم شغّل الأداة."
+    ],
+    "keywords": "Image cleanup and analysis"
+  },
+  {
     "number": 115,
     "id": "document-image-binarizer",
     "group": "image",
@@ -1482,6 +2109,44 @@
     "keywords": "Image cleanup and analysis"
   },
   {
+    "number": 116,
+    "id": "document-photo-deskew",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "Document photo deskew",
+      "تسوية ميل صورة المستند بزاوية محددة"
+    ],
+    "description": [
+      "Document photo deskew. Work locally with your own inputs.",
+      "تسوية ميل صورة المستند بزاوية محددة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG image and Clockwise correction angle (degrees), then run the tool.",
+      "أدخل صورة PNG أو JPEG وزاوية التصحيح مع عقارب الساعة بالدرجات، ثم شغّل الأداة."
+    ],
+    "keywords": "Image cleanup and analysis"
+  },
+  {
+    "number": 117,
+    "id": "image-ocr-to-editable-text",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "Image OCR to editable text",
+      "التعرف على نص الصورة وتحويله إلى نص قابل للتحرير"
+    ],
+    "description": [
+      "Image OCR to editable text. Work locally with your own inputs.",
+      "التعرف على نص الصورة وتحويله إلى نص قابل للتحرير. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG image and Recognition language, then run the tool.",
+      "أدخل صورة PNG أو JPEG ولغة التعرف، ثم شغّل الأداة."
+    ],
+    "keywords": "Image cleanup and analysis"
+  },
+  {
     "number": 118,
     "id": "image-pixel-coordinate-inspector",
     "group": "image",
@@ -1497,6 +2162,25 @@
     "instructions": [
       "Provide PNG or JPEG image, x from the left, and y from the top, then run the tool.",
       "أدخل صورة PNG أو JPEG وس من اليسار وص من الأعلى، ثم شغّل الأداة."
+    ],
+    "keywords": "Image cleanup and analysis"
+  },
+  {
+    "number": 119,
+    "id": "image-color-profile-viewer",
+    "group": "photo",
+    "category": "image",
+    "name": [
+      "Image color profile viewer",
+      "عرض ملف ألوان ICC المضمن في الصورة"
+    ],
+    "description": [
+      "Image color profile viewer. Work locally with your own inputs.",
+      "عرض ملف ألوان ICC المضمن في الصورة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG image, then run the tool.",
+      "أدخل صورة PNG أو JPEG، ثم شغّل الأداة."
     ],
     "keywords": "Image cleanup and analysis"
   },
@@ -1634,6 +2318,234 @@
     "keywords": "Video editing"
   },
   {
+    "number": 127,
+    "id": "video-trimmer",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video trimmer",
+      "قص الفيديو"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file, Start (seconds), and End (seconds), then run the tool.",
+      "أدخل ملف فيديو والبداية بالثواني والنهاية بالثواني، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 128,
+    "id": "video-compressor",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video compressor",
+      "ضغط الفيديو"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file, Compression (18–40, Higher reduces quality), and Maximum height (px), then run the tool.",
+      "أدخل ملف فيديو والضغط من ١٨ إلى ٤٠، الأعلى يقلل الجودة وأقصى ارتفاع بالبكسل، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 129,
+    "id": "video-clip-joiner",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video clip joiner",
+      "ضم مقاطع الفيديو"
+    ],
+    "description": [
+      "Join 2–8 clips. Audio is preserved when every input has an audio track. The combined input may be up to 90 seconds.",
+      "اضمم من مقطعين إلى ٨ مقاطع. يُحفظ الصوت عند وجوده في كل المقاطع. الحد الإجمالي ٩٠ ثانية."
+    ],
+    "instructions": [
+      "Provide Video files in order, then run the tool.",
+      "أدخل ملفات الفيديو بالترتيب، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 130,
+    "id": "video-segment-splitter",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video segment splitter",
+      "تقسيم الفيديو إلى مقاطع"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file and Segment length (seconds), then run the tool.",
+      "أدخل ملف فيديو وطول المقطع بالثواني، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 131,
+    "id": "video-cropper",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video cropper",
+      "اقتصاص إطار الفيديو"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file, Width (px, even), Height (px, even), and Left offset (px) and the remaining fields, then run the tool.",
+      "أدخل ملف فيديو والعرض بالبكسل، عدد زوجي والارتفاع بالبكسل، عدد زوجي والإزاحة اليسرى بالبكسل والحقول المتبقية، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 132,
+    "id": "video-resizer",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video resizer",
+      "تغيير أبعاد الفيديو"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file, Width (px, even), and Height (px, even), then run the tool.",
+      "أدخل ملف فيديو والعرض بالبكسل، عدد زوجي والارتفاع بالبكسل، عدد زوجي، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 133,
+    "id": "video-rotator-and-flipper",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video rotator and flipper",
+      "تدوير الفيديو وقلبه"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file and Transform, then run the tool.",
+      "أدخل ملف فيديو والتحويل، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 134,
+    "id": "video-playback-speed-changer",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video playback speed changer",
+      "تغيير سرعة تشغيل الفيديو"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file and Speed multiplier, then run the tool.",
+      "أدخل ملف فيديو ومضاعف السرعة، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 135,
+    "id": "video-reverser",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video reverser",
+      "عكس تشغيل الفيديو والصوت"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file, then run the tool.",
+      "أدخل ملف فيديو، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 136,
+    "id": "video-screenshot-extractor",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video screenshot extractor",
+      "استخراج لقطة من الفيديو"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file and Timestamp (seconds), then run the tool.",
+      "أدخل ملف فيديو والتوقيت بالثواني، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 137,
+    "id": "video-thumbnail-contact-sheet",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video thumbnail contact sheet",
+      "إنشاء لوحة مصغرات للفيديو"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file, Thumbnail count, and Column count, then run the tool.",
+      "أدخل ملف فيديو وعدد الصور المصغرة وعدد الأعمدة، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 138,
+    "id": "video-scene-change-detector",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video scene change detector",
+      "اكتشاف تبدّل المشاهد في الفيديو"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file and Minimum scene change score (0–1), then run the tool.",
+      "أدخل ملف فيديو وأدنى درجة لتغير المشهد من ٠ إلى ١، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
     "number": 139,
     "id": "video-soundtrack-extractor",
     "group": "video",
@@ -1653,6 +2565,25 @@
     "keywords": "Video editing"
   },
   {
+    "number": 140,
+    "id": "video-soundtrack-replacement",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video soundtrack replacement",
+      "استبدال المسار الصوتي للفيديو"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file and Audio file, then run the tool.",
+      "أدخل ملف فيديو وملف صوتي، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
     "number": 141,
     "id": "video-mute-tool",
     "group": "video",
@@ -1668,6 +2599,139 @@
     "instructions": [
       "Provide MP4, MOV, WebM or MKV video, then run the tool.",
       "أدخل فيديو MP4 أو MOV أو WebM أو MKV، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 142,
+    "id": "video-caption-burner",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video caption burner",
+      "دمج الترجمة المرئية بإطارات الفيديو"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file and Caption text, then run the tool.",
+      "أدخل ملف فيديو ونص الترجمة، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 143,
+    "id": "video-closed-caption-extractor",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video closed-caption extractor",
+      "استخراج مسار الترجمة النصية من الفيديو"
+    ],
+    "description": [
+      "Extract embedded text subtitle tracks such as SubRip, ASS and mov_text. Bitmap captions require OCR.",
+      "استخرج مسارات النص المضمنة مثل SubRip وASS وmov_text. تتطلب ترجمات الصور تعرّفًا بصريًا."
+    ],
+    "instructions": [
+      "Provide Video file and Subtitle track index (starting at 1), then run the tool.",
+      "أدخل ملف فيديو ورقم مسار الترجمة بدءًا من ١، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 144,
+    "id": "video-subtitle-track-muxer",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video subtitle track muxer",
+      "إضافة مسار ترجمة اختياري إلى فيديو"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file and Caption text, then run the tool.",
+      "أدخل ملف فيديو ونص الترجمة، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 145,
+    "id": "video-aspect-ratio-letterboxer",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video aspect ratio letterboxer",
+      "إضافة أشرطة لملاءمة نسبة أبعاد الفيديو"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file, Width (px, even), and Height (px, even), then run the tool.",
+      "أدخل ملف فيديو والعرض بالبكسل، عدد زوجي والارتفاع بالبكسل، عدد زوجي، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 146,
+    "id": "video-picture-in-picture-compositor",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video picture-in-picture compositor",
+      "تركيب فيديو داخل فيديو"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video files in order and Overlay width as percent, then run the tool.",
+      "أدخل ملفات الفيديو بالترتيب ونسبة عرض الفيديو المصغّر، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 147,
+    "id": "video-side-by-side-compositor",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video side-by-side compositor",
+      "تركيب مقطعي فيديو جنبًا إلى جنب"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video files in order and Height (px, even), then run the tool.",
+      "أدخل ملفات الفيديو بالترتيب والارتفاع بالبكسل، عدد زوجي، ثم شغّل الأداة."
+    ],
+    "keywords": "Video editing"
+  },
+  {
+    "number": 148,
+    "id": "video-loop-builder",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video loop builder",
+      "تكرار مقطع الفيديو"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file and Number of plays, then run the tool.",
+      "أدخل ملف فيديو وعدد مرات التشغيل، ثم شغّل الأداة."
     ],
     "keywords": "Video editing"
   },
@@ -1708,6 +2772,44 @@
       "أدخل معدل البت (ميغابت/ث) والوقت بالدقائق، ثم شغّل الأداة."
     ],
     "keywords": "Video editing"
+  },
+  {
+    "number": 151,
+    "id": "audio-format-converter",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Audio format converter",
+      "تحويل صيغ الملفات الصوتية"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Audio file and Output format, then run the tool.",
+      "أدخل ملف صوتي وصيغة الإخراج، ثم شغّل الأداة."
+    ],
+    "keywords": "Audio editing"
+  },
+  {
+    "number": 153,
+    "id": "audio-compressor-with-target-bitrate",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Audio compressor with target bitrate",
+      "ضغط الصوت بمعدل بت مستهدف"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Audio file and Target bitrate (kbps), then run the tool.",
+      "أدخل ملف صوتي ومعدل البت المستهدف بالكيلوبت في الثانية، ثم شغّل الأداة."
+    ],
+    "keywords": "Audio editing"
   },
   {
     "number": 154,
@@ -1843,6 +2945,63 @@
     "keywords": "Audio editing"
   },
   {
+    "number": 162,
+    "id": "audio-noise-reduction",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Audio noise reduction",
+      "تقليل ضجيج الصوت"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Audio file and Noise reduction (dB), then run the tool.",
+      "أدخل ملف صوتي وخفض الضجيج بالديسيبل، ثم شغّل الأداة."
+    ],
+    "keywords": "Audio editing"
+  },
+  {
+    "number": 163,
+    "id": "audio-pitch-shifter",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Audio pitch shifter",
+      "تغيير طبقة الصوت مع الحفاظ على المدة"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Audio file and Semitones, then run the tool.",
+      "أدخل ملف صوتي وأنصاف الدرجات الموسيقية، ثم شغّل الأداة."
+    ],
+    "keywords": "Audio editing"
+  },
+  {
+    "number": 164,
+    "id": "audio-tempo-changer-with-pitch-preservation",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Audio tempo changer with pitch preservation",
+      "تغيير إيقاع الصوت مع الحفاظ على طبقته"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Audio file and Tempo multiplier, then run the tool.",
+      "أدخل ملف صوتي ومضاعف الإيقاع، ثم شغّل الأداة."
+    ],
+    "keywords": "Audio editing"
+  },
+  {
     "number": 165,
     "id": "audio-channel-mixer",
     "group": "audio",
@@ -1957,6 +3116,44 @@
     "keywords": "Audio editing"
   },
   {
+    "number": 171,
+    "id": "audio-spectrogram-viewer",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Audio spectrogram viewer",
+      "عرض المخطط الطيفي للصوت"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Audio file and Frequency axis, then run the tool.",
+      "أدخل ملف صوتي ومحور التردد، ثم شغّل الأداة."
+    ],
+    "keywords": "Audio editing"
+  },
+  {
+    "number": 172,
+    "id": "audio-media-tag-editor",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Audio media tag editor",
+      "تحرير بيانات المقاطع الصوتية"
+    ],
+    "description": [
+      "Set title, artist and album tags on a new MP3. Existing tags are removed.",
+      "عيّن وسوم العنوان والفنان والألبوم في MP3 جديد. تزال الوسوم القديمة."
+    ],
+    "instructions": [
+      "Provide Audio file, Title, Artist, and Album, then run the tool.",
+      "أدخل ملف صوتي والعنوان والفنان والألبوم، ثم شغّل الأداة."
+    ],
+    "keywords": "Audio editing"
+  },
+  {
     "number": 173,
     "id": "audio-tag-and-cover-art-remover",
     "group": "audio",
@@ -2014,6 +3211,158 @@
     "keywords": "Audio editing"
   },
   {
+    "number": 176,
+    "id": "video-to-gif-converter",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Video to GIF converter",
+      "تحويل مقطع فيديو إلى GIF"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file, Duration (seconds), Frames per second, and Maximum width (px), then run the tool.",
+      "أدخل ملف فيديو والمدة بالثواني والإطارات في الثانية وأقصى عرض بالبكسل، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 177,
+    "id": "gif-frame-editor",
+    "group": "animations",
+    "category": "media",
+    "name": [
+      "GIF frame editor",
+      "تحرير ترتيب إطارات GIF"
+    ],
+    "description": [
+      "GIF frame editor. Work locally with your own inputs.",
+      "تحرير ترتيب إطارات GIF. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Animated GIF file and Frame order, comma-separated and starting at 1, then run the tool.",
+      "أدخل ملف GIF متحرك وترتيب الإطارات مفصول بفواصل بدءًا من ١، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 178,
+    "id": "gif-loop-count-editor",
+    "group": "animations",
+    "category": "media",
+    "name": [
+      "GIF loop count editor",
+      "تعديل عدد مرات تكرار GIF"
+    ],
+    "description": [
+      "GIF loop count editor. Work locally with your own inputs.",
+      "تعديل عدد مرات تكرار GIF. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Animated GIF file and Repeat count: 0 forever, -1 no repeat, then run the tool.",
+      "أدخل ملف GIF متحرك وعدد التكرار: ٠ بلا حد و-١ بلا تكرار، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 179,
+    "id": "gif-animation-optimizer",
+    "group": "animations",
+    "category": "media",
+    "name": [
+      "GIF animation optimizer",
+      "تحسين GIF بتقليل لوحة ألوان الإطارات"
+    ],
+    "description": [
+      "GIF animation optimizer. Work locally with your own inputs.",
+      "تحسين GIF بتقليل لوحة ألوان الإطارات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Animated GIF file, Maximum colors per frame, and Maximum width (px), then run the tool.",
+      "أدخل ملف GIF متحرك وأقصى عدد ألوان لكل إطار وأقصى عرض بالبكسل، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 180,
+    "id": "image-sequence-to-animated-webp-converter",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Image sequence to animated WebP converter",
+      "تحويل تسلسل صور إلى WebP متحرك"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Images in filename order and Frames per second, then run the tool.",
+      "أدخل الصور بترتيب الأسماء والإطارات في الثانية، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 181,
+    "id": "apng-animation-maker",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "APNG animation maker",
+      "إنشاء رسوم PNG متحركة"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Images in filename order and Frames per second, then run the tool.",
+      "أدخل الصور بترتيب الأسماء والإطارات في الثانية، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 182,
+    "id": "animated-svg-previewer",
+    "group": "animations",
+    "category": "media",
+    "name": [
+      "Animated SVG previewer",
+      "معاينة رسوم SVG متحركة"
+    ],
+    "description": [
+      "Animated SVG previewer. Work locally with your own inputs.",
+      "معاينة رسوم SVG متحركة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Animated SVG source (safe SMIL only), then run the tool.",
+      "أدخل شيفرة SVG متحركة باستخدام SMIL آمن، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 183,
+    "id": "lottie-animation-inspector",
+    "group": "animations",
+    "category": "media",
+    "name": [
+      "Lottie animation inspector",
+      "فحص ملف رسوم Lottie JSON"
+    ],
+    "description": [
+      "Lottie animation inspector. Work locally with your own inputs.",
+      "فحص ملف رسوم Lottie JSON. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Lottie JSON, then run the tool.",
+      "أدخل بيانات Lottie بتنسيق JSON، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
     "number": 184,
     "id": "css-keyframe-generator",
     "group": "design",
@@ -2067,6 +3416,272 @@
     "instructions": [
       "Provide Frames per second and Frame count, then run the tool.",
       "أدخل إطارات في الثانية وعدد الإطارات، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 187,
+    "id": "stop-motion-video-maker",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Stop-motion video maker",
+      "صنع فيديو بتقنية إيقاف الحركة"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Images in filename order and Frames per second, then run the tool.",
+      "أدخل الصور بترتيب الأسماء والإطارات في الثانية، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 188,
+    "id": "animated-slideshow-maker",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Animated slideshow maker",
+      "إنشاء عرض شرائح متحرك"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Images in filename order and Seconds per slide, then run the tool.",
+      "أدخل الصور بترتيب الأسماء والثواني لكل شريحة، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 189,
+    "id": "image-sequence-ping-pong-animation",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Image sequence ping-pong animation",
+      "تحريك تسلسل صور ذهابًا وإيابًا"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Images in filename order and Frames per second, then run the tool.",
+      "أدخل الصور بترتيب الأسماء والإطارات في الثانية، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 190,
+    "id": "storyboard-frame-organizer",
+    "group": "animations",
+    "category": "media",
+    "name": [
+      "Storyboard frame organizer",
+      "تنظيم إطارات لوحة القصة مع التعليقات"
+    ],
+    "description": [
+      "Storyboard frame organizer. Work locally with your own inputs.",
+      "تنظيم إطارات لوحة القصة مع التعليقات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Storyboard images and One caption per frame, in upload order, then run the tool.",
+      "أدخل صور لوحة القصة وتعليق واحد لكل إطار وفق ترتيب الرفع، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 191,
+    "id": "sprite-animation-previewer",
+    "group": "animations",
+    "category": "media",
+    "name": [
+      "Sprite animation previewer",
+      "معاينة رسوم متحركة من لوحة Sprite"
+    ],
+    "description": [
+      "Sprite animation previewer. Work locally with your own inputs.",
+      "معاينة رسوم متحركة من لوحة Sprite. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG sprite sheet, Frame columns, Frame rows, and Frame delay (ms), then run the tool.",
+      "أدخل لوحة رسوم PNG أو JPEG وأعمدة الإطارات وصفوف الإطارات وزمن الإطار بالمللي ثانية، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 192,
+    "id": "frame-interpolation-comparison",
+    "group": "animations",
+    "category": "media",
+    "name": [
+      "Frame interpolation comparison",
+      "مقارنة تكرار الإطارات بالمزج البيني"
+    ],
+    "description": [
+      "Frame interpolation comparison. Work locally with your own inputs.",
+      "مقارنة تكرار الإطارات بالمزج البيني. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PNG or JPEG sprite sheet, Frame columns, Frame rows, and Frame delay (ms), then run the tool.",
+      "أدخل لوحة رسوم PNG أو JPEG وأعمدة الإطارات وصفوف الإطارات وزمن الإطار بالمللي ثانية، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 193,
+    "id": "static-image-pan-and-zoom-animation",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Static image pan-and-zoom animation",
+      "إنشاء حركة تكبير من صورة ثابتة"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Still image, Final zoom, and Duration (seconds), then run the tool.",
+      "أدخل صورة ثابتة والتكبير النهائي والمدة بالثواني، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 194,
+    "id": "text-animation-overlay-maker",
+    "group": "transcode",
+    "category": "media",
+    "name": [
+      "Text animation overlay maker",
+      "إضافة طبقة نص متحركة على الفيديو"
+    ],
+    "description": [
+      "Process supported media locally. Use up to 90 seconds per file and video up to 1080p.",
+      "عالج الوسائط المدعومة محليًا. استخدم ملفات حتى ٩٠ ثانية وفيديو حتى ١٠٨٠ بكسل."
+    ],
+    "instructions": [
+      "Provide Video file, Overlay text, and Horizontal speed (px per second), then run the tool.",
+      "أدخل ملف فيديو والنص المتراكب والسرعة الأفقية بالبكسل في الثانية، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 195,
+    "id": "seamless-animation-loop-checker",
+    "group": "animations",
+    "category": "media",
+    "name": [
+      "Seamless animation loop checker",
+      "فحص سلاسة حلقة GIF عند نقطة التكرار"
+    ],
+    "description": [
+      "Seamless animation loop checker. Work locally with your own inputs.",
+      "فحص سلاسة حلقة GIF عند نقطة التكرار. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Animated GIF file, then run the tool.",
+      "أدخل ملف GIF متحرك، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 196,
+    "id": "subtitle-timeline-previewer",
+    "group": "subtitles",
+    "category": "media",
+    "name": [
+      "Subtitle timeline previewer",
+      "معاينة المخطط الزمني للترجمة"
+    ],
+    "description": [
+      "Subtitle timeline previewer. Work locally with your own inputs.",
+      "معاينة المخطط الزمني للترجمة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide SRT or WebVTT captions and Playhead (seconds), then run the tool.",
+      "أدخل ترجمات SRT أو WebVTT والموضع الحالي بالثواني، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 197,
+    "id": "srt-and-webvtt-subtitle-converter",
+    "group": "subtitles",
+    "category": "media",
+    "name": [
+      "SRT and WebVTT subtitle converter",
+      "تحويل الترجمات بين SRT وWebVTT"
+    ],
+    "description": [
+      "SRT and WebVTT subtitle converter. Work locally with your own inputs.",
+      "تحويل الترجمات بين SRT وWebVTT. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide SRT or WebVTT captions and Output format, then run the tool.",
+      "أدخل ترجمات SRT أو WebVTT وصيغة الإخراج، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 198,
+    "id": "subtitle-offset-and-drift-corrector",
+    "group": "subtitles",
+    "category": "media",
+    "name": [
+      "Subtitle offset and drift corrector",
+      "تصحيح إزاحة الترجمة وانحراف التوقيت"
+    ],
+    "description": [
+      "Subtitle offset and drift corrector. Work locally with your own inputs.",
+      "تصحيح إزاحة الترجمة وانحراف التوقيت. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide SRT or WebVTT captions, Offset (seconds), and Timeline multiplier, then run the tool.",
+      "أدخل ترجمات SRT أو WebVTT والإزاحة بالثواني ومعامل الزمن، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 199,
+    "id": "subtitle-reading-speed-checker",
+    "group": "subtitles",
+    "category": "media",
+    "name": [
+      "Subtitle reading speed checker",
+      "فحص سرعة قراءة الترجمة"
+    ],
+    "description": [
+      "Subtitle reading speed checker. Work locally with your own inputs.",
+      "فحص سرعة قراءة الترجمة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide SRT or WebVTT captions and Maximum characters per second, then run the tool.",
+      "أدخل ترجمات SRT أو WebVTT وأقصى عدد محارف في الثانية، ثم شغّل الأداة."
+    ],
+    "keywords": "Animation and motion graphics"
+  },
+  {
+    "number": 200,
+    "id": "subtitle-text-cleanup",
+    "group": "subtitles",
+    "category": "media",
+    "name": [
+      "Subtitle text cleanup",
+      "تنظيف نص الترجمات"
+    ],
+    "description": [
+      "Subtitle text cleanup. Work locally with your own inputs.",
+      "تنظيف نص الترجمات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide SRT or WebVTT captions, then run the tool.",
+      "أدخل ترجمات SRT أو WebVTT، ثم شغّل الأداة."
     ],
     "keywords": "Animation and motion graphics"
   },
@@ -2432,6 +4047,25 @@
     "keywords": "File management and archives"
   },
   {
+    "number": 220,
+    "id": "filename-transliterator",
+    "group": "language",
+    "category": "general",
+    "name": [
+      "Filename transliterator",
+      "نقل أسماء الملفات إلى أحرف لاتينية"
+    ],
+    "description": [
+      "Normalize European Latin letters in filenames and escape remaining non-ASCII code points.",
+      "بسّط الحروف اللاتينية الأوروبية في أسماء الملفات ورمّز المحارف الأخرى."
+    ],
+    "instructions": [
+      "Provide One filename per line, then run the tool.",
+      "أدخل اسم ملف واحد في كل سطر، ثم شغّل الأداة."
+    ],
+    "keywords": "File management and archives"
+  },
+  {
     "number": 221,
     "id": "download-filename-sanitizer",
     "group": "files",
@@ -2698,6 +4332,63 @@
     "keywords": "Privacy and security"
   },
   {
+    "number": 237,
+    "id": "tls-certificate-decoder",
+    "group": "inspection",
+    "category": "privacy",
+    "name": [
+      "TLS certificate decoder",
+      "فك ترميز شهادة TLS بصيغة X.509"
+    ],
+    "description": [
+      "TLS certificate decoder. Work locally with your own inputs.",
+      "فك ترميز شهادة TLS بصيغة X.509. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PEM or Base64 X.509 certificate, then run the tool.",
+      "أدخل شهادة X.509 بصيغة PEM أو Base64، ثم شغّل الأداة."
+    ],
+    "keywords": "Privacy and security"
+  },
+  {
+    "number": 238,
+    "id": "certificate-chain-viewer-from-supplied-files",
+    "group": "inspection",
+    "category": "privacy",
+    "name": [
+      "Certificate chain viewer from supplied files",
+      "عرض علاقات شهادات TLS من ملفات محلية"
+    ],
+    "description": [
+      "Inspect supplied certificates and check parent signatures among them. Trust-store validation and revocation checks are excluded.",
+      "افحص الشهادات المقدمة وتوقيعاتها ضمن المجموعة. لا يُفحص مخزن الثقة أو إلغاء الشهادة."
+    ],
+    "instructions": [
+      "Provide PEM or DER certificate files, then run the tool.",
+      "أدخل ملفات شهادة PEM أو DER، ثم شغّل الأداة."
+    ],
+    "keywords": "Privacy and security"
+  },
+  {
+    "number": 239,
+    "id": "public-key-fingerprint-calculator",
+    "group": "inspection",
+    "category": "privacy",
+    "name": [
+      "Public key fingerprint calculator",
+      "حساب بصمة SHA-256 للمفتاح العام"
+    ],
+    "description": [
+      "Public key fingerprint calculator. Work locally with your own inputs.",
+      "حساب بصمة SHA-256 للمفتاح العام. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide PEM public key or X.509 certificate, then run the tool.",
+      "أدخل مفتاح عام أو شهادة X.509 بصيغة PEM، ثم شغّل الأداة."
+    ],
+    "keywords": "Privacy and security"
+  },
+  {
     "number": 240,
     "id": "jwk-thumbprint-calculator",
     "group": "privacy",
@@ -2793,6 +4484,25 @@
     "keywords": "Privacy and security"
   },
   {
+    "number": 245,
+    "id": "browser-storage-inventory-for-the-current-site",
+    "group": "activities",
+    "category": "privacy",
+    "name": [
+      "Browser storage inventory for the current site",
+      "جرد التخزين المحلي لموقع Open Kit"
+    ],
+    "description": [
+      "Inspect key names and byte estimates for this origin. Stored values are excluded.",
+      "افحص أسماء المفاتيح وتقديرات البايت لهذا الموقع دون عرض القيم المخزنة."
+    ],
+    "instructions": [
+      "Run the tool to generate a result.",
+      "شغّل الأداة لإنشاء النتيجة."
+    ],
+    "keywords": "Privacy and security"
+  },
+  {
     "number": 246,
     "id": "set-cookie-header-parser",
     "group": "privacy",
@@ -2865,6 +4575,25 @@
     "instructions": [
       "Provide Local file and Digest, then run the tool.",
       "أدخل الملف المحلي والبصمة، ثم شغّل الأداة."
+    ],
+    "keywords": "Privacy and security"
+  },
+  {
+    "number": 250,
+    "id": "secret-sharing-splitter-and-reassembler",
+    "group": "inspection",
+    "category": "privacy",
+    "name": [
+      "Secret sharing splitter and reassembler",
+      "تقسيم سر إلى حصص وإعادة تجميعه"
+    ],
+    "description": [
+      "Split text with a Shamir threshold scheme over GF(256). Use this for your own data and store shares separately.",
+      "قسّم النص باستخدام مخطط شامير على GF(256). استخدمه لبياناتك واحفظ الحصص منفصلة."
+    ],
+    "instructions": [
+      "Provide Action, Secret text or shares, one per line, Threshold when splitting, and Total shares when splitting, then run the tool.",
+      "أدخل الإجراء ونص السر أو الحصص، حصة لكل سطر والحد الأدنى للحصص عند التقسيم وإجمالي الحصص عند التقسيم، ثم شغّل الأداة."
     ],
     "keywords": "Privacy and security"
   },
@@ -3287,6 +5016,25 @@
     "keywords": "Text editing and cleanup"
   },
   {
+    "number": 275,
+    "id": "unicode-lookalike-character-detector",
+    "group": "inspection",
+    "category": "text",
+    "name": [
+      "Unicode lookalike character detector",
+      "كشف محارف Unicode المتشابهة بصريًا"
+    ],
+    "description": [
+      "Unicode lookalike character detector. Work locally with your own inputs.",
+      "كشف محارف Unicode المتشابهة بصريًا. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Text to inspect, then run the tool.",
+      "أدخل النص المراد فحصه، ثم شغّل الأداة."
+    ],
+    "keywords": "Text editing and cleanup"
+  },
+  {
     "number": 276,
     "id": "reading-time-calculator",
     "group": "text",
@@ -3321,6 +5069,25 @@
     "instructions": [
       "Provide Text, Speaking rate (words/min), and Pause time (seconds), then run the tool.",
       "أدخل النص وسرعة الإلقاء (كلمة/دقيقة) وزمن التوقف (ثوانٍ)، ثم شغّل الأداة."
+    ],
+    "keywords": "Writing and editorial"
+  },
+  {
+    "number": 278,
+    "id": "typing-speed-test",
+    "group": "activities",
+    "category": "text",
+    "name": [
+      "Typing speed test",
+      "اختبار سرعة الكتابة ودقتها"
+    ],
+    "description": [
+      "Typing speed test. Work locally with your own inputs.",
+      "اختبار سرعة الكتابة ودقتها. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Passage to type, then run the tool.",
+      "أدخل المقطع المطلوب كتابته، ثم شغّل الأداة."
     ],
     "keywords": "Writing and editorial"
   },
@@ -3420,6 +5187,25 @@
     "keywords": "Writing and editorial"
   },
   {
+    "number": 284,
+    "id": "passive-voice-highlighter",
+    "group": "language",
+    "category": "text",
+    "name": [
+      "Passive voice highlighter",
+      "تمييز عبارات المبني للمجهول بالإنجليزية"
+    ],
+    "description": [
+      "Flag common passive voice patterns in English for manual review.",
+      "ميّز أنماط المبني للمجهول الشائعة بالإنجليزية لمراجعتها يدويًا."
+    ],
+    "instructions": [
+      "Provide Text, then run the tool.",
+      "أدخل النص، ثم شغّل الأداة."
+    ],
+    "keywords": "Writing and editorial"
+  },
+  {
     "number": 285,
     "id": "filler-word-finder",
     "group": "text",
@@ -3435,6 +5221,44 @@
     "instructions": [
       "Provide Text and Lines, then run the tool.",
       "أدخل النص والأسطر، ثم شغّل الأداة."
+    ],
+    "keywords": "Writing and editorial"
+  },
+  {
+    "number": 286,
+    "id": "clich-highlighter",
+    "group": "language",
+    "category": "text",
+    "name": [
+      "Cliché highlighter",
+      "تمييز العبارات الإنجليزية المبتذلة"
+    ],
+    "description": [
+      "Cliché highlighter. Work locally with your own inputs.",
+      "تمييز العبارات الإنجليزية المبتذلة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Text, then run the tool.",
+      "أدخل النص، ثم شغّل الأداة."
+    ],
+    "keywords": "Writing and editorial"
+  },
+  {
+    "number": 287,
+    "id": "british-and-american-spelling-checker",
+    "group": "language",
+    "category": "text",
+    "name": [
+      "British and American spelling checker",
+      "مدقق الإملاء البريطاني والأمريكي"
+    ],
+    "description": [
+      "Review common US and UK spelling variants. Check context before applying suggestions.",
+      "راجع الفروق الإملائية الأمريكية والبريطانية الشائعة وتحقق من السياق قبل التعديل."
+    ],
+    "instructions": [
+      "Provide Text and Preferred spelling, then run the tool.",
+      "أدخل النص والإملاء المفضل، ثم شغّل الأداة."
     ],
     "keywords": "Writing and editorial"
   },
@@ -3530,6 +5354,25 @@
     "instructions": [
       "Provide Text and Search phrase, then run the tool.",
       "أدخل النص وعبارة البحث، ثم شغّل الأداة."
+    ],
+    "keywords": "Writing and editorial"
+  },
+  {
+    "number": 293,
+    "id": "character-name-consistency-checker",
+    "group": "language",
+    "category": "text",
+    "name": [
+      "Character name consistency checker",
+      "فحص اتساق أسماء الشخصيات"
+    ],
+    "description": [
+      "Character name consistency checker. Work locally with your own inputs.",
+      "فحص اتساق أسماء الشخصيات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Text and One character per line, preferred name followed by variants separated by |, then run the tool.",
+      "أدخل النص وشخصية لكل سطر، الاسم المعتمد ثم البدائل مفصولة بعلامة |، ثم شغّل الأداة."
     ],
     "keywords": "Writing and editorial"
   },
@@ -3743,6 +5586,25 @@
     "keywords": "Languages and scripts"
   },
   {
+    "number": 305,
+    "id": "arabic-right-to-left-layout-previewer",
+    "group": "language",
+    "category": "text",
+    "name": [
+      "Arabic right-to-left layout previewer",
+      "معاينة اتجاه النص العربي من اليمين لليسار"
+    ],
+    "description": [
+      "Arabic right-to-left layout previewer. Work locally with your own inputs.",
+      "معاينة اتجاه النص العربي من اليمين لليسار. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Text and Paragraph direction, then run the tool.",
+      "أدخل النص واتجاه الفقرة، ثم شغّل الأداة."
+    ],
+    "keywords": "Languages and scripts"
+  },
+  {
     "number": 306,
     "id": "bidirectional-text-control-character-inspector",
     "group": "text",
@@ -3762,6 +5624,63 @@
     "keywords": "Languages and scripts"
   },
   {
+    "number": 307,
+    "id": "unicode-character-name-and-code-point-finder",
+    "group": "language",
+    "category": "text",
+    "name": [
+      "Unicode character name and code point finder",
+      "العثور على اسم محرف Unicode ونقطة ترميزه"
+    ],
+    "description": [
+      "Unicode character name and code point finder. Work locally with your own inputs.",
+      "العثور على اسم محرف Unicode ونقطة ترميزه. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Text, then run the tool.",
+      "أدخل النص، ثم شغّل الأداة."
+    ],
+    "keywords": "Languages and scripts"
+  },
+  {
+    "number": 308,
+    "id": "unicode-block-and-script-analyzer",
+    "group": "language",
+    "category": "text",
+    "name": [
+      "Unicode block and script analyzer",
+      "تحليل كتل ومحارف Unicode بحسب نظام الكتابة"
+    ],
+    "description": [
+      "Identify common Unicode blocks and scripts for each code point.",
+      "حدّد كتل وأنظمة كتابة Unicode الشائعة لكل نقطة ترميز."
+    ],
+    "instructions": [
+      "Provide Text, then run the tool.",
+      "أدخل النص، ثم شغّل الأداة."
+    ],
+    "keywords": "Languages and scripts"
+  },
+  {
+    "number": 309,
+    "id": "multilingual-keyboard-layout-converter",
+    "group": "language",
+    "category": "text",
+    "name": [
+      "Multilingual keyboard layout converter",
+      "تحويل النص بين تخطيطات لوحات المفاتيح"
+    ],
+    "description": [
+      "Map unshifted keys by position for US, French, Russian and Arabic layouts. Shared punctuation passes through.",
+      "حوّل المفاتيح وفق مواضعها بين التخطيطات الأمريكية والفرنسية والروسية والعربية."
+    ],
+    "instructions": [
+      "Provide Text, Typed layout, and Intended layout, then run the tool.",
+      "أدخل النص والتخطيط المدخل والتخطيط المقصود، ثم شغّل الأداة."
+    ],
+    "keywords": "Languages and scripts"
+  },
+  {
     "number": 310,
     "id": "phonetic-alphabet-converter",
     "group": "text",
@@ -3777,6 +5696,25 @@
     "instructions": [
       "Provide Text, then run the tool.",
       "أدخل النص، ثم شغّل الأداة."
+    ],
+    "keywords": "Languages and scripts"
+  },
+  {
+    "number": 311,
+    "id": "international-phonetic-alphabet-keyboard",
+    "group": "activities",
+    "category": "text",
+    "name": [
+      "International Phonetic Alphabet keyboard",
+      "لوحة مفاتيح الأبجدية الصوتية الدولية IPA"
+    ],
+    "description": [
+      "International Phonetic Alphabet keyboard. Work locally with your own inputs.",
+      "لوحة مفاتيح الأبجدية الصوتية الدولية IPA. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Initial text (optional), then run the tool.",
+      "أدخل نص أولي، اختياري، ثم شغّل الأداة."
     ],
     "keywords": "Languages and scripts"
   },
@@ -3914,6 +5852,25 @@
     "keywords": "Languages and scripts"
   },
   {
+    "number": 319,
+    "id": "gettext-po-file-editor",
+    "group": "language",
+    "category": "developer",
+    "name": [
+      "Gettext PO file editor",
+      "محرر ترجمات Gettext PO"
+    ],
+    "description": [
+      "Gettext PO file editor. Work locally with your own inputs.",
+      "محرر ترجمات Gettext PO. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Gettext PO document, Exact message ID, and New translation, then run the tool.",
+      "أدخل مستند Gettext PO ومعرّف الرسالة المطابق والترجمة الجديدة، ثم شغّل الأداة."
+    ],
+    "keywords": "Languages and scripts"
+  },
+  {
     "number": 320,
     "id": "localization-key-coverage-checker",
     "group": "text",
@@ -4005,6 +5962,25 @@
     "instructions": [
       "Provide Locale and Date (YYYY-MM-DD), then run the tool.",
       "أدخل الإعداد الإقليمي والتاريخ (سنة-شهر-يوم)، ثم شغّل الأداة."
+    ],
+    "keywords": "Languages and scripts"
+  },
+  {
+    "number": 325,
+    "id": "unicode-line-break-previewer",
+    "group": "language",
+    "category": "text",
+    "name": [
+      "Unicode line-break previewer",
+      "معاينة فرص التفاف الأسطر في Unicode"
+    ],
+    "description": [
+      "Preview grapheme-aware line wrapping with locale-aware word segmentation.",
+      "عاين التفاف الأسطر حسب المحارف المركبة مع تجزئة الكلمات وفق اللغة."
+    ],
+    "instructions": [
+      "Provide Text, Maximum graphemes per line, and Segmentation language, then run the tool.",
+      "أدخل النص وأقصى عدد محارف مركبة في السطر ولغة التجزئة، ثم شغّل الأداة."
     ],
     "keywords": "Languages and scripts"
   },
@@ -4446,6 +6422,25 @@
     "keywords": "Structured data"
   },
   {
+    "number": 350,
+    "id": "protocol-buffers-text-schema-viewer",
+    "group": "inspection",
+    "category": "developer",
+    "name": [
+      "Protocol Buffers text schema viewer",
+      "عرض بنية مخطط Protocol Buffers النصي"
+    ],
+    "description": [
+      "Parse .proto messages, enums and fields locally. Imports are listed and are never fetched.",
+      "حلل رسائل .proto والتعدادات والحقول محليًا. تُعرض الواردات دون جلبها."
+    ],
+    "instructions": [
+      "Provide Protocol Buffers .proto source, then run the tool.",
+      "أدخل مصدر Protocol Buffers .proto، ثم شغّل الأداة."
+    ],
+    "keywords": "Structured data"
+  },
+  {
     "number": 351,
     "id": "csv-delimiter-and-quoting-detector",
     "group": "data",
@@ -4499,6 +6494,44 @@
     "instructions": [
       "Provide Text input and Direction, then run the tool.",
       "أدخل النص المدخل والاتجاه، ثم شغّل الأداة."
+    ],
+    "keywords": "Spreadsheets and tabular data"
+  },
+  {
+    "number": 354,
+    "id": "csv-to-xlsx-converter",
+    "group": "publishing",
+    "category": "developer",
+    "name": [
+      "CSV to XLSX converter",
+      "تحويل CSV إلى مصنف XLSX"
+    ],
+    "description": [
+      "Create one Excel sheet from CSV. Values are stored as text so formulas and leading zeros are preserved safely.",
+      "أنشئ ورقة Excel من CSV. تُحفظ القيم كنص لحماية البيانات والأصفار البادئة."
+    ],
+    "instructions": [
+      "Provide CSV with headers, then run the tool.",
+      "أدخل بيانات CSV مع رؤوس، ثم شغّل الأداة."
+    ],
+    "keywords": "Spreadsheets and tabular data"
+  },
+  {
+    "number": 355,
+    "id": "xlsx-to-csv-exporter",
+    "group": "publishing",
+    "category": "developer",
+    "name": [
+      "XLSX to CSV exporter",
+      "تصدير ورقة XLSX إلى CSV"
+    ],
+    "description": [
+      "Export a worksheet using raw cell values and cached formula results. Formula-like CSV values are escaped.",
+      "صدّر ورقة عمل بقيم الخلايا ونتائج الصيغ المحفوظة. تُرمّز القيم الشبيهة بالصيغ في CSV."
+    ],
+    "instructions": [
+      "Provide XLSX workbook and Worksheet name (leave blank for first sheet), then run the tool.",
+      "أدخل مصنف XLSX واسم ورقة العمل، اتركه فارغًا للأولى، ثم شغّل الأداة."
     ],
     "keywords": "Spreadsheets and tabular data"
   },
@@ -4841,6 +6874,25 @@
     "instructions": [
       "Provide Excel date serial (1900 date system), then run the tool.",
       "أدخل رقم تاريخ Excel (نظام ١٩٠٠)، ثم شغّل الأداة."
+    ],
+    "keywords": "Spreadsheets and tabular data"
+  },
+  {
+    "number": 374,
+    "id": "spreadsheet-conditional-formatting-previewer",
+    "group": "publishing",
+    "category": "developer",
+    "name": [
+      "Spreadsheet conditional formatting previewer",
+      "معاينة التنسيق الشرطي للجداول"
+    ],
+    "description": [
+      "Spreadsheet conditional formatting previewer. Work locally with your own inputs.",
+      "معاينة التنسيق الشرطي للجداول. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers, Column heading, Condition, and Comparison value, then run the tool.",
+      "أدخل بيانات CSV مع رؤوس وعنوان العمود والشرط وقيمة المقارنة، ثم شغّل الأداة."
     ],
     "keywords": "Spreadsheets and tabular data"
   },
@@ -5719,6 +7771,25 @@
     "keywords": "Programming utilities"
   },
   {
+    "number": 423,
+    "id": "local-sql-query-runner-for-imported-data",
+    "group": "publishing",
+    "category": "developer",
+    "name": [
+      "Local SQL query runner for imported data",
+      "تشغيل استعلام SQL محليًا على بيانات CSV"
+    ],
+    "description": [
+      "Local SQL query runner for imported data. Work locally with your own inputs.",
+      "تشغيل استعلام SQL محليًا على بيانات CSV. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers and SQLite SELECT statement, table name data, then run the tool.",
+      "أدخل بيانات CSV مع رؤوس واستعلام SELECT في SQLite، اسم الجدول data، ثم شغّل الأداة."
+    ],
+    "keywords": "Programming utilities"
+  },
+  {
     "number": 424,
     "id": "unified-patch-generator-and-applier",
     "group": "developer",
@@ -6175,6 +8246,25 @@
     "keywords": "APIs and logs"
   },
   {
+    "number": 448,
+    "id": "structured-log-colorizer",
+    "group": "publishing",
+    "category": "developer",
+    "name": [
+      "Structured log colorizer",
+      "تلوين السجلات المهيكلة حسب المستوى"
+    ],
+    "description": [
+      "Structured log colorizer. Work locally with your own inputs.",
+      "تلوين السجلات المهيكلة حسب المستوى. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide JSON log entries, one object per line, then run the tool.",
+      "أدخل سجلات JSON، كائن واحد لكل سطر، ثم شغّل الأداة."
+    ],
+    "keywords": "APIs and logs"
+  },
+  {
     "number": 449,
     "id": "stack-trace-formatter",
     "group": "data",
@@ -6365,6 +8455,25 @@
     "keywords": "Networking and URLs"
   },
   {
+    "number": 461,
+    "id": "dns-record-zone-file-validator",
+    "group": "inspection",
+    "category": "networking",
+    "name": [
+      "DNS record zone file validator",
+      "فحص صيغة ملف منطقة DNS"
+    ],
+    "description": [
+      "Check common BIND zone-file record syntax, address families, and CNAME conflicts from pasted text.",
+      "تحقق من صيغة سجلات BIND الشائعة وعائلات العناوين وتعارضات CNAME من النص المدخل."
+    ],
+    "instructions": [
+      "Provide DNS zone text, then run the tool.",
+      "أدخل نص منطقة DNS، ثم شغّل الأداة."
+    ],
+    "keywords": "Networking and URLs"
+  },
+  {
     "number": 463,
     "id": "spf-syntax-inspector",
     "group": "developer",
@@ -6456,6 +8565,25 @@
     "instructions": [
       "Provide MAC address, then run the tool.",
       "أدخل عنوان MAC، ثم شغّل الأداة."
+    ],
+    "keywords": "Networking and URLs"
+  },
+  {
+    "number": 468,
+    "id": "tcp-and-udp-port-reference",
+    "group": "inspection",
+    "category": "networking",
+    "name": [
+      "TCP and UDP port reference",
+      "مرجع منافذ TCP وUDP المحلي"
+    ],
+    "description": [
+      "Search TCP or UDP assignments in a bundled snapshot of the IANA Service Name and Transport Protocol Port Number Registry.",
+      "ابحث في تعيينات TCP وUDP من نسخة محلية لسجل أسماء الخدمات وأرقام المنافذ لدى IANA."
+    ],
+    "instructions": [
+      "Provide Port number or service name and Transport protocol, then run the tool.",
+      "أدخل رقم المنفذ أو اسم الخدمة وبروتوكول النقل، ثم شغّل الأداة."
     ],
     "keywords": "Networking and URLs"
   },
@@ -6612,6 +8740,25 @@
     "keywords": "Accessibility and quality assurance"
   },
   {
+    "number": 477,
+    "id": "color-vision-deficiency-simulator",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "Color vision deficiency simulator",
+      "محاكاة اختلافات رؤية الألوان"
+    ],
+    "description": [
+      "Color vision deficiency simulator. Work locally with your own inputs.",
+      "محاكاة اختلافات رؤية الألوان. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide 6-digit HEX colors separated by spaces and Simulation, then run the tool.",
+      "أدخل ألوان HEX من ٦ خانات مفصولة بمسافات ونوع المحاكاة، ثم شغّل الأداة."
+    ],
+    "keywords": "Accessibility and quality assurance"
+  },
+  {
     "number": 478,
     "id": "grayscale-legibility-previewer",
     "group": "design",
@@ -6684,6 +8831,25 @@
     "instructions": [
       "Provide Pasted HTML source, then run the tool.",
       "أدخل شيفرة HTML ملصقة، ثم شغّل الأداة."
+    ],
+    "keywords": "Accessibility and quality assurance"
+  },
+  {
+    "number": 482,
+    "id": "aria-attribute-validator",
+    "group": "access",
+    "category": "developer",
+    "name": [
+      "ARIA attribute validator",
+      "التحقق من سمات وقيم ARIA في HTML"
+    ],
+    "description": [
+      "Inspect common HTML and ARIA patterns from supplied markup. Results are a static review of supported checks.",
+      "افحص أنماط HTML وARIA الشائعة من الشيفرة المدخلة. النتائج مراجعة ثابتة للفحوص المدعومة."
+    ],
+    "instructions": [
+      "Provide HTML markup, then run the tool.",
+      "أدخل شيفرة HTML، ثم شغّل الأداة."
     ],
     "keywords": "Accessibility and quality assurance"
   },
@@ -6764,6 +8930,44 @@
     "keywords": "Accessibility and quality assurance"
   },
   {
+    "number": 487,
+    "id": "visible-focus-indicator-tester",
+    "group": "access",
+    "category": "developer",
+    "name": [
+      "Visible focus indicator tester",
+      "اختبار ظهور مؤشر التركيز بلوحة المفاتيح"
+    ],
+    "description": [
+      "Tab through interactive controls to compare visible keyboard focus rings.",
+      "تنقّل بين عناصر التحكم بزر Tab لمقارنة حلقات التركيز المرئية."
+    ],
+    "instructions": [
+      "Provide Focus ring example, then run the tool.",
+      "أدخل مثال حلقة التركيز، ثم شغّل الأداة."
+    ],
+    "keywords": "Accessibility and quality assurance"
+  },
+  {
+    "number": 488,
+    "id": "accessible-name-and-description-inspector",
+    "group": "access",
+    "category": "developer",
+    "name": [
+      "Accessible name and description inspector",
+      "فحص الاسم والوصف الميسّرين لعنصر HTML"
+    ],
+    "description": [
+      "Inspect common HTML and ARIA patterns from supplied markup. Results are a static review of supported checks.",
+      "افحص أنماط HTML وARIA الشائعة من الشيفرة المدخلة. النتائج مراجعة ثابتة للفحوص المدعومة."
+    ],
+    "instructions": [
+      "Provide HTML containing the element and any labels and Target ID, then run the tool.",
+      "أدخل شيفرة HTML للعنصر وتسمياته ومعرّف العنصر، ثم شغّل الأداة."
+    ],
+    "keywords": "Accessibility and quality assurance"
+  },
+  {
     "number": 489,
     "id": "repeated-accessible-link-name-checker",
     "group": "web",
@@ -6779,6 +8983,44 @@
     "instructions": [
       "Provide Pasted HTML source, then run the tool.",
       "أدخل شيفرة HTML ملصقة، ثم شغّل الأداة."
+    ],
+    "keywords": "Accessibility and quality assurance"
+  },
+  {
+    "number": 490,
+    "id": "accessible-table-header-association-checker",
+    "group": "access",
+    "category": "developer",
+    "name": [
+      "Accessible table header association checker",
+      "فحص ارتباط رؤوس جداول HTML بالخلايا"
+    ],
+    "description": [
+      "Inspect common HTML and ARIA patterns from supplied markup. Results are a static review of supported checks.",
+      "افحص أنماط HTML وARIA الشائعة من الشيفرة المدخلة. النتائج مراجعة ثابتة للفحوص المدعومة."
+    ],
+    "instructions": [
+      "Provide One HTML table, then run the tool.",
+      "أدخل جدول HTML واحد، ثم شغّل الأداة."
+    ],
+    "keywords": "Accessibility and quality assurance"
+  },
+  {
+    "number": 491,
+    "id": "text-zoom-and-reflow-previewer",
+    "group": "access",
+    "category": "developer",
+    "name": [
+      "Text zoom and reflow previewer",
+      "معاينة تكبير النص والتفافه في عرض ضيق"
+    ],
+    "description": [
+      "Preview normal word wrapping and detect unbroken words wider than a chosen viewport at the selected text zoom.",
+      "عاين التفاف الكلمات الطبيعي واكتشف الكلمات غير القابلة للكسر التي تتجاوز عرض مساحة العرض عند التكبير."
+    ],
+    "instructions": [
+      "Provide Text sample, Viewport width (CSS px), and Text zoom percent, then run the tool.",
+      "أدخل نص المعاينة وعرض مساحة العرض بالبكسل ونسبة تكبير النص، ثم شغّل الأداة."
     ],
     "keywords": "Accessibility and quality assurance"
   },
@@ -6878,6 +9120,44 @@
     "keywords": "Accessibility and quality assurance"
   },
   {
+    "number": 497,
+    "id": "accessible-pdf-tag-tree-viewer",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "Accessible PDF tag tree viewer",
+      "عرض شجرة وسوم إمكانية الوصول في PDF"
+    ],
+    "description": [
+      "Process a PDF locally. Scanned pages need OCR for text extraction.",
+      "عالج PDF محليًا. تحتاج الصفحات الممسوحة إلى OCR لاستخراج نصها."
+    ],
+    "instructions": [
+      "Provide PDF document and Page number (starts at 1), then run the tool.",
+      "أدخل مستند PDF ورقم الصفحة بدءًا من ١، ثم شغّل الأداة."
+    ],
+    "keywords": "Accessibility and quality assurance"
+  },
+  {
+    "number": 498,
+    "id": "pdf-reading-order-previewer",
+    "group": "pdfMore",
+    "category": "pdf",
+    "name": [
+      "PDF reading order previewer",
+      "معاينة ترتيب القراءة المستخرج من PDF"
+    ],
+    "description": [
+      "Inspect text in PDF content-stream order for a selected page.",
+      "افحص النص بترتيب تدفق محتوى PDF لصفحة محددة."
+    ],
+    "instructions": [
+      "Provide PDF document and Page number (starts at 1), then run the tool.",
+      "أدخل مستند PDF ورقم الصفحة بدءًا من ١، ثم شغّل الأداة."
+    ],
+    "keywords": "Accessibility and quality assurance"
+  },
+  {
     "number": 499,
     "id": "caption-speaker-and-sound-cue-checklist",
     "group": "web",
@@ -6973,6 +9253,25 @@
     "keywords": "Color and interface design"
   },
   {
+    "number": 505,
+    "id": "oklch-color-converter",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "OKLCH color converter",
+      "تحويل الألوان بين OKLCH وHEX"
+    ],
+    "description": [
+      "OKLCH color converter. Work locally with your own inputs.",
+      "تحويل الألوان بين OKLCH وHEX. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide HEX or three OKLCH values (L 0–1, C, H°), then run the tool.",
+      "أدخل لون HEX أو ثلاث قيم OKLCH، الإضاءة من ٠ إلى ١، ثم شغّل الأداة."
+    ],
+    "keywords": "Color and interface design"
+  },
+  {
     "number": 506,
     "id": "color-tint-and-shade-generator",
     "group": "design",
@@ -6992,6 +9291,44 @@
     "keywords": "Color and interface design"
   },
   {
+    "number": 507,
+    "id": "color-temperature-visualizer",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "Color temperature visualizer",
+      "معاينة درجة حرارة اللون بالكلفن"
+    ],
+    "description": [
+      "Estimate an sRGB swatch for a color temperature of 1,000–40,000 K.",
+      "قرّب لون sRGB لدرجة حرارة من ١٠٠٠ إلى ٤٠٠٠٠ كلفن."
+    ],
+    "instructions": [
+      "Provide Temperature (K), then run the tool.",
+      "أدخل الحرارة بالكلفن، ثم شغّل الأداة."
+    ],
+    "keywords": "Color and interface design"
+  },
+  {
+    "number": 508,
+    "id": "color-harmony-finder",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "Color harmony finder",
+      "اقتراح تناغم ألوان من لون أساس"
+    ],
+    "description": [
+      "Color harmony finder. Work locally with your own inputs.",
+      "اقتراح تناغم ألوان من لون أساس. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide First color and Harmony, then run the tool.",
+      "أدخل اللون الأول ونوع التناغم، ثم شغّل الأداة."
+    ],
+    "keywords": "Color and interface design"
+  },
+  {
     "number": 509,
     "id": "color-palette-extraction-from-css",
     "group": "design",
@@ -7007,6 +9344,25 @@
     "instructions": [
       "Provide CSS source, then run the tool.",
       "أدخل شيفرة CSS، ثم شغّل الأداة."
+    ],
+    "keywords": "Color and interface design"
+  },
+  {
+    "number": 510,
+    "id": "color-palette-editor",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "Color palette editor",
+      "تحرير لوحة ألوان وتصديرها"
+    ],
+    "description": [
+      "Color palette editor. Work locally with your own inputs.",
+      "تحرير لوحة ألوان وتصديرها. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide 6-digit HEX colors separated by spaces, Position to replace (starting at 1), and Replacement, then run the tool.",
+      "أدخل ألوان HEX من ٦ خانات مفصولة بمسافات والموضع المستبدل بدءًا من ١ واللون البديل، ثم شغّل الأداة."
     ],
     "keywords": "Color and interface design"
   },
@@ -7087,6 +9443,44 @@
     "keywords": "Color and interface design"
   },
   {
+    "number": 515,
+    "id": "color-difference-calculator",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "Color difference calculator",
+      "حساب فرق الألوان في OKLab"
+    ],
+    "description": [
+      "Color difference calculator. Work locally with your own inputs.",
+      "حساب فرق الألوان في OKLab. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide First color and Second color, then run the tool.",
+      "أدخل اللون الأول واللون الثاني، ثم شغّل الأداة."
+    ],
+    "keywords": "Color and interface design"
+  },
+  {
+    "number": 516,
+    "id": "blend-mode-previewer",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "Blend mode previewer",
+      "معاينة مزج لونين"
+    ],
+    "description": [
+      "Blend mode previewer. Work locally with your own inputs.",
+      "معاينة مزج لونين. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide First color, Second color, and Blend mode, then run the tool.",
+      "أدخل اللون الأول واللون الثاني ووضع المزج، ثم شغّل الأداة."
+    ],
+    "keywords": "Color and interface design"
+  },
+  {
     "number": 517,
     "id": "rgba-opacity-resolver-over-a-background",
     "group": "design",
@@ -7140,6 +9534,25 @@
     "instructions": [
       "Provide Number of levels, then run the tool.",
       "أدخل عدد المستويات، ثم شغّل الأداة."
+    ],
+    "keywords": "Color and interface design"
+  },
+  {
+    "number": 520,
+    "id": "semantic-status-color-previewer",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "Semantic status color previewer",
+      "معاينة ألوان حالات الواجهة"
+    ],
+    "description": [
+      "Semantic status color previewer. Work locally with your own inputs.",
+      "معاينة ألوان حالات الواجهة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Success, Warning, Error, and Info, then run the tool.",
+      "أدخل نجاح وتحذير وخطأ ومعلومة، ثم شغّل الأداة."
     ],
     "keywords": "Color and interface design"
   },
@@ -7239,6 +9652,101 @@
     "keywords": "Color and interface design"
   },
   {
+    "number": 526,
+    "id": "svg-editor",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "SVG editor",
+      "تحرير عنصر SVG بحسب المعرّف"
+    ],
+    "description": [
+      "SVG editor. Work locally with your own inputs.",
+      "تحرير عنصر SVG بحسب المعرّف. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide SVG source, Target element ID, Attribute to set, and New value, then run the tool.",
+      "أدخل شيفرة SVG ومعرّف العنصر المطلوب والسمة المراد تعديلها والقيمة الجديدة، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 527,
+    "id": "svg-optimizer",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "SVG optimizer",
+      "تحسين وتقليل حجم SVG"
+    ],
+    "description": [
+      "SVG optimizer. Work locally with your own inputs.",
+      "تحسين وتقليل حجم SVG. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide SVG source, then run the tool.",
+      "أدخل شيفرة SVG، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 528,
+    "id": "svg-viewbox-editor",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "SVG viewBox editor",
+      "تحرير مجال العرض viewBox في SVG"
+    ],
+    "description": [
+      "SVG viewBox editor. Work locally with your own inputs.",
+      "تحرير مجال العرض viewBox في SVG. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide SVG source and viewBox (x y width height), then run the tool.",
+      "أدخل شيفرة SVG ومجال العرض (س ص العرض الارتفاع)، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 529,
+    "id": "svg-path-data-inspector",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "SVG path data inspector",
+      "فحص أوامر وإحداثيات مسار SVG"
+    ],
+    "description": [
+      "SVG path data inspector. Work locally with your own inputs.",
+      "فحص أوامر وإحداثيات مسار SVG. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide SVG path data (d attribute), then run the tool.",
+      "أدخل بيانات المسار SVG (السمة d)، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 530,
+    "id": "svg-path-simplifier",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "SVG path simplifier",
+      "تبسيط بيانات مسار SVG"
+    ],
+    "description": [
+      "SVG path simplifier. Work locally with your own inputs.",
+      "تبسيط بيانات مسار SVG. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide SVG path data (d attribute) and Decimal places, then run the tool.",
+      "أدخل بيانات المسار SVG (السمة d) وعدد المنازل العشرية، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
     "number": 531,
     "id": "svg-stroke-dash-pattern-generator",
     "group": "design",
@@ -7254,6 +9762,101 @@
     "instructions": [
       "Provide Dash length, Gap length, and Foreground color, then run the tool.",
       "أدخل طول الشرطة وطول الفاصل ولون النص، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 532,
+    "id": "svg-path-length-calculator",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "SVG path length calculator",
+      "حساب طول مسار SVG"
+    ],
+    "description": [
+      "SVG path length calculator. Work locally with your own inputs.",
+      "حساب طول مسار SVG. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide SVG path data (d attribute), then run the tool.",
+      "أدخل بيانات المسار SVG (السمة d)، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 533,
+    "id": "svg-icon-sprite-builder",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "SVG icon sprite builder",
+      "إنشاء أطلس رموز SVG"
+    ],
+    "description": [
+      "SVG icon sprite builder. Work locally with your own inputs.",
+      "إنشاء أطلس رموز SVG. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide One icon per line: ID | path d, with 24 × 24 coordinates, then run the tool.",
+      "أدخل أيقونة لكل سطر: المعرّف | بيانات المسار، بإحداثيات ٢٤ × ٢٤، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 534,
+    "id": "svg-gradient-editor",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "SVG gradient editor",
+      "تحرير نقاط التدرج في SVG"
+    ],
+    "description": [
+      "SVG gradient editor. Work locally with your own inputs.",
+      "تحرير نقاط التدرج في SVG. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide SVG source, Target element ID, First color, and Second color, then run the tool.",
+      "أدخل شيفرة SVG ومعرّف العنصر المطلوب واللون الأول واللون الثاني، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 535,
+    "id": "svg-vector-shape-aligner",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "SVG vector shape aligner",
+      "محاذاة أشكال SVG المستطيلة والدائرية"
+    ],
+    "description": [
+      "SVG vector shape aligner. Work locally with your own inputs.",
+      "محاذاة أشكال SVG المستطيلة والدائرية. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide SVG source, Target element ID, and Alignment within viewBox, then run the tool.",
+      "أدخل شيفرة SVG ومعرّف العنصر المطلوب والمحاذاة داخل مجال العرض، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 536,
+    "id": "svg-icon-grid-previewer",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "SVG icon grid previewer",
+      "معاينة شبكة لأيقونات SVG"
+    ],
+    "description": [
+      "SVG icon grid previewer. Work locally with your own inputs.",
+      "معاينة شبكة لأيقونات SVG. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide One icon per line: ID | path d, with 24 × 24 coordinates, then run the tool.",
+      "أدخل أيقونة لكل سطر: المعرّف | بيانات المسار، بإحداثيات ٢٤ × ٢٤، ثم شغّل الأداة."
     ],
     "keywords": "Vector graphics and typography"
   },
@@ -7277,6 +9880,25 @@
     "keywords": "Vector graphics and typography"
   },
   {
+    "number": 538,
+    "id": "pixel-art-drawing-editor",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "Pixel art drawing editor",
+      "محرر رسم بكسل رمزي"
+    ],
+    "description": [
+      "Pixel art drawing editor. Work locally with your own inputs.",
+      "محرر رسم بكسل رمزي. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Grid using palette keys; . is transparent, Palette rows: single key | #RRGGBB, and Size of each pixel (px), then run the tool.",
+      "أدخل شبكة تستخدم مفاتيح الألوان، والنقطة شفافة وصفوف اللوحة: مفتاح واحد | #RRGGBB وحجم كل بكسل، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
     "number": 539,
     "id": "dot-grid-pattern-creator",
     "group": "design",
@@ -7292,6 +9914,25 @@
     "instructions": [
       "Provide Width (px), Height (px), Spacing (px), and Foreground color, then run the tool.",
       "أدخل العرض بالبكسل والارتفاع بالبكسل والتباعد بالبكسل ولون النص، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 540,
+    "id": "isometric-grid-generator",
+    "group": "vector",
+    "category": "design",
+    "name": [
+      "Isometric grid generator",
+      "مولد شبكة رسم إيزومترية"
+    ],
+    "description": [
+      "Isometric grid generator. Work locally with your own inputs.",
+      "مولد شبكة رسم إيزومترية. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Width (px), Height (px), and Line spacing (px), then run the tool.",
+      "أدخل العرض بالبكسل والارتفاع بالبكسل وتباعد الخطوط بالبكسل، ثم شغّل الأداة."
     ],
     "keywords": "Vector graphics and typography"
   },
@@ -7349,6 +9990,139 @@
     "instructions": [
       "Provide Base size (px), Scale ratio, and Number of steps, then run the tool.",
       "أدخل الحجم الأساسي (بكسل) والنسبة بين المستويات وعدد المستويات، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 544,
+    "id": "font-pair-previewer",
+    "group": "fonts",
+    "category": "design",
+    "name": [
+      "Font pair previewer",
+      "معاينة زوج خطوط للنص"
+    ],
+    "description": [
+      "Font pair previewer. Work locally with your own inputs.",
+      "معاينة زوج خطوط للنص. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Preview text, Heading font, and Body font, then run the tool.",
+      "أدخل نص المعاينة وخط العنوان وخط المتن، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 545,
+    "id": "font-file-glyph-viewer",
+    "group": "fonts",
+    "category": "design",
+    "name": [
+      "Font file glyph viewer",
+      "عرض أشكال الحروف من ملف الخط"
+    ],
+    "description": [
+      "Font file glyph viewer. Work locally with your own inputs.",
+      "عرض أشكال الحروف من ملف الخط. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide TTF, OTF, WOFF or WOFF2 font and Preview text, then run the tool.",
+      "أدخل خط TTF أو OTF أو WOFF أو WOFF2 ونص المعاينة، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 546,
+    "id": "variable-font-axis-playground",
+    "group": "fonts",
+    "category": "design",
+    "name": [
+      "Variable font axis playground",
+      "معاينة محاور الخط المتغير"
+    ],
+    "description": [
+      "Variable font axis playground. Work locally with your own inputs.",
+      "معاينة محاور الخط المتغير. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide TTF, OTF, WOFF or WOFF2 font, Preview text, and Axes adjustments, one per line e.g. wght=700 (empty inspects defaults), then run the tool.",
+      "أدخل خط TTF أو OTF أو WOFF أو WOFF2 ونص المعاينة وتعديلات المحاور كلٌ في سطر مثل wght=700، اتركها فارغة للافتراضيات، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 547,
+    "id": "font-coverage-checker-for-supplied-text",
+    "group": "fonts",
+    "category": "design",
+    "name": [
+      "Font coverage checker for supplied text",
+      "فحص تغطية الخط للمحارف المدخلة"
+    ],
+    "description": [
+      "Font coverage checker for supplied text. Work locally with your own inputs.",
+      "فحص تغطية الخط للمحارف المدخلة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide TTF, OTF, WOFF or WOFF2 font and Text to check, then run the tool.",
+      "أدخل خط TTF أو OTF أو WOFF أو WOFF2 والنص المطلوب فحصه، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 548,
+    "id": "woff-and-woff2-font-converter",
+    "group": "fonts",
+    "category": "design",
+    "name": [
+      "WOFF and WOFF2 font converter",
+      "تحويل الخطوط بين WOFF وWOFF2"
+    ],
+    "description": [
+      "WOFF and WOFF2 font converter. Work locally with your own inputs.",
+      "تحويل الخطوط بين WOFF وWOFF2. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide TTF, OTF, WOFF or WOFF2 font and Output format, then run the tool.",
+      "أدخل خط TTF أو OTF أو WOFF أو WOFF2 وصيغة الإخراج، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 549,
+    "id": "font-subset-creator",
+    "group": "fonts",
+    "category": "design",
+    "name": [
+      "Font subset creator",
+      "استخراج مجموعة فرعية من محارف خط TrueType"
+    ],
+    "description": [
+      "Keep the requested Unicode characters from a TrueType font. Basic outlines and metrics are preserved. OpenType layout tables are omitted.",
+      "احتفظ بمحارف Unicode المطلوبة من خط TrueType مع المخططات والمقاييس الأساسية دون جداول تخطيط OpenType."
+    ],
+    "instructions": [
+      "Provide TTF, OTF, WOFF or WOFF2 font and Characters to keep, then run the tool.",
+      "أدخل خط TTF أو OTF أو WOFF أو WOFF2 والمحارف المراد الاحتفاظ بها، ثم شغّل الأداة."
+    ],
+    "keywords": "Vector graphics and typography"
+  },
+  {
+    "number": 550,
+    "id": "text-line-wrapping-previewer",
+    "group": "language",
+    "category": "design",
+    "name": [
+      "Text line wrapping previewer",
+      "معاينة التفاف النص بعرض محدد"
+    ],
+    "description": [
+      "Text line wrapping previewer. Work locally with your own inputs.",
+      "معاينة التفاف النص بعرض محدد. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Text, Column width in graphemes, and Alignment, then run the tool.",
+      "أدخل النص وعرض العمود بالمحارف المركبة والمحاذاة، ثم شغّل الأداة."
     ],
     "keywords": "Vector graphics and typography"
   },
@@ -8094,6 +10868,25 @@
     "keywords": "Math and algebra"
   },
   {
+    "number": 591,
+    "id": "polynomial-root-finder",
+    "group": "technical",
+    "category": "education",
+    "name": [
+      "Polynomial root finder",
+      "إيجاد الجذور الحقيقية لمتعدد الحدود"
+    ],
+    "description": [
+      "Approximate distinct real roots for a polynomial of degree 1–8.",
+      "قرّب الجذور الحقيقية المميزة لمتعدد حدود درجته من ١ إلى ٨."
+    ],
+    "instructions": [
+      "Provide Coefficients highest degree first, then run the tool.",
+      "أدخل المعاملات بدءًا بأعلى أس، ثم شغّل الأداة."
+    ],
+    "keywords": "Math and algebra"
+  },
+  {
     "number": 592,
     "id": "polynomial-division-calculator",
     "group": "math",
@@ -8664,6 +11457,44 @@
     "keywords": "Statistics and probability"
   },
   {
+    "number": 622,
+    "id": "two-sample-t-test-calculator",
+    "group": "technical",
+    "category": "education",
+    "name": [
+      "Two-sample t-test calculator",
+      "حاسبة اختبار ت لعينتين مستقلتين"
+    ],
+    "description": [
+      "Calculate Welch’s two-sided t-test for two independent samples.",
+      "احسب اختبار ويلش ثنائي الطرف لعينتين مستقلتين."
+    ],
+    "instructions": [
+      "Provide Sample A and Sample B, then run the tool.",
+      "أدخل العينة أ والعينة ب، ثم شغّل الأداة."
+    ],
+    "keywords": "Statistics and probability"
+  },
+  {
+    "number": 623,
+    "id": "chi-square-goodness-of-fit-calculator",
+    "group": "technical",
+    "category": "education",
+    "name": [
+      "Chi-square goodness-of-fit calculator",
+      "اختبار كاي تربيع لحسن المطابقة"
+    ],
+    "description": [
+      "Chi-square goodness-of-fit calculator. Work locally with your own inputs.",
+      "اختبار كاي تربيع لحسن المطابقة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Observed counts and Expected counts, then run the tool.",
+      "أدخل الأعداد المرصودة والأعداد المتوقعة، ثم شغّل الأداة."
+    ],
+    "keywords": "Statistics and probability"
+  },
+  {
     "number": 624,
     "id": "random-sample-selector",
     "group": "math",
@@ -9120,6 +11951,25 @@
     "keywords": "Units and measurements"
   },
   {
+    "number": 648,
+    "id": "quantity-unit-cancellation-checker",
+    "group": "technical",
+    "category": "education",
+    "name": [
+      "Quantity unit cancellation checker",
+      "التحقق من اختصار أبعاد الوحدات"
+    ],
+    "description": [
+      "Compare mass, length and time dimensions. Unit scale factors are omitted.",
+      "قارن أبعاد الكتلة والطول والزمن دون معاملات التحويل."
+    ],
+    "instructions": [
+      "Provide Expression (e.g. kg*m/s^2) and Expected unit, then run the tool.",
+      "أدخل التعبير مثل kg*m/s^2 والوحدة المتوقعة، ثم شغّل الأداة."
+    ],
+    "keywords": "Units and measurements"
+  },
+  {
     "number": 649,
     "id": "significant-figures-rounder",
     "group": "math",
@@ -9192,6 +12042,25 @@
     "instructions": [
       "Provide Date and time with UTC offset (ISO) and Time zone (IANA name), then run the tool.",
       "أدخل التاريخ والوقت مع إزاحة UTC (ISO) والمنطقة الزمنية (اسم IANA)، ثم شغّل الأداة."
+    ],
+    "keywords": "Dates and scheduling"
+  },
+  {
+    "number": 653,
+    "id": "world-clock-dashboard",
+    "group": "activities",
+    "category": "general",
+    "name": [
+      "World clock dashboard",
+      "لوحة ساعات العالم المباشرة"
+    ],
+    "description": [
+      "World clock dashboard. Work locally with your own inputs.",
+      "لوحة ساعات العالم المباشرة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide IANA time zones, one per line, then run the tool.",
+      "أدخل مناطق IANA الزمنية، واحدة لكل سطر، ثم شغّل الأداة."
     ],
     "keywords": "Dates and scheduling"
   },
@@ -9405,6 +12274,44 @@
     "keywords": "Dates and scheduling"
   },
   {
+    "number": 665,
+    "id": "countdown-timer",
+    "group": "activities",
+    "category": "general",
+    "name": [
+      "Countdown timer",
+      "مؤقت العد التنازلي"
+    ],
+    "description": [
+      "Countdown timer. Work locally with your own inputs.",
+      "مؤقت العد التنازلي. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Minutes and Seconds, then run the tool.",
+      "أدخل الدقائق والثواني، ثم شغّل الأداة."
+    ],
+    "keywords": "Dates and scheduling"
+  },
+  {
+    "number": 666,
+    "id": "stopwatch-with-lap-times",
+    "group": "activities",
+    "category": "general",
+    "name": [
+      "Stopwatch with lap times",
+      "ساعة إيقاف مع تسجيل اللفات"
+    ],
+    "description": [
+      "Stopwatch with lap times. Work locally with your own inputs.",
+      "ساعة إيقاف مع تسجيل اللفات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Run the tool to generate a result.",
+      "شغّل الأداة لإنشاء النتيجة."
+    ],
+    "keywords": "Dates and scheduling"
+  },
+  {
     "number": 667,
     "id": "recurring-event-series-previewer",
     "group": "calendar",
@@ -9458,6 +12365,25 @@
     "instructions": [
       "Provide ICS calendar text, then run the tool.",
       "أدخل نص تقويم ICS، ثم شغّل الأداة."
+    ],
+    "keywords": "Dates and scheduling"
+  },
+  {
+    "number": 670,
+    "id": "ics-calendar-file-merger",
+    "group": "activities",
+    "category": "general",
+    "name": [
+      "ICS calendar file merger",
+      "دمج ملفات iCalendar ICS"
+    ],
+    "description": [
+      "ICS calendar file merger. Work locally with your own inputs.",
+      "دمج ملفات iCalendar ICS. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Paste two or more complete .ics calendars, then run the tool.",
+      "أدخل ألصق تقويمين ICS كاملين أو أكثر، ثم شغّل الأداة."
     ],
     "keywords": "Dates and scheduling"
   },
@@ -10507,6 +13433,25 @@
     "keywords": "E-commerce and marketing"
   },
   {
+    "number": 727,
+    "id": "campaign-link-bulk-builder-from-csv",
+    "group": "publishing",
+    "category": "business",
+    "name": [
+      "Campaign link bulk builder from CSV",
+      "مولد روابط حملات تسويقية دفعة واحدة من CSV"
+    ],
+    "description": [
+      "Campaign link bulk builder from CSV. Work locally with your own inputs.",
+      "مولد روابط حملات تسويقية دفعة واحدة من CSV. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers, then run the tool.",
+      "أدخل بيانات CSV مع رؤوس، ثم شغّل الأداة."
+    ],
+    "keywords": "E-commerce and marketing"
+  },
+  {
     "number": 728,
     "id": "campaign-tracking-link-validator",
     "group": "applied",
@@ -10906,6 +13851,25 @@
     "keywords": "E-commerce and marketing"
   },
   {
+    "number": 749,
+    "id": "product-feed-required-field-validator",
+    "group": "publishing",
+    "category": "business",
+    "name": [
+      "Product feed required-field validator",
+      "فحص الحقول المطلوبة في خلاصة المنتجات"
+    ],
+    "description": [
+      "Product feed required-field validator. Work locally with your own inputs.",
+      "فحص الحقول المطلوبة في خلاصة المنتجات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers and Required headers separated by commas, then run the tool.",
+      "أدخل بيانات CSV مع رؤوس والرؤوس المطلوبة مفصولة بفواصل، ثم شغّل الأداة."
+    ],
+    "keywords": "E-commerce and marketing"
+  },
+  {
     "number": 750,
     "id": "email-campaign-performance-calculator",
     "group": "applied",
@@ -11016,6 +13980,25 @@
     "instructions": [
       "Provide Rows separated by new lines and cells by |, then run the tool.",
       "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 756,
+    "id": "spaced-repetition-review-scheduler",
+    "group": "organize",
+    "category": "education",
+    "name": [
+      "Spaced repetition review scheduler",
+      "جدولة مراجعة البطاقات بالتكرار المتباعد"
+    ],
+    "description": [
+      "Spaced repetition review scheduler. Work locally with your own inputs.",
+      "جدولة مراجعة البطاقات بالتكرار المتباعد. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Reference date and CSV with headers: card,quality,prior_repetitions,interval_days,ease, then run the tool.",
+      "أدخل التاريخ المرجعي وCSV بالعناوين: card,quality,prior_repetitions,interval_days,ease، ثم شغّل الأداة."
     ],
     "keywords": "Education and studying"
   },
@@ -11191,6 +14174,82 @@
     "keywords": "Education and studying"
   },
   {
+    "number": 767,
+    "id": "word-search-puzzle-generator",
+    "group": "activities",
+    "category": "education",
+    "name": [
+      "Word search puzzle generator",
+      "إنشاء ألغاز البحث عن الكلمات"
+    ],
+    "description": [
+      "Word search puzzle generator. Work locally with your own inputs.",
+      "إنشاء ألغاز البحث عن الكلمات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide One word per line, Grid side length, and Direction, then run the tool.",
+      "أدخل كلمة لكل سطر وطول ضلع الشبكة والاتجاه، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 768,
+    "id": "crossword-puzzle-builder",
+    "group": "activities",
+    "category": "education",
+    "name": [
+      "Crossword puzzle builder",
+      "إنشاء كلمات متقاطعة من الإجابات والتلميحات"
+    ],
+    "description": [
+      "Crossword puzzle builder. Work locally with your own inputs.",
+      "إنشاء كلمات متقاطعة من الإجابات والتلميحات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide One answer and clue per line: Answer | Clue, then run the tool.",
+      "أدخل إجابة وتلميح لكل سطر: الإجابة | التلميح، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 769,
+    "id": "sudoku-generator-and-solver",
+    "group": "activities",
+    "category": "education",
+    "name": [
+      "Sudoku generator and solver",
+      "إنشاء وحل ألغاز سودوكو"
+    ],
+    "description": [
+      "Sudoku generator and solver. Work locally with your own inputs.",
+      "إنشاء وحل ألغاز سودوكو. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Action, 81 cells (digits; 0 or . for blanks). Optional when generating, and Clue target when generating, then run the tool.",
+      "أدخل الإجراء و٨١ خلية، أرقام و٠ أو نقطة للفراغ. اختياري عند الإنشاء وعدد التلميحات المستهدف عند الإنشاء، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
+    "number": 770,
+    "id": "typing-practice-text-generator",
+    "group": "activities",
+    "category": "education",
+    "name": [
+      "Typing practice text generator",
+      "مولد نصوص للتدرّب على الكتابة"
+    ],
+    "description": [
+      "Typing practice text generator. Work locally with your own inputs.",
+      "مولد نصوص للتدرّب على الكتابة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Alphabet and Number of words or groups, then run the tool.",
+      "أدخل مجموعة الحروف وعدد الكلمات أو المجموعات، ثم شغّل الأداة."
+    ],
+    "keywords": "Education and studying"
+  },
+  {
     "number": 771,
     "id": "lecture-note-template-builder",
     "group": "planning",
@@ -11286,6 +14345,25 @@
     "keywords": "Education and studying"
   },
   {
+    "number": 776,
+    "id": "chemical-formula-molar-mass-calculator",
+    "group": "science",
+    "category": "education",
+    "name": [
+      "Chemical formula molar mass calculator",
+      "حساب الكتلة المولية للصيغة الكيميائية"
+    ],
+    "description": [
+      "Calculate molar mass for formulas, grouped compounds and hydrates using rounded CIAAW atomic weights.",
+      "احسب الكتلة المولية للصيغ والمجموعات والهيدرات باستخدام الأوزان الذرية المقربة لـ CIAAW."
+    ],
+    "instructions": [
+      "Provide Chemical formula, then run the tool.",
+      "أدخل الصيغة الكيميائية، ثم شغّل الأداة."
+    ],
+    "keywords": "Science and lab calculations"
+  },
+  {
     "number": 777,
     "id": "moles-to-mass-calculator",
     "group": "applied",
@@ -11339,6 +14417,25 @@
     "instructions": [
       "Provide Initial concentration, Target concentration (same units), and Final volume (mL), then run the tool.",
       "أدخل التركيز الأولي والتركيز المطلوب (الوحدة نفسها) والحجم النهائي بالملليلتر، ثم شغّل الأداة."
+    ],
+    "keywords": "Science and lab calculations"
+  },
+  {
+    "number": 780,
+    "id": "serial-dilution-planner",
+    "group": "science",
+    "category": "education",
+    "name": [
+      "Serial dilution planner",
+      "حاسبة التخفيف المتسلسل"
+    ],
+    "description": [
+      "Serial dilution planner. Work locally with your own inputs.",
+      "حاسبة التخفيف المتسلسل. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Initial concentration (arbitrary units), Dilution factor per step, Final volume per step (mL), and Number of steps, then run the tool.",
+      "أدخل التركيز الأولي بوحدات موحدة ومعامل التخفيف لكل خطوة والحجم النهائي لكل خطوة بالملليلتر وعدد الخطوات، ثم شغّل الأداة."
     ],
     "keywords": "Science and lab calculations"
   },
@@ -11419,6 +14516,25 @@
     "keywords": "Science and lab calculations"
   },
   {
+    "number": 785,
+    "id": "chemical-equation-balancer",
+    "group": "science",
+    "category": "education",
+    "name": [
+      "Chemical equation balancer",
+      "موازنة المعادلات الكيميائية المحايدة"
+    ],
+    "description": [
+      "Chemical equation balancer. Work locally with your own inputs.",
+      "موازنة المعادلات الكيميائية المحايدة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Unbalanced equation, then run the tool.",
+      "أدخل معادلة غير موزونة، ثم شغّل الأداة."
+    ],
+    "keywords": "Science and lab calculations"
+  },
+  {
     "number": 786,
     "id": "theoretical-reaction-yield-calculator",
     "group": "applied",
@@ -11434,6 +14550,25 @@
     "instructions": [
       "Provide Limiting reactant (mol), Reactant coefficient, Product coefficient, and Product molar mass (g/mol), then run the tool.",
       "أدخل المتفاعل المحدِّد بالمول ومعامل المتفاعل ومعامل الناتج والكتلة المولية للناتج، ثم شغّل الأداة."
+    ],
+    "keywords": "Science and lab calculations"
+  },
+  {
+    "number": 787,
+    "id": "empirical-formula-calculator",
+    "group": "science",
+    "category": "education",
+    "name": [
+      "Empirical formula calculator",
+      "حساب الصيغة الأولية من كتل العناصر"
+    ],
+    "description": [
+      "Empirical formula calculator. Work locally with your own inputs.",
+      "حساب الصيغة الأولية من كتل العناصر. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide One element per line: symbol, mass (g or percent), then run the tool.",
+      "أدخل عنصر واحد في كل سطر: الرمز، الكتلة بالغرام أو النسبة، ثم شغّل الأداة."
     ],
     "keywords": "Science and lab calculations"
   },
@@ -11533,6 +14668,25 @@
     "keywords": "Science and lab calculations"
   },
   {
+    "number": 793,
+    "id": "resistor-color-band-decoder",
+    "group": "technical",
+    "category": "education",
+    "name": [
+      "Resistor color band decoder",
+      "فك ترميز ألوان المقاومات"
+    ],
+    "description": [
+      "Resistor color band decoder. Work locally with your own inputs.",
+      "فك ترميز ألوان المقاومات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Band colors in order, separated by spaces, then run the tool.",
+      "أدخل ألوان الحلقات بالترتيب مفصولة بمسافات، ثم شغّل الأداة."
+    ],
+    "keywords": "Science and lab calculations"
+  },
+  {
     "number": 794,
     "id": "electrical-power-and-energy-use-calculator",
     "group": "applied",
@@ -11567,6 +14721,25 @@
     "instructions": [
       "Provide Spring constant (N/m) and Extension (m), then run the tool.",
       "أدخل ثابت الزنبرك (نيوتن/متر) والاستطالة بالمتر، ثم شغّل الأداة."
+    ],
+    "keywords": "Science and lab calculations"
+  },
+  {
+    "number": 796,
+    "id": "projectile-motion-graph-from-initial-conditions",
+    "group": "science",
+    "category": "education",
+    "name": [
+      "Projectile motion graph from initial conditions",
+      "رسم مسار المقذوف من شروط البداية"
+    ],
+    "description": [
+      "Model ideal projectile motion on a flat surface with constant gravity and no air resistance.",
+      "احسب حركة مقذوف مثالية على سطح مستوٍ بجاذبية ثابتة دون مقاومة الهواء."
+    ],
+    "instructions": [
+      "Provide Initial speed (m/s), Launch angle (degrees), Launch height (m), and Gravity (m/s²), then run the tool.",
+      "أدخل السرعة الأولية بالمتر/ثانية وزاوية الإطلاق بالدرجات وارتفاع الإطلاق بالمتر والجاذبية بالمتر/ثانية²، ثم شغّل الأداة."
     ],
     "keywords": "Science and lab calculations"
   },
@@ -11662,6 +14835,25 @@
     "instructions": [
       "Provide Length (m) and Width (m), then run the tool.",
       "أدخل الطول بالمتر والعرض بالمتر، ثم شغّل الأداة."
+    ],
+    "keywords": "Engineering and project estimation"
+  },
+  {
+    "number": 802,
+    "id": "triangle-side-and-angle-solver",
+    "group": "technical",
+    "category": "education",
+    "name": [
+      "Triangle side and angle solver",
+      "حل أضلاع المثلث وزواياه"
+    ],
+    "description": [
+      "Triangle side and angle solver. Work locally with your own inputs.",
+      "حل أضلاع المثلث وزواياه. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Known quantities and Three values in that order, then run the tool.",
+      "أدخل الكميات المعروفة والقيم الثلاث بالترتيب نفسه، ثم شغّل الأداة."
     ],
     "keywords": "Engineering and project estimation"
   },
@@ -11932,6 +15124,44 @@
     "keywords": "Engineering and project estimation"
   },
   {
+    "number": 817,
+    "id": "material-cut-list-optimizer",
+    "group": "science",
+    "category": "general",
+    "name": [
+      "Material cut list optimizer",
+      "تحسين قائمة القص من قطع خام طولية"
+    ],
+    "description": [
+      "Estimate a cutting plan using first-fit decreasing and a kerf allowance between cuts.",
+      "قدّر خطة قص باستخدام أول موضع مناسب حسب الترتيب التنازلي مع احتساب عرض الشق بين القطع."
+    ],
+    "instructions": [
+      "Provide Stock length (mm), Saw kerf (mm), and One size per line: length, quantity, then run the tool.",
+      "أدخل طول الخام بالملليمتر وعرض القطع بالملليمتر ومقاس لكل سطر: الطول، الكمية، ثم شغّل الأداة."
+    ],
+    "keywords": "Engineering and project estimation"
+  },
+  {
+    "number": 818,
+    "id": "sheet-goods-cut-layout-maker",
+    "group": "science",
+    "category": "general",
+    "name": [
+      "Sheet goods cut layout maker",
+      "إنشاء مخطط قص ألواح مستطيلة"
+    ],
+    "description": [
+      "Generate a guillotine-style cutting layout with optional rotation and a cut gap.",
+      "أنشئ مخطط قص مستقيم مع إمكانية تدوير القطع وإضافة فاصل بينها."
+    ],
+    "instructions": [
+      "Provide Sheet width (mm), Sheet height (mm), Cut gap (mm), and One item per line: width, height, quantity, then run the tool.",
+      "أدخل عرض اللوح بالملليمتر وارتفاع اللوح بالملليمتر وفاصل القطع بالملليمتر وعنصر لكل سطر: العرض، الارتفاع، العدد، ثم شغّل الأداة."
+    ],
+    "keywords": "Engineering and project estimation"
+  },
+  {
     "number": 819,
     "id": "fastener-count-estimator-from-spacing",
     "group": "applied",
@@ -11947,6 +15177,25 @@
     "instructions": [
       "Provide Length and Maximum spacing (same units), then run the tool.",
       "أدخل الطول وأقصى تباعد (الوحدة نفسها)، ثم شغّل الأداة."
+    ],
+    "keywords": "Engineering and project estimation"
+  },
+  {
+    "number": 820,
+    "id": "drill-bit-size-comparison-chart",
+    "group": "science",
+    "category": "general",
+    "name": [
+      "Drill bit size comparison chart",
+      "جدول مقارنة مقاسات رؤوس الحفر"
+    ],
+    "description": [
+      "Drill bit size comparison chart. Work locally with your own inputs.",
+      "جدول مقارنة مقاسات رؤوس الحفر. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Target size (mm) and Reference series, then run the tool.",
+      "أدخل المقاس المستهدف بالملليمتر وسلسلة المقاسات، ثم شغّل الأداة."
     ],
     "keywords": "Engineering and project estimation"
   },
@@ -11985,6 +15234,44 @@
     "instructions": [
       "Provide Object height (mm) and Layer height (mm), then run the tool.",
       "أدخل ارتفاع المجسّم بالملليمتر وارتفاع الطبقة بالملليمتر، ثم شغّل الأداة."
+    ],
+    "keywords": "Engineering and project estimation"
+  },
+  {
+    "number": 823,
+    "id": "2d-engineering-coordinate-frame-converter",
+    "group": "technical",
+    "category": "general",
+    "name": [
+      "2D engineering coordinate frame converter",
+      "محول الإطار الإحداثي الهندسي ثنائي الأبعاد"
+    ],
+    "description": [
+      "2D engineering coordinate frame converter. Work locally with your own inputs.",
+      "محول الإطار الإحداثي الهندسي ثنائي الأبعاد. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Coordinate rows (x, y), New origin (x, y) in the old frame, and New axes rotation (degrees CCW), then run the tool.",
+      "أدخل صفوف الإحداثيات (س، ص) والأصل الجديد في الإطار القديم (س، ص) ودوران المحاور الجديدة عكس عقارب الساعة بالدرجات، ثم شغّل الأداة."
+    ],
+    "keywords": "Engineering and project estimation"
+  },
+  {
+    "number": 824,
+    "id": "object-bounding-box-calculator",
+    "group": "technical",
+    "category": "general",
+    "name": [
+      "Object bounding box calculator",
+      "حاسبة الصندوق المحيط بمجموعة نقاط"
+    ],
+    "description": [
+      "Object bounding box calculator. Work locally with your own inputs.",
+      "حاسبة الصندوق المحيط بمجموعة نقاط. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Coordinate rows (x, y or x, y, z), then run the tool.",
+      "أدخل صفوف الإحداثيات (س، ص أو س، ص، ع)، ثم شغّل الأداة."
     ],
     "keywords": "Engineering and project estimation"
   },
@@ -12084,6 +15371,82 @@
     "keywords": "Travel and geography"
   },
   {
+    "number": 830,
+    "id": "geojson-map-previewer-for-supplied-data",
+    "group": "geo",
+    "category": "general",
+    "name": [
+      "GeoJSON map previewer for supplied data",
+      "معاينة خريطة GeoJSON الموردة"
+    ],
+    "description": [
+      "Draw supplied GeoJSON shapes on a local coordinate plot without external map tiles. Large areas and antimeridian paths may be distorted.",
+      "ارسم أشكال GeoJSON على مخطط إحداثيات محلي دون خرائط خارجية. قد تتشوه المساحات الكبيرة وخطوط عبور خط التاريخ."
+    ],
+    "instructions": [
+      "Provide GeoJSON, then run the tool.",
+      "أدخل بيانات GeoJSON، ثم شغّل الأداة."
+    ],
+    "keywords": "Travel and geography"
+  },
+  {
+    "number": 831,
+    "id": "gpx-route-viewer",
+    "group": "geo",
+    "category": "general",
+    "name": [
+      "GPX route viewer",
+      "عرض مسار GPX كخريطة محلية"
+    ],
+    "description": [
+      "GPX route viewer. Work locally with your own inputs.",
+      "عرض مسار GPX كخريطة محلية. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide GPX XML source, then run the tool.",
+      "أدخل مصدر GPX XML، ثم شغّل الأداة."
+    ],
+    "keywords": "Travel and geography"
+  },
+  {
+    "number": 832,
+    "id": "gpx-track-distance-and-elevation-summary",
+    "group": "geo",
+    "category": "general",
+    "name": [
+      "GPX track distance and elevation summary",
+      "تلخيص مسافة مسار GPX وارتفاعه"
+    ],
+    "description": [
+      "GPX track distance and elevation summary. Work locally with your own inputs.",
+      "تلخيص مسافة مسار GPX وارتفاعه. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide GPX XML source, then run the tool.",
+      "أدخل مصدر GPX XML، ثم شغّل الأداة."
+    ],
+    "keywords": "Travel and geography"
+  },
+  {
+    "number": 833,
+    "id": "gpx-file-splitter",
+    "group": "geo",
+    "category": "general",
+    "name": [
+      "GPX file splitter",
+      "تقسيم ملف GPX إلى أجزاء متتابعة"
+    ],
+    "description": [
+      "GPX file splitter. Work locally with your own inputs.",
+      "تقسيم ملف GPX إلى أجزاء متتابعة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide GPX XML source and Maximum track points per file, then run the tool.",
+      "أدخل مصدر GPX XML وأقصى عدد نقاط مسار في الملف، ثم شغّل الأداة."
+    ],
+    "keywords": "Travel and geography"
+  },
+  {
     "number": 834,
     "id": "gpx-to-csv-waypoint-exporter",
     "group": "calendar",
@@ -12099,6 +15462,25 @@
     "instructions": [
       "Provide GPX content with waypoint elements, then run the tool.",
       "أدخل محتوى GPX مع عناصر نقاط الطريق، ثم شغّل الأداة."
+    ],
+    "keywords": "Travel and geography"
+  },
+  {
+    "number": 835,
+    "id": "kml-to-geojson-converter",
+    "group": "geo",
+    "category": "general",
+    "name": [
+      "KML to GeoJSON converter",
+      "تحويل أماكن KML إلى GeoJSON"
+    ],
+    "description": [
+      "KML to GeoJSON converter. Work locally with your own inputs.",
+      "تحويل أماكن KML إلى GeoJSON. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide KML XML source, then run the tool.",
+      "أدخل مصدر KML XML، ثم شغّل الأداة."
     ],
     "keywords": "Travel and geography"
   },
@@ -12156,6 +15538,25 @@
     "instructions": [
       "Provide Latitude, longitude per line in travel order, then run the tool.",
       "أدخل خط العرض والطول بكل سطر حسب ترتيب الرحلة، ثم شغّل الأداة."
+    ],
+    "keywords": "Travel and geography"
+  },
+  {
+    "number": 839,
+    "id": "offline-sunrise-and-sunset-estimator",
+    "group": "geo",
+    "category": "general",
+    "name": [
+      "Offline sunrise and sunset estimator",
+      "تقدير الشروق والغروب دون اتصال"
+    ],
+    "description": [
+      "Estimate sunrise, solar noon and sunset in UTC using NOAA’s approximate equations. The result excludes terrain and local weather.",
+      "قدّر الشروق والظهر الشمسي والغروب بتوقيت UTC وفق معادلات NOAA التقريبية دون تأثير التضاريس والطقس."
+    ],
+    "instructions": [
+      "Provide Date at the location, Latitude, and Longitude east, then run the tool.",
+      "أدخل تاريخ الموقع وخط العرض وخط الطول شرقًا، ثم شغّل الأداة."
     ],
     "keywords": "Travel and geography"
   },
@@ -12293,6 +15694,25 @@
     "keywords": "Travel and geography"
   },
   {
+    "number": 847,
+    "id": "jet-lag-offset-and-arrival-time-planner",
+    "group": "geo",
+    "category": "general",
+    "name": [
+      "Jet lag offset and arrival time planner",
+      "حساب أثر تغير المنطقة الزمنية ووقت الوصول"
+    ],
+    "description": [
+      "Jet lag offset and arrival time planner. Work locally with your own inputs.",
+      "حساب أثر تغير المنطقة الزمنية ووقت الوصول. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Departure time with UTC offset, Departure time zone, Arrival time zone, and Flight duration in hours, then run the tool.",
+      "أدخل وقت المغادرة مع فرق UTC ومنطقة توقيت المغادرة ومنطقة توقيت الوصول ومدة الرحلة بالساعات، ثم شغّل الأداة."
+    ],
+    "keywords": "Travel and geography"
+  },
+  {
     "number": 848,
     "id": "vehicle-fuel-range-estimator",
     "group": "applied",
@@ -12329,6 +15749,44 @@
       "أدخل عنوان المستند وصفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
     ],
     "keywords": "Travel and geography"
+  },
+  {
+    "number": 850,
+    "id": "photo-to-track-matching-by-timestamp",
+    "group": "geo",
+    "category": "general",
+    "name": [
+      "Photo-to-track matching by timestamp",
+      "مطابقة الصور مع مسار GPX وفق وقت التصوير"
+    ],
+    "description": [
+      "Match JPEG capture times to the closest time-stamped GPX point. The camera timezone is entered explicitly.",
+      "طابق أوقات التقاط JPEG بأقرب نقطة GPX ذات وقت معروف. أدخل منطقة توقيت الكاميرا صراحةً."
+    ],
+    "instructions": [
+      "Provide JPEG photos with capture times, GPX XML source, Camera UTC offset, e.g. +03:00, and Maximum difference (seconds), then run the tool.",
+      "أدخل صور JPEG بطوابع وقت التصوير ومصدر GPX XML وإزاحة توقيت الكاميرا مثل ‎+03:00 وأقصى فرق بالثواني، ثم شغّل الأداة."
+    ],
+    "keywords": "Travel and geography"
+  },
+  {
+    "number": 851,
+    "id": "recipe-and-pantry-inventory-tracker",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Recipe and pantry inventory tracker",
+      "متعقب الوصفات ومخزون المؤن"
+    ],
+    "description": [
+      "Recipe and pantry inventory tracker. Work locally with your own inputs.",
+      "متعقب الوصفات ومخزون المؤن. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: ingredient,amount,unit, CSV with headers: ingredient,amount,unit, and Number of recipe batches, then run the tool.",
+      "أدخل CSV بالعناوين: ingredient,amount,unit وCSV بالعناوين: ingredient,amount,unit وعدد دفعات الوصفة، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
   },
   {
     "number": 852,
@@ -12384,6 +15842,25 @@
     "instructions": [
       "Provide Load weight (kg) and Dose (mL/kg) from label, then run the tool.",
       "أدخل وزن الغسيل (كغ) والجرعة من الملصق (مل/كغ)، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
+    "number": 855,
+    "id": "shoe-size-measurement-card-generator",
+    "group": "technical",
+    "category": "general",
+    "name": [
+      "Shoe size measurement card generator",
+      "مولد بطاقة قياس طول القدم"
+    ],
+    "description": [
+      "Download a measurement-scale SVG for printing at 100% or Actual size.",
+      "نزّل SVG بمقياس حقيقي للطباعة بنسبة ١٠٠٪ أو بالحجم الفعلي."
+    ],
+    "instructions": [
+      "Provide Paper size and Guide length (mm), then run the tool.",
+      "أدخل حجم الورق وطول الدليل بالملليمتر، ثم شغّل الأداة."
     ],
     "keywords": "Home and everyday"
   },
@@ -12616,6 +16093,25 @@
     "keywords": "Home and everyday"
   },
   {
+    "number": 868,
+    "id": "garden-plant-spacing-layout-builder",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Garden plant spacing layout builder",
+      "تصميم توزيع نباتات الحديقة وتباعدها"
+    ],
+    "description": [
+      "Garden plant spacing layout builder. Work locally with your own inputs.",
+      "تصميم توزيع نباتات الحديقة وتباعدها. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Bed width (cm), Bed length (cm), Plant spacing (cm), and Row spacing (cm), then run the tool.",
+      "أدخل عرض الحوض بالسنتيمتر وطول الحوض بالسنتيمتر وتباعد النباتات بالسنتيمتر وتباعد الصفوف بالسنتيمتر، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
     "number": 869,
     "id": "aquarium-water-change-volume-calculator",
     "group": "applied",
@@ -12631,6 +16127,25 @@
     "instructions": [
       "Provide Tank water volume (L) and Percent to replace, then run the tool.",
       "أدخل حجم ماء الحوض (لتر) والنسبة المستبدلة، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
+    "number": 870,
+    "id": "home-maintenance-reminder-schedule-builder",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Home maintenance reminder schedule builder",
+      "إنشاء تقويم تذكيرات صيانة المنزل"
+    ],
+    "description": [
+      "Home maintenance reminder schedule builder. Work locally with your own inputs.",
+      "إنشاء تقويم تذكيرات صيانة المنزل. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: task,start_date,interval_days and Number of occurrences per task, then run the tool.",
+      "أدخل CSV بالعناوين: task,start_date,interval_days وعدد مرات التكرار لكل مهمة، ثم شغّل الأداة."
     ],
     "keywords": "Home and everyday"
   },
@@ -12707,6 +16222,25 @@
     "instructions": [
       "Provide One item per line, then run the tool.",
       "أدخل عنصر واحد لكل سطر، ثم شغّل الأداة."
+    ],
+    "keywords": "Home and everyday"
+  },
+  {
+    "number": 875,
+    "id": "printable-ruler-and-sizing-guide-generator",
+    "group": "technical",
+    "category": "general",
+    "name": [
+      "Printable ruler and sizing guide generator",
+      "مولد مسطرة وأدلة قياس قابلة للطباعة"
+    ],
+    "description": [
+      "Download a measurement-scale SVG for printing at 100% or Actual size.",
+      "نزّل SVG بمقياس حقيقي للطباعة بنسبة ١٠٠٪ أو بالحجم الفعلي."
+    ],
+    "instructions": [
+      "Provide Paper size and Ruler length (mm), then run the tool.",
+      "أدخل حجم الورق وطول المسطرة بالملليمتر، ثم شغّل الأداة."
     ],
     "keywords": "Home and everyday"
   },
@@ -13148,6 +16682,25 @@
     "keywords": "Cooking and nutrition math"
   },
   {
+    "number": 899,
+    "id": "food-waste-weight-and-cost-tracker",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Food waste weight and cost tracker",
+      "متعقب وزن وتكلفة هدر الطعام"
+    ],
+    "description": [
+      "Food waste weight and cost tracker. Work locally with your own inputs.",
+      "متعقب وزن وتكلفة هدر الطعام. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: date,food,weight_kg,cost_per_kg, then run the tool.",
+      "أدخل CSV بالعناوين: date,food,weight_kg,cost_per_kg، ثم شغّل الأداة."
+    ],
+    "keywords": "Cooking and nutrition math"
+  },
+  {
     "number": 900,
     "id": "weekly-meal-plan-layout-generator",
     "group": "planning",
@@ -13395,6 +16948,25 @@
     "keywords": "Fitness and sports tracking"
   },
   {
+    "number": 913,
+    "id": "workout-interval-timer",
+    "group": "activities",
+    "category": "education",
+    "name": [
+      "Workout interval timer",
+      "مؤقت فترات التمرين والراحة"
+    ],
+    "description": [
+      "Workout interval timer. Work locally with your own inputs.",
+      "مؤقت فترات التمرين والراحة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Active seconds per round, Rest seconds between rounds, and Rounds, then run the tool.",
+      "أدخل ثواني التمرين لكل جولة وثواني الراحة بين الجولات والجولات، ثم شغّل الأداة."
+    ],
+    "keywords": "Fitness and sports tracking"
+  },
+  {
     "number": 914,
     "id": "one-rep-max-estimate-from-logged-sets",
     "group": "applied",
@@ -13452,6 +17024,63 @@
     "keywords": "Fitness and sports tracking"
   },
   {
+    "number": 917,
+    "id": "workout-progression-log",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Workout progression log",
+      "سجل تطور أداء التمارين"
+    ],
+    "description": [
+      "Workout progression log. Work locally with your own inputs.",
+      "سجل تطور أداء التمارين. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: date,movement,weight,reps, then run the tool.",
+      "أدخل CSV بالعناوين: date,movement,weight,reps، ثم شغّل الأداة."
+    ],
+    "keywords": "Fitness and sports tracking"
+  },
+  {
+    "number": 918,
+    "id": "workout-set-and-rest-tracker",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Workout set and rest tracker",
+      "متعقب مجموعات التمرين وفترات الراحة"
+    ],
+    "description": [
+      "Workout set and rest tracker. Work locally with your own inputs.",
+      "متعقب مجموعات التمرين وفترات الراحة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: exercise,set,reps,rest_seconds, then run the tool.",
+      "أدخل CSV بالعناوين: exercise,set,reps,rest_seconds، ثم شغّل الأداة."
+    ],
+    "keywords": "Fitness and sports tracking"
+  },
+  {
+    "number": 919,
+    "id": "team-group-randomizer-with-balancing-rules",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Team group randomizer with balancing rules",
+      "توزيع عشوائي متوازن على الفرق"
+    ],
+    "description": [
+      "Team group randomizer with balancing rules. Work locally with your own inputs.",
+      "توزيع عشوائي متوازن على الفرق. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: participant,rating and Number of teams, then run the tool.",
+      "أدخل CSV بالعناوين: participant,rating وعدد الفرق، ثم شغّل الأداة."
+    ],
+    "keywords": "Fitness and sports tracking"
+  },
+  {
     "number": 920,
     "id": "round-robin-fixture-generator",
     "group": "planning",
@@ -13486,6 +17115,44 @@
     "instructions": [
       "Provide One item per line, then run the tool.",
       "أدخل عنصر واحد لكل سطر، ثم شغّل الأداة."
+    ],
+    "keywords": "Fitness and sports tracking"
+  },
+  {
+    "number": 922,
+    "id": "tournament-tie-break-table-calculator",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Tournament tie-break table calculator",
+      "حساب جدول بطولة وكسر التعادل"
+    ],
+    "description": [
+      "Tournament tie-break table calculator. Work locally with your own inputs.",
+      "حساب جدول بطولة وكسر التعادل. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: home,away,home_score,away_score, then run the tool.",
+      "أدخل CSV بالعناوين: home,away,home_score,away_score، ثم شغّل الأداة."
+    ],
+    "keywords": "Fitness and sports tracking"
+  },
+  {
+    "number": 923,
+    "id": "sports-scorekeeper",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Sports scorekeeper",
+      "لوحة نقاط رياضية تراكمية"
+    ],
+    "description": [
+      "Sports scorekeeper. Work locally with your own inputs.",
+      "لوحة نقاط رياضية تراكمية. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: team,points, then run the tool.",
+      "أدخل CSV بالعناوين: team,points، ثم شغّل الأداة."
     ],
     "keywords": "Fitness and sports tracking"
   },
@@ -13566,6 +17233,25 @@
     "keywords": "Productivity and planning"
   },
   {
+    "number": 928,
+    "id": "kanban-board",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Kanban board",
+      "لوحة Kanban للمهام"
+    ],
+    "description": [
+      "Kanban board. Work locally with your own inputs.",
+      "لوحة Kanban للمهام. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: task,status, Task to move (optional), and Move to, then run the tool.",
+      "أدخل CSV بالعناوين: task,status والمهمة المطلوب نقلها، اختياري وانقل إلى، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
     "number": 929,
     "id": "project-milestone-timeline-builder",
     "group": "planning",
@@ -13581,6 +17267,63 @@
     "instructions": [
       "Provide Rows separated by new lines and cells by |, then run the tool.",
       "أدخل صفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 930,
+    "id": "gantt-chart-generator-from-entered-tasks",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Gantt chart generator from entered tasks",
+      "مولد مخطط جانت من المهام"
+    ],
+    "description": [
+      "Gantt chart generator from entered tasks. Work locally with your own inputs.",
+      "مولد مخطط جانت من المهام. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: task,duration,depends, then run the tool.",
+      "أدخل CSV بالعناوين: task,duration,depends، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 931,
+    "id": "task-dependency-graph-viewer",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Task dependency graph viewer",
+      "عرض رسم اعتماد المهام"
+    ],
+    "description": [
+      "Task dependency graph viewer. Work locally with your own inputs.",
+      "عرض رسم اعتماد المهام. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: task,duration,depends, then run the tool.",
+      "أدخل CSV بالعناوين: task,duration,depends، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 932,
+    "id": "critical-path-calculator",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Critical path calculator",
+      "حاسبة المسار الحرج للمهام"
+    ],
+    "description": [
+      "Critical path calculator. Work locally with your own inputs.",
+      "حاسبة المسار الحرج للمهام. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: task,duration,depends, then run the tool.",
+      "أدخل CSV بالعناوين: task,duration,depends، ثم شغّل الأداة."
     ],
     "keywords": "Productivity and planning"
   },
@@ -13661,6 +17404,25 @@
     "keywords": "Productivity and planning"
   },
   {
+    "number": 937,
+    "id": "habit-streak-tracker",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Habit streak tracker",
+      "متعقب سلاسل الالتزام بالعادات"
+    ],
+    "description": [
+      "Habit streak tracker. Work locally with your own inputs.",
+      "متعقب سلاسل الالتزام بالعادات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Reference date and Completed dates, one per line, then run the tool.",
+      "أدخل التاريخ المرجعي وتواريخ الإكمال، تاريخ لكل سطر، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
     "number": 938,
     "id": "meeting-agenda-builder",
     "group": "planning",
@@ -13695,6 +17457,44 @@
     "instructions": [
       "Provide Document title, Decisions, and Rows separated by new lines and cells by |, then run the tool.",
       "أدخل عنوان المستند والقرارات وصفوف تفصلها أسطر وخلايا تفصلها علامة |، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 940,
+    "id": "action-item-tracker",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Action-item tracker",
+      "متعقب بنود العمل ومواعيدها"
+    ],
+    "description": [
+      "Action-item tracker. Work locally with your own inputs.",
+      "متعقب بنود العمل ومواعيدها. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Reference date and CSV with headers: action,owner,due,status, then run the tool.",
+      "أدخل التاريخ المرجعي وCSV بالعناوين: action,owner,due,status، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 941,
+    "id": "event-staffing-schedule-planner",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Event staffing schedule planner",
+      "مخطط توزيع موظفي الفعاليات"
+    ],
+    "description": [
+      "Event staffing schedule planner. Work locally with your own inputs.",
+      "مخطط توزيع موظفي الفعاليات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: shift,role,start,end,needed and CSV with headers: volunteer,roles,start,end, then run the tool.",
+      "أدخل CSV بالعناوين: shift,role,start,end,needed وCSV بالعناوين: volunteer,roles,start,end، ثم شغّل الأداة."
     ],
     "keywords": "Productivity and planning"
   },
@@ -13771,6 +17571,101 @@
     "instructions": [
       "Provide Optimistic effort, Most likely effort, and Pessimistic effort, then run the tool.",
       "أدخل الجهد المتفائل والجهد الأرجح والجهد المتشائم، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 946,
+    "id": "personal-goals-and-milestones-tracker",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Personal goals and milestones tracker",
+      "متعقب الأهداف الشخصية ومراحلها"
+    ],
+    "description": [
+      "Personal goals and milestones tracker. Work locally with your own inputs.",
+      "متعقب الأهداف الشخصية ومراحلها. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: goal,milestone,completed, then run the tool.",
+      "أدخل CSV بالعناوين: goal,milestone,completed، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 947,
+    "id": "capacity-based-task-assignment-planner",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Capacity-based task assignment planner",
+      "توزيع المهام بحسب السعة المتاحة"
+    ],
+    "description": [
+      "Capacity-based task assignment planner. Work locally with your own inputs.",
+      "توزيع المهام بحسب السعة المتاحة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: task,hours,skill,priority and CSV with headers: assignee,hours,skills, then run the tool.",
+      "أدخل CSV بالعناوين: task,hours,skill,priority وCSV بالعناوين: assignee,hours,skills، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 948,
+    "id": "brainstorm-affinity-mapping-board",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Brainstorm affinity mapping board",
+      "لوحة تصنيف أفكار العصف الذهني"
+    ],
+    "description": [
+      "Brainstorm affinity mapping board. Work locally with your own inputs.",
+      "لوحة تصنيف أفكار العصف الذهني. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide CSV with headers: item,category, then run the tool.",
+      "أدخل CSV بالعناوين: item,category، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 949,
+    "id": "mind-map-builder",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Mind map builder",
+      "إنشاء خريطة ذهنية من مخطط هرمي"
+    ],
+    "description": [
+      "Mind map builder. Work locally with your own inputs.",
+      "إنشاء خريطة ذهنية من مخطط هرمي. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide One topic per line, indent by two spaces for each level, then run the tool.",
+      "أدخل موضوع لكل سطر، مسافتان لكل مستوى، ثم شغّل الأداة."
+    ],
+    "keywords": "Productivity and planning"
+  },
+  {
+    "number": 950,
+    "id": "simple-process-flowchart-builder",
+    "group": "organize",
+    "category": "general",
+    "name": [
+      "Simple process flowchart builder",
+      "إنشاء مخطط تدفق للعمليات"
+    ],
+    "description": [
+      "Simple process flowchart builder. Work locally with your own inputs.",
+      "إنشاء مخطط تدفق للعمليات. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide One transition per line: From -> To, then run the tool.",
+      "أدخل انتقال لكل سطر: من -> إلى، ثم شغّل الأداة."
     ],
     "keywords": "Productivity and planning"
   },
@@ -14136,6 +18031,63 @@
     "keywords": "Documents and printable forms"
   },
   {
+    "number": 970,
+    "id": "printable-notebook-paper-generator",
+    "group": "technical",
+    "category": "design",
+    "name": [
+      "Printable notebook paper generator",
+      "مولد ورق دفتر للطباعة"
+    ],
+    "description": [
+      "Download a measurement-scale SVG for printing at 100% or Actual size.",
+      "نزّل SVG بمقياس حقيقي للطباعة بنسبة ١٠٠٪ أو بالحجم الفعلي."
+    ],
+    "instructions": [
+      "Provide Paper size and Line spacing (mm), then run the tool.",
+      "أدخل حجم الورق وتباعد الخطوط (مم)، ثم شغّل الأداة."
+    ],
+    "keywords": "Documents and printable forms"
+  },
+  {
+    "number": 971,
+    "id": "graph-paper-generator",
+    "group": "technical",
+    "category": "design",
+    "name": [
+      "Graph paper generator",
+      "مولد ورق رسم بياني للطباعة"
+    ],
+    "description": [
+      "Download a measurement-scale SVG for printing at 100% or Actual size.",
+      "نزّل SVG بمقياس حقيقي للطباعة بنسبة ١٠٠٪ أو بالحجم الفعلي."
+    ],
+    "instructions": [
+      "Provide Paper size and Line spacing (mm), then run the tool.",
+      "أدخل حجم الورق وتباعد الخطوط (مم)، ثم شغّل الأداة."
+    ],
+    "keywords": "Documents and printable forms"
+  },
+  {
+    "number": 972,
+    "id": "music-staff-paper-generator",
+    "group": "technical",
+    "category": "design",
+    "name": [
+      "Music staff paper generator",
+      "مولد ورق مدرج موسيقي للطباعة"
+    ],
+    "description": [
+      "Download a measurement-scale SVG for printing at 100% or Actual size.",
+      "نزّل SVG بمقياس حقيقي للطباعة بنسبة ١٠٠٪ أو بالحجم الفعلي."
+    ],
+    "instructions": [
+      "Provide Paper size and Line spacing (mm), then run the tool.",
+      "أدخل حجم الورق وتباعد الخطوط (مم)، ثم شغّل الأداة."
+    ],
+    "keywords": "Documents and printable forms"
+  },
+  {
     "number": 973,
     "id": "blank-rubric-template-generator",
     "group": "design",
@@ -14212,6 +18164,25 @@
     "keywords": "Web publishing and SEO"
   },
   {
+    "number": 977,
+    "id": "open-graph-social-previewer",
+    "group": "publishing",
+    "category": "developer",
+    "name": [
+      "Open Graph social previewer",
+      "معاينة بطاقة المشاركة Open Graph"
+    ],
+    "description": [
+      "Preview the Open Graph title, description and domain. Image URLs are reported without fetching external images.",
+      "عاين عنوان Open Graph ووصفه ونطاقه. يُعرض رابط الصورة دون جلب صور خارجية."
+    ],
+    "instructions": [
+      "Provide HTML source and Page URL, then run the tool.",
+      "أدخل شيفرة HTML ورابط الصفحة، ثم شغّل الأداة."
+    ],
+    "keywords": "Web publishing and SEO"
+  },
+  {
     "number": 978,
     "id": "open-graph-tag-generator",
     "group": "design",
@@ -14265,6 +18236,25 @@
     "instructions": [
       "Provide Language tag | absolute URL, one row per language, then run the tool.",
       "أدخل رمز اللغة | العنوان الكامل، سطر لكل لغة، ثم شغّل الأداة."
+    ],
+    "keywords": "Web publishing and SEO"
+  },
+  {
+    "number": 981,
+    "id": "hreflang-reciprocity-checker-for-supplied-pages",
+    "group": "publishing",
+    "category": "developer",
+    "name": [
+      "Hreflang reciprocity checker for supplied pages",
+      "فحص روابط hreflang المتبادلة للصفحات المدخلة"
+    ],
+    "description": [
+      "Hreflang reciprocity checker for supplied pages. Work locally with your own inputs.",
+      "فحص روابط hreflang المتبادلة للصفحات المدخلة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide JSON array of {url, html} pages, then run the tool.",
+      "أدخل مصفوفة JSON من الصفحات {url, html}، ثم شغّل الأداة."
     ],
     "keywords": "Web publishing and SEO"
   },
@@ -14440,6 +18430,63 @@
     "keywords": "Web publishing and SEO"
   },
   {
+    "number": 991,
+    "id": "rss-feed-generator",
+    "group": "publishing",
+    "category": "developer",
+    "name": [
+      "RSS feed generator",
+      "مولد موجز RSS"
+    ],
+    "description": [
+      "RSS feed generator. Work locally with your own inputs.",
+      "مولد موجز RSS. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide Feed title, Site URL, Feed description, and CSV with headers, then run the tool.",
+      "أدخل عنوان الموجز وعنوان الموقع ووصف الموجز وبيانات CSV مع رؤوس، ثم شغّل الأداة."
+    ],
+    "keywords": "Web publishing and SEO"
+  },
+  {
+    "number": 992,
+    "id": "rss-feed-validator",
+    "group": "publishing",
+    "category": "developer",
+    "name": [
+      "RSS feed validator",
+      "التحقق من موجز RSS"
+    ],
+    "description": [
+      "RSS feed validator. Work locally with your own inputs.",
+      "التحقق من موجز RSS. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide RSS 2.0 XML, then run the tool.",
+      "أدخل ملف RSS 2.0 XML، ثم شغّل الأداة."
+    ],
+    "keywords": "Web publishing and SEO"
+  },
+  {
+    "number": 993,
+    "id": "rss-and-atom-feed-converter",
+    "group": "publishing",
+    "category": "developer",
+    "name": [
+      "RSS and Atom feed converter",
+      "التحويل بين موجزَي RSS وAtom"
+    ],
+    "description": [
+      "RSS and Atom feed converter. Work locally with your own inputs.",
+      "التحويل بين موجزَي RSS وAtom. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide RSS 2.0 or Atom XML, Output format, and Default date for undated entries (ISO 8601), then run the tool.",
+      "أدخل XML بصيغة RSS 2.0 أو Atom وصيغة الإخراج وتاريخ افتراضي للبنود غير المؤرخة، ثم شغّل الأداة."
+    ],
+    "keywords": "Web publishing and SEO"
+  },
+  {
     "number": 994,
     "id": "web-app-manifest-generator",
     "group": "design",
@@ -14474,6 +18521,25 @@
     "instructions": [
       "Provide Pasted HTML source, then run the tool.",
       "أدخل شيفرة HTML ملصقة، ثم شغّل الأداة."
+    ],
+    "keywords": "Web publishing and SEO"
+  },
+  {
+    "number": 996,
+    "id": "internal-link-graph-from-supplied-pages",
+    "group": "publishing",
+    "category": "developer",
+    "name": [
+      "Internal link graph from supplied pages",
+      "إنشاء رسم الروابط الداخلية من صفحات مدخلة"
+    ],
+    "description": [
+      "Internal link graph from supplied pages. Work locally with your own inputs.",
+      "إنشاء رسم الروابط الداخلية من صفحات مدخلة. استخدم مدخلاتك محليًا."
+    ],
+    "instructions": [
+      "Provide JSON array of {url, html} pages, then run the tool.",
+      "أدخل مصفوفة JSON من الصفحات {url, html}، ثم شغّل الأداة."
     ],
     "keywords": "Web publishing and SEO"
   },

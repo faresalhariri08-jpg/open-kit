@@ -35,8 +35,8 @@ const imageInput = files(p('PNG or JPEG image', 'صورة PNG أو JPEG'), '.png
 const pngFormats = imageInput.accept ?? ''
 const inputMultiple = files(p('PNG or JPEG images', 'صور PNG أو JPEG'), pngFormats, true)
 const maxPixels = 6_000_000
-type PixelImage = { width: number; height: number; data: Uint8ClampedArray }
-type RGBA = [number, number, number, number]
+export type PixelImage = { width: number; height: number; data: Uint8ClampedArray }
+export type RGBA = [number, number, number, number]
 const pixel = (bytes: ArrayLike<number>, offset: number): RGBA => [
   bytes[offset],
   bytes[offset + 1],
@@ -56,13 +56,13 @@ function checkedArea(width: number, height: number) {
   }
   return width * height
 }
-function fromSource(width: number, height: number, source: (x: number, y: number) => RGBA) {
+export function fromSource(width: number, height: number, source: (x: number, y: number) => RGBA) {
   const size = checkedArea(width, height)
   const data = new Uint8ClampedArray(size * 4)
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) data.set(source(x, y), (y * width + x) * 4)
   return { width, height, data }
 }
-function at(img: PixelImage, x: number, y: number, background: RGBA = clear): RGBA {
+export function at(img: PixelImage, x: number, y: number, background: RGBA = clear): RGBA {
   return x < 0 || y < 0 || x >= img.width || y >= img.height ? background : pixel(img.data, (y * img.width + x) * 4)
 }
 function clampedAt(img: PixelImage, x: number, y: number) {
@@ -178,7 +178,7 @@ export function decode(image: Uint8Array): PixelImage {
     return [read(0), read(1), read(2), channels === 4 ? read(3) : transparent ? 0 : 255]
   })
 }
-async function image(file: File) {
+export async function image(file: File) {
   return decode(new Uint8Array(await file.arrayBuffer()))
 }
 const png = (image: PixelImage, level: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 = 5) =>
@@ -186,20 +186,20 @@ const png = (image: PixelImage, level: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 = 5
 const basis = fromSource(2, 2, (x, y) =>
   x === 0 && y === 0 ? [255, 0, 0, 255] : x === 1 && y === 0 ? [0, 255, 0, 255] : x === 0 ? [0, 0, 255, 255] : clear,
 )
-function fixture(img = basis) {
+export function fixture(img = basis) {
   return new File([new Uint8Array(png(img))], 'example.png', { type: 'image/png' })
 }
 function dimensions(img: PixelImage) {
   return img.width + ' × ' + img.height + ' px'
 }
-function output(img: PixelImage, title: string): Output {
+export function output(img: PixelImage, title: string): Output {
   return {
     text: dimensions(img),
     file: { name: title + '.png', blob: new Blob([new Uint8Array(png(img))], { type: 'image/png' }) },
     preview: true,
   }
 }
-function zip(data: Record<string, Uint8Array>, title: string) {
+export function zip(data: Record<string, Uint8Array>, title: string) {
   const total = Object.values(data).reduce((sum, item) => sum + item.byteLength, 0)
   if (total > 48 * 1024 ** 2) invalid('Try smaller images.', 'جرّب صورًا أصغر.')
   return {
@@ -210,7 +210,7 @@ function zip(data: Record<string, Uint8Array>, title: string) {
     },
   }
 }
-function edit(
+export function edit(
   id: number,
   ar: string,
   fields: FieldSpec[],
@@ -239,7 +239,7 @@ function edit(
     },
   }
 }
-function images(
+export function images(
   id: number,
   ar: string,
   fields: FieldSpec[],

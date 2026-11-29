@@ -2,9 +2,9 @@
 
 ## Data flow
 
-The site uses local browser APIs and bundled dependencies. It contains no file upload API, analytics SDK, account, database or server-side processor. Persisted application data consists of a theme preference and lists of tool IDs. External payment, contact, affiliate, and sponsor actions require a click. A host can still log requests for pages and assets.
+The site uses local browser APIs and bundled dependencies. It contains no file upload API, analytics SDK, account, database or server-side processor. Persisted application data includes preferences, tool ID lists, and drafts users explicitly save on this device. Saved drafts may contain user-entered text and can be cleared from each supported tool. External payment, contact, affiliate, and sponsor actions require a click. A host can still log requests for pages and assets.
 
-The HTML and Cloudflare Pages headers restrict requests, workers and scripts to this origin. The policy also blocks form submissions and active object embeds. React renders user text as text. Image inputs are restricted to supported raster formats and output downloads use Blob URLs. Serve over HTTPS and review dependencies before public release.
+The HTML and Cloudflare Pages headers restrict requests, workers and scripts to this origin. The policy also blocks form submissions and active object embeds. WebAssembly compilation is enabled for the local engines. React renders user text as text. Image inputs are restricted to supported raster formats and output downloads use Blob URLs. Serve over HTTPS and review dependencies before public release.
 
 ## File encryption format
 
@@ -23,6 +23,8 @@ The HTML and Cloudflare Pages headers restrict requests, workers and scripts to 
 | Invoice | Up to 20 line items. Print export depends on the browser print dialog. |
 | Storage and timer | Preferences are device-local. Countdown state is page-local and accounts for background-tab throttling while the page remains open. |
 
-Large media and PDF tasks, code parsing, and expanded privacy tools run in a Worker with a one-minute timeout. The expanded file forms accept up to 96 MiB per field and 40 files. Individual engines impose additional limits: PDF up to 300 pages, raster output up to six megapixels, and WAV up to eight million frames. The original tools use the limits in the table. Supported video conversions copy encoded tracks into compatible containers. Browser image and audio decoders may allocate memory before client code confirms the decoded dimensions or duration. Do not open untrusted documents merely because processing is client-side. A PDF page copy is not sanitization or redaction.
+Expanded file forms accept up to 96 MiB per field and 40 files. Individual tools can impose tighter limits. Video and audio transcoding accept up to 48 MiB combined, 90 seconds per file, and video up to 1920 × 1080. Heavy media processing runs in a Worker. OCR and PDF rendering use separate engine workers, and OCR models are served locally. The PDF rendering helpers accept up to 100 pages, and image-only PDF export accepts up to 20 pages. Reviewed redaction rectangles replace pixels in a newly created PDF after rasterization. Original layers, attachments, fields and text are omitted. Review the result before sharing.
+
+FFmpeg assets are from the pinned [FFmpeg.wasm core](https://github.com/ffmpegwasm/ffmpeg.wasm/tree/v0.12.10) and are distributed under its GPL terms. The [upstream core source and build instructions](https://github.com/ffmpegwasm/ffmpeg.wasm/tree/v0.12.10/build) describe the included codecs. The bundled font used for video overlays includes its license notice. Static reference data uses the [IANA service and port registry](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml), [CIAAW abridged atomic weights](https://www.ciaaw.org/abridged-atomic-weights.htm), and [NOAA solar equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF).
 
 References: [Web Crypto AES-GCM parameters](https://developer.mozilla.org/en-US/docs/Web/API/AesGcmParams) and [Web Crypto SubtleCrypto](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto).

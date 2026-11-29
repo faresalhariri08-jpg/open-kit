@@ -1,3 +1,4 @@
+import { LiveTool } from './panels'
 import { useState, type FormEvent } from 'react'
 import { t, type Locale, type Translation } from '../registry'
 import { Action, Busy, DownloadLink, ErrorLine, Field, ResultText, say, useJob, useObjectUrl } from '../tools/ui'
@@ -62,6 +63,30 @@ export function ExpansionWorkspace({
   group: Group
 }) {
   const [inputs, setInputs] = useState<Input[]>(() => operation.fields.map(initial))
+  const [draftStatus, setDraftStatus] = useState('')
+  const draftKey = 'openkit.draft.' + operation.number
+  function draft(action: 'save' | 'load' | 'clear') {
+    try {
+      if (action === 'save') {
+        localStorage.setItem(draftKey, JSON.stringify(inputs))
+        setDraftStatus(say(locale, 'Draft saved on this device.', 'حُفظت المسودة على هذا الجهاز.'))
+      } else if (action === 'load') {
+        const item = JSON.parse(localStorage.getItem(draftKey) ?? 'null')
+        if (!Array.isArray(item) || item.length !== operation.fields.length || item.some((value) => typeof value !== 'string')) {
+          setDraftStatus(say(locale, 'No saved draft.', 'لا توجد مسودة محفوظة.'))
+          return
+        }
+        setInputs(item)
+        job.clear()
+        setDraftStatus(say(locale, 'Draft loaded.', 'حُمّلت المسودة.'))
+      } else {
+        localStorage.removeItem(draftKey)
+        setDraftStatus(say(locale, 'Saved draft cleared.', 'أُزيلت المسودة المحفوظة.'))
+      }
+    } catch {
+      setDraftStatus(say(locale, 'Draft storage unavailable.', 'تخزين المسودات غير متاح.'))
+    }
+  }
   const job = useJob<Output>(locale)
   const result = job.value
   const url = useObjectUrl(result?.file?.blob ?? null)
@@ -74,8 +99,8 @@ export function ExpansionWorkspace({
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const isolated =
-      ['image', 'audio', 'video', 'files', 'web', 'developer', 'codes', 'privacy'].includes(group) &&
-      operation.number !== 390
+      ['image', 'audio', 'video', 'files', 'web', 'developer', 'codes', 'privacy', 'transcode', 'publishing', 'photo', 'vector', 'fonts', 'animations', 'geo', 'inspection'].includes(group) &&
+      ![87, 99, 117, 390].includes(operation.number)
     void job.run(() => (isolated ? runInWorker(group, operation.number, inputs) : execute(operation, inputs)))
   }
 
@@ -151,13 +176,25 @@ export function ExpansionWorkspace({
         )}
         {job.busy && <Busy locale={locale} />}
       </div>
+      {operation.draft && (
+        <div className="toolbar">
+          <button type="button" className="button secondary" disabled={job.busy} onClick={() => draft('save')}>{say(locale, 'Save draft locally', 'احفظ مسودة محليًا')}</button>
+          <button type="button" className="button secondary" disabled={job.busy} onClick={() => draft('load')}>{say(locale, 'Load draft', 'حمّل المسودة')}</button>
+          <button type="button" className="button secondary" disabled={job.busy} onClick={() => draft('clear')}>{say(locale, 'Clear saved draft', 'امسح المسودة المحفوظة')}</button>
+          {draftStatus && <output>{draftStatus}</output>}
+        </div>
+      )}
       <ErrorLine message={job.error} />
       {result?.preview && url && (
         <img className="expansion-preview" src={url} alt={say(locale, 'Generated image', 'الصورة الناتجة')} />
       )}
+      {result?.panel && <LiveTool panel={result.panel} locale={locale} />}
       {result?.text !== undefined && <ResultText value={result.text} locale={locale} />}
-      {result?.file?.blob.type === 'audio/wav' && url && (
+      {result?.file?.blob.type.startsWith('audio/') && url && (
         <audio controls preload="metadata" src={url} aria-label={say(locale, 'Generated audio', 'الصوت الناتج')} />
+      )}
+      {result?.file?.blob.type.startsWith('video/') && url && (
+        <video className="expansion-preview" controls preload="metadata" src={url} aria-label={say(locale, 'Generated video', 'الفيديو الناتج')} />
       )}
       {result?.file && <DownloadLink url={url} name={result.file.name} locale={locale} />}
       {result?.downloads?.length ? (

@@ -1252,7 +1252,7 @@ function safeRegularPath(raw: string) {
   return archiveItem(normalized)
 }
 
-function zipFiles(data: Uint8Array) {
+export function zipFiles(data: Uint8Array) {
   let declaredBytes = 0
   let count = 0
   const content = unzipSync(data, {

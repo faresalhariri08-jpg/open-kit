@@ -139,7 +139,7 @@ export function csv(value: string, delimiter = ',') {
     invalid('Use at most 20,000 rows and 256 columns.', 'استخدم حتى ٢٠ ألف صف و٢٥٦ عمودًا.')
   return result
 }
-function rectangular(value: string) {
+export function rectangular(value: string) {
   const rows = csv(value)
   const width = rows[0].length
   if (
@@ -153,7 +153,7 @@ function rectangular(value: string) {
     )
   return rows
 }
-function csvString(rows: string[][], delimiter = ',') {
+export function csvString(rows: string[][], delimiter = ',') {
   return rows
     .map((row) =>
       row

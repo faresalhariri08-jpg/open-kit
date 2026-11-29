@@ -12,7 +12,13 @@ export type FieldSpec = {
 }
 export type Input = string | File[]
 export type Download = { blob: Blob; name: string; label?: string }
-export type Output = { text?: string; file?: Download; downloads?: Download[]; preview?: boolean }
+export type Panel =
+  | { kind: 'focus'; style: string }
+  | { kind: 'clock'; zones: string[] }
+  | { kind: 'timer'; phases: { label: string; seconds: number }[]; stopwatch?: boolean }
+  | { kind: 'typing'; phrase: string }
+  | { kind: 'ipa'; symbols: string[]; initial: string }
+export type Output = { panel?: Panel; text?: string; file?: Download; downloads?: Download[]; preview?: boolean }
 type Result = string | Output
 export type Operation = {
   number: number
@@ -23,6 +29,7 @@ export type Operation = {
   run(inputs: Input[]): Result | Promise<Result>
   prepare?: () => Input[] | Promise<Input[]>
   verify?: (output: Output) => void | Promise<void>
+  draft?: boolean
   description?: Translation
 }
 export const pair = (en: string, ar: string): Translation => [en, ar]
