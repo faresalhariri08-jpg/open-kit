@@ -78,7 +78,9 @@ function Shell({ route, theme, toggleTheme, children }: { route: Route, theme: s
     <main id="main" className="main" tabIndex={-1}>
       <div className="content">{children}
         <footer className="footer">
-          <span>Open Kit</span>
+          <span>
+            Open Kit{path === '' && <> · {label(locale, 'by', 'من إعداد')} <bdi lang="en">Fares Alhariri</bdi></>}
+          </span>
           <nav aria-label={label(locale, 'Site information', 'معلومات الموقع')}>
             {infoPages.map(page => <a key={page} href={href(locale, page)}>{t(infoNames[page], locale)}</a>)}
           </nav>
