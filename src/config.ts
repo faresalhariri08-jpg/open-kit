@@ -12,7 +12,7 @@ function email(candidate: string | undefined) {
 }
 
 export const config = {
-  contactEmail: email(import.meta.env.VITE_CONTACT_EMAIL),
+  contactEmail: email(import.meta.env.VITE_CONTACT_EMAIL || 'faresalhariri08@gmail.com'),
   supportUrl: https(import.meta.env.VITE_SUPPORT_URL),
   affiliate: { url: https(import.meta.env.VITE_AFFILIATE_URL), name: (import.meta.env.VITE_AFFILIATE_NAME || '').trim() },
   sponsor: { url: https(import.meta.env.VITE_SPONSOR_URL), name: (import.meta.env.VITE_SPONSOR_NAME || '').trim() },
