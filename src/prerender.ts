@@ -21,8 +21,8 @@ const escape = (input: string) => input.replace(/[&<>"']/g, char => ({ '&': '&am
 const absolute = (path: string) => origin + path
 
 const homeDescription: Translation = [
-  `${tools.length} free online tools for PDFs, images, audio, text, code and more. Process files locally in your browser.`,
-  `${tools.length} أداة مجانية لملفات PDF والصور والصوت والنصوص والشيفرات وغيرها. عالج ملفاتك محليًا في متصفحك.`,
+  `${tools.length} free browser tools for PDFs, images, video, code and more. Files stay on your device. Available in English and Arabic without sign-up.`,
+  `${tools.length} أداة مجانية في المتصفح لملفات PDF والصور والفيديو والشيفرات وغيرها. تبقى ملفاتك على جهازك. متاحة بالعربية والإنجليزية دون تسجيل.`,
 ]
 const descriptions: Record<string, Translation> = {
   about: ['Meet Open Kit, a free browser-based utility workspace.', 'تعرّف على Open Kit، مساحة أدوات مجانية تعمل في المتصفح.'],

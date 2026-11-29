@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
-import { ChevronRight, Clock3, Globe2, Heart, LayoutGrid, Menu, Moon, Search, ShieldCheck, Star, Sun, X } from 'lucide-react'
+import { ChevronRight, CircleDollarSign, Clock3, Code2, Globe2, Heart, LayoutGrid, Menu, Moon, Search, ShieldCheck, Star, Sun, X } from 'lucide-react'
 import { categories, href, infoNames, infoPages, popular, related, t, tools, toolsById, type Category, type Locale, type Route, type Tool, type ToolId } from './registry'
 import { icon } from './icons'
 import type { Props as ToolProps } from './tools/ui'
@@ -88,20 +88,99 @@ function Shell({ route, theme, toggleTheme, children }: { route: Route, theme: s
   </div>
 }
 
-function HeroArt() {
-  const FileIcon = icon('files')
-  const CodeIcon = icon('braces')
-  const ImageIcon = icon('image')
-  const QrIcon = icon('qr')
-  return <div className="hero-art" aria-hidden="true">
-    <div className="art-grid" />
-    <div className="art-board">
-      <div className="art-bar"><span /><span /><span /><i /></div>
-      <div className="art-icons"><div><FileIcon /></div><div><CodeIcon /></div><div><ImageIcon /></div><div><QrIcon /></div></div>
+const toolShortcuts = [
+  { id: 'scanned-pdf-ocr', detail: ['Turn a scanned page into editable text.', 'حوّل صفحة ممسوحة ضوئيًا إلى نص قابل للتحرير.'] },
+  { id: 'remove-image-metadata', detail: ['Remove embedded location and camera data.', 'أزل بيانات الموقع والكاميرا المضمّنة.'] },
+  { id: 'video-resizer', detail: ['Set the exact dimensions of a video.', 'اضبط أبعاد الفيديو بدقة.'] },
+] as const
+
+function HomeHero({ locale, search }: { locale: Locale, search: ReactNode }) {
+  const count = tools.length.toLocaleString(locale)
+  return <section className="hero" aria-labelledby="home-title">
+    <div className="hero-content">
+      <h1 id="home-title">{label(locale, count + ' free tools.', count + ' أداة مجانية.')}
+        <br /><span>{label(locale, 'Your files stay yours.', 'ملفاتك تبقى معك.')}</span>
+      </h1>
+      <p>{label(locale,
+        'Edit PDFs, images and video, format code, or get a quick calculation. It all runs in your browser, without an account.',
+        'حرّر ملفات PDF والصور والفيديو، ونسّق الشيفرات، وأنجز حساباتك بسرعة. كل ذلك في متصفحك دون حساب.')}</p>
+      {search}
+      <a className="hero-directory-link" href={href(locale, 'tools')}>
+        <LayoutGrid size={17} aria-hidden="true" />
+        {label(locale, 'Browse all tools', 'تصفّح كل الأدوات')}
+      </a>
     </div>
-    <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-    <div className="art-lock"><ShieldCheck size={29} strokeWidth={1.55} /></div>
-  </div>
+    <nav className="hero-shortcuts" aria-labelledby="home-shortcuts">
+      <h2 id="home-shortcuts">{label(locale, 'Try a tool', 'جرّب أداة')}</h2>
+      <ul>
+        {toolShortcuts.map(({ id, detail }) => {
+          const tool = toolsById.get(id)!
+          const Icon = icon(tool.icon)
+          return <li key={id}>
+            <a href={href(locale, 'tools/' + id)}>
+              <span className="hero-shortcut-icon"><Icon size={20} strokeWidth={1.7} aria-hidden="true" /></span>
+              <span><strong>{t(tool.name, locale)}</strong><span className="hero-shortcut-detail">{t(detail, locale)}</span></span>
+            </a>
+          </li>
+        })}
+      </ul>
+    </nav>
+  </section>
+}
+
+function HomeHighlights({ locale }: { locale: Locale }) {
+  const count = categoryList.length.toLocaleString(locale)
+  const highlights = [
+    {
+      Icon: ShieldCheck,
+      title: label(locale, 'Local processing', 'معالجة محلية'),
+      body: label(locale, 'Your files and inputs stay in your browser. Open Kit uses no analytics or tracking cookies.', 'تبقى ملفاتك ومدخلاتك في متصفحك. لا يستخدم Open Kit أدوات تحليل أو ملفات تعريف ارتباط للتتبّع.'),
+      link: label(locale, 'Privacy policy', 'سياسة الخصوصية'),
+      url: href(locale, 'privacy'),
+    },
+    {
+      Icon: CircleDollarSign,
+      title: label(locale, 'Free access', 'وصول مجاني'),
+      body: label(locale, 'Use every tool without signing up or paying. You can support the project voluntarily.', 'استخدم كل الأدوات دون تسجيل أو دفع. ويمكنك دعم المشروع طوعًا.'),
+      link: label(locale, 'Support options', 'خيارات الدعم'),
+      url: href(locale, 'support'),
+    },
+    {
+      Icon: Code2,
+      title: label(locale, 'Open source', 'مفتوح المصدر'),
+      body: label(locale, 'Open Kit’s source code is MIT licensed. Inspect it, suggest changes, or run your own copy.', 'الشيفرة المصدرية لـ Open Kit متاحة بترخيص MIT. يمكنك مراجعتها أو اقتراح تعديلات أو تشغيل نسختك الخاصة.'),
+      link: label(locale, 'Source on GitHub', 'الشيفرة على GitHub'),
+      url: 'https://github.com/faresalhariri08-jpg/open-kit',
+    },
+    {
+      Icon: LayoutGrid,
+      title: label(locale, count + ' categories, one search', count + ' فئة، وبحث واحد'),
+      body: label(locale, 'Find tools for documents, media, privacy, code, business, school and more from the same search box.', 'ابحث من خانة واحدة عن أدوات المستندات والوسائط والخصوصية والبرمجة والأعمال والدراسة وغيرها.'),
+    },
+    {
+      Icon: Star,
+      title: label(locale, 'Pick up where you left off', 'تابع من حيث توقفت'),
+      body: label(locale, 'Star favorites and reopen recent tools. Save drafts locally in tools that support them.', 'أضف الأدوات إلى المفضلة وعد إلى الأدوات الأخيرة. واحفظ مسوداتك محليًا في الأدوات التي تدعم ذلك.'),
+    },
+    {
+      Icon: Globe2,
+      title: label(locale, 'English and Arabic', 'الإنجليزية والعربية'),
+      body: label(locale, 'Switch languages across the site, with right-to-left layouts in Arabic. Choose light or dark mode.', 'بدّل اللغة في جميع صفحات الموقع، مع عرض من اليمين إلى اليسار بالعربية. واختر الوضع الفاتح أو الداكن.'),
+    },
+  ]
+  return <section className="directory-section home-highlights" aria-labelledby="home-highlights">
+    <h2 id="home-highlights">{label(locale, 'What makes Open Kit different', 'ما الذي يميّز Open Kit؟')}</h2>
+    <ul className="home-highlight-grid">
+      {highlights.map(({ Icon, title, body, link, url }) => <li key={title} className="home-highlight">
+        <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
+        <div>
+          <h3>{title}</h3>
+          <p>{body}</p>
+          {url && <a href={url}>{link}</a>}
+        </div>
+      </li>)}
+    </ul>
+  </section>
 }
 
 function Tile({ tool, locale, favorite, toggle }: { tool: Tool, locale: Locale, favorite: boolean, toggle: () => void }) {
@@ -127,11 +206,11 @@ function normalized(value: string) {
   return value.toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ـ/g, '')
 }
 
-function SearchBox({ locale, query, onQuery, input, ready }: { locale: Locale, query: string, onQuery: (value: string) => void, input: React.RefObject<HTMLInputElement | null>, ready: boolean }) {
+function SearchBox({ locale, query, onQuery, input, ready, home }: { locale: Locale, query: string, onQuery: (value: string) => void, input: React.RefObject<HTMLInputElement | null>, ready: boolean, home: boolean }) {
   return <div className="search-box">
     <Search size={21} aria-hidden="true" />
     <input ref={input} type="search" disabled={!ready} value={query} dir="auto" maxLength={100} aria-label={label(locale, 'Search tools', 'ابحث عن أداة')}
-      placeholder={label(locale, 'Search any tool…', 'ابحث عن أي أداة…')} onChange={event => onQuery(event.currentTarget.value)} />
+      placeholder={home ? label(locale, 'Try “merge PDF” or “QR code”', 'جرّب «دمج PDF» أو «رمز QR»') : label(locale, 'Search any tool…', 'ابحث عن أي أداة…')} onChange={event => onQuery(event.currentTarget.value)} />
     {query ? <button className="icon-button" type="button" onClick={() => { onQuery(''); input.current?.focus() }}
       aria-label={label(locale, 'Clear search', 'امسح البحث')}><X size={18} /></button> : <kbd aria-hidden="true">Ctrl K</kbd>}
   </div>
@@ -171,19 +250,11 @@ function Directory({ route, favorites, toggleFavorite, recent, ready }: Favorite
     sectionTitle.current?.focus()
   }
   const gridProps = { locale, favorites, toggleFavorite }
-  const search = <SearchBox locale={locale} query={query} onQuery={value => { setQuery(value); setPage(0) }} input={input} ready={ready} />
+  const search = <SearchBox locale={locale} query={query} onQuery={value => { setQuery(value); setPage(0) }} input={input} ready={ready} home={isHome} />
   const pageTitle = collection === 'favorites' ? label(locale, 'Favorites', 'المفضلة') : collection === 'recent' ? label(locale, 'Recently used', 'المستخدمة مؤخرًا') :
     category ? t(categories[category], locale) : label(locale, 'All tools', 'كل الأدوات')
   return <>
-    {isHome ? <section className="hero">
-      <HeroArt />
-      <div className="hero-content">
-        <div className="hero-tag"><ShieldCheck size={15} aria-hidden="true" />{label(locale, 'Free and private by design', 'أدوات مجانية تحافظ على خصوصيتك')}</div>
-        <h1>{label(locale, 'Everyday tools.', 'أدواتك اليومية.')}<br /><span>{label(locale, 'All in one place.', 'كلّها في مكان واحد.')}</span></h1>
-        <p>{label(locale, 'Work with PDFs, images, code, and more. Right in your browser.', 'اعمل على ملفات PDF والصور والشيفرات وغيرها مباشرة من متصفحك.')}</p>
-        {search}
-      </div>
-    </section> : <section className="page-intro">
+    {isHome ? <HomeHero locale={locale} search={search} /> : <section className="page-intro">
       <h1>{pageTitle}</h1>
       <p>{collection === 'favorites' ? label(locale, 'Star a tool to keep it here on this device.', 'أضف الأداة إلى المفضلة للاحتفاظ بها هنا على هذا الجهاز.') :
         collection === 'recent' ? label(locale, 'Jump back to tools you opened on this device.', 'عد بسرعة إلى الأدوات التي فتحتها على هذا الجهاز.') :
@@ -191,7 +262,7 @@ function Directory({ route, favorites, toggleFavorite, recent, ready }: Favorite
       {!collection && search}
       {collection === 'recent' && <RecentClear locale={locale} available={order.length > 0} />}
     </section>}
-    {!collection && <nav className="category-strip" aria-label={label(locale, 'Filter by category', 'تصفّح حسب الفئة')}>
+    {!collection && (!isHome || !terms.length) && <nav className="category-strip" aria-label={label(locale, 'Filter by category', 'تصفّح حسب الفئة')}>
       <a className={!category ? 'selected' : ''} href={href(locale, 'tools')}><LayoutGrid size={15} />{label(locale, 'All tools', 'كل الأدوات')}</a>
       {categoryList.map(key => { const Icon = icon(key); return <a key={key} className={category === key ? 'selected' : ''} href={href(locale, 'categories/' + key)}><Icon size={15} />{t(categories[key], locale)}</a> })}
     </nav>}
@@ -205,6 +276,7 @@ function Directory({ route, favorites, toggleFavorite, recent, ready }: Favorite
       <div className="section-head"><h2>{label(locale, 'Recently used', 'المستخدمة مؤخرًا')}</h2><a href={href(locale, 'recent')}>{label(locale, 'View history', 'عرض السجل')}</a></div>
       <ToolGrid items={recent.slice(0, 3).map(byId)} {...gridProps} />
     </section>}
+    {isHome && !terms.length && <HomeHighlights locale={locale} />}
     <section className="directory-section">
       <div className="section-head"><h2 tabIndex={-1} ref={sectionTitle}>{terms.length ? label(locale, 'Search results', 'نتائج البحث') : isHome ? label(locale, 'All tools', 'كل الأدوات') :
         collection ? label(locale, 'Saved tools', 'الأدوات المحفوظة') : label(locale, 'Available tools', 'الأدوات المتاحة')}</h2>
@@ -296,7 +368,7 @@ function Information({ route }: { route: Route }) {
     ],
     privacy: [
       l('The tools process files and inputs in your browser. The application sends neither to a server and does not use analytics, tracking cookies or embedded ad scripts.', 'تعالج الأدوات الملفات والمدخلات داخل متصفحك دون إرسالها إلى خادم. لا يستخدم التطبيق التحليلات أو ملفات تعريف الارتباط للتتبع أو سكربتات إعلانية مضمّنة.'),
-      l('This browser stores your theme, favorite tool IDs and recently opened tool IDs locally. Clear the site’s browser data to remove these settings. Text, files and passphrases are held for the active session and are not saved by the application.', 'يخزّن المتصفح المظهر ومعرّفات الأدوات المفضلة والمفتوحة مؤخرًا محليًا. امسح بيانات الموقع من المتصفح لإزالة هذه الإعدادات. تبقى النصوص والملفات وعبارات المرور للجلسة الحالية ولا يحفظها التطبيق.'),
+      l('This browser stores your theme, favorite tool IDs and recently opened tool IDs locally. Clear the site’s browser data to remove these settings. Your files and passphrases are used only during the active session. Supported tools can store text drafts in this browser when you choose to save them.', 'يخزّن المتصفح المظهر ومعرّفات الأدوات المفضلة والمفتوحة مؤخرًا محليًا. امسح بيانات الموقع من المتصفح لإزالة هذه الإعدادات. تُستخدم ملفاتك وعبارات المرور خلال الجلسة الحالية فقط. ويمكن للأدوات التي تدعم المسودات تخزين النص في هذا المتصفح عندما تختار حفظه.'),
       l('Hosting providers may log page requests and connection metadata. If you follow a support or partner link, that service applies its own privacy policy.', 'قد يسجّل مزوّدو الاستضافة طلبات الصفحات وبيانات الاتصال. عند فتح رابط دعم أو شريك، تسري سياسة الخصوصية الخاصة بالخدمة الخارجية.'),
     ],
     terms: [

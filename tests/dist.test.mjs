@@ -20,7 +20,7 @@ test('all static routes include localized metadata, page content, working intern
   for (const file of files) {
     const html = await readFile(file, 'utf8')
     assert.match(html, /<html lang="(?:en" dir="ltr|ar" dir="rtl)"/, file)
-    assert.match(html, /<h1>/, file)
+    assert.match(html, /<h1(?:\s[^>]*)?>/, file)
     assert.match(html, /name="description"/, file)
     assert.match(html, /Content-Security-Policy/, file)
     assert.match(html, /script-src 'self' 'wasm-unsafe-eval';/, file)
