@@ -31,6 +31,10 @@ export const groups = {
   publishing: () => import('./publishing'),
   activities: () => import('./activities'),
   organize: () => import('./organize'),
+  measurements: () => import('./measurements'),
+  probability: () => import('./probability'),
+  spreadsheetMetrics: () => import('./spreadsheet-metrics'),
+  appliedModels: () => import('./applied-models'),
   planning: () => import('./planning'),
 } satisfies Record<string, () => Promise<{ operations: Operation[] }>>
 

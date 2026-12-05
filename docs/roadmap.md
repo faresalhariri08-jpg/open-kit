@@ -1,6 +1,6 @@
 # Expansion roadmap
 
-Open Kit currently lists 1,000 operational tools. The numbered catalog tracks 1,000 proposals, of which 997 map to working routes. Three original utilities add routes beyond the numbered proposals.
+Open Kit currently lists 1,500 operational tools. The numbered catalog tracks 1,500 proposals, of which 1,497 map to working routes. Three original utilities add routes beyond the numbered proposals.
 
 | Deferred catalog entry | Dependency |
 | --- | --- |

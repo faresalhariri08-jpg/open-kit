@@ -1,14 +1,22 @@
 import { readFile, writeFile } from 'node:fs/promises'
-import catalog from '../src/expansion/catalog.json' with { type: 'json' }
+import savedCatalog from '../src/expansion/catalog.json' with { type: 'json' }
 import { groups, type Group } from '../src/expansion/groups'
 
+const modules = await Promise.all(
+  Object.entries(groups).map(async ([group, load]) => [group, await load()] as const),
+)
+const familyEntries = modules.flatMap(([, module]) => 'catalog' in module ? module.catalog : [])
+const generated = new Map(familyEntries.map((item) => [item.id, item]))
+if (generated.size !== familyEntries.length) throw new Error('Duplicate tool family catalog entry')
+const catalog = [...savedCatalog.filter((item) => !generated.has(item.id)), ...familyEntries]
+  .sort((a, b) => a.id - b.id)
 const index = new Map(catalog.map((item) => [item.id, item]))
-if (index.size !== 1000 || catalog.some((item, i) => item.id !== i + 1)) throw new Error('Invalid catalog sequence')
+if (index.size !== 1500 || catalog.some((item, i) => item.id !== i + 1)) throw new Error('Invalid catalog sequence')
 const registered = new Set<number>()
 const slugs = new Set<string>()
 const output = []
-for (const [group, load] of Object.entries(groups)) {
-  for (const operation of (await load()).operations) {
+for (const [group, module] of modules) {
+  for (const operation of module.operations) {
     const item = index.get(operation.number)
     if (!item || registered.has(item.id) || !operation.arabic || !operation.expected) {
       throw new Error('Missing or duplicate definition for catalog entry ' + operation.number)
@@ -53,12 +61,14 @@ for (const [group, load] of Object.entries(groups)) {
   }
 }
 output.sort((left, right) => left.number - right.number)
+const source = new URL('../src/expansion/catalog.json', import.meta.url)
+const catalogContent = JSON.stringify(catalog) + '\n'
 const target = new URL('../src/expansion/metadata.json', import.meta.url)
 const content = JSON.stringify(output, null, 2) + '\n'
 if (process.argv.includes('--check')) {
-  if ((await readFile(target, 'utf8')) !== content)
+  if ((await readFile(target, 'utf8')) !== content || (await readFile(source, 'utf8')) !== catalogContent)
     throw new Error('Regenerate tool metadata with npm run catalog:generate.')
 } else {
-  await writeFile(target, content)
+  await Promise.all([writeFile(source, catalogContent), writeFile(target, content)])
 }
 console.log(output.length + ' expansion tools registered.')
