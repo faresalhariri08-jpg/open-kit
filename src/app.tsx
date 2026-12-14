@@ -3,7 +3,7 @@ import { ChevronRight, CircleDollarSign, Clock3, Code2, Globe2, Heart, LayoutGri
 import { categories, href, infoNames, infoPages, popular, related, t, tools, toolsById, type Category, type Locale, type Route, type Tool, type ToolId } from './registry'
 import { icon } from './icons'
 import type { Props as ToolProps } from './tools/ui'
-import { config } from './config'
+import { config, SUPPORT_LINKS } from './config'
 
 const categoryList = Object.keys(categories) as Category[]
 const validIds = new Set<string>(tools.map(tool => tool.id))
@@ -90,43 +90,248 @@ function Shell({ route, theme, toggleTheme, children }: { route: Route, theme: s
   </div>
 }
 
-const toolShortcuts = [
-  { id: 'scanned-pdf-ocr', detail: ['Turn a scanned page into editable text.', 'حوّل صفحة ممسوحة ضوئيًا إلى نص قابل للتحرير.'] },
-  { id: 'remove-image-metadata', detail: ['Remove embedded location and camera data.', 'أزل بيانات الموقع والكاميرا المضمّنة.'] },
-  { id: 'video-resizer', detail: ['Set the exact dimensions of a video.', 'اضبط أبعاد الفيديو بدقة.'] },
-] as const
+function BurgundyDepth() {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const canvas = ref.current
+    if (!canvas) return
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' })
+    if (!gl) return
+    const compile = (type: number, source: string) => {
+      const shader = gl.createShader(type)!
+      gl.shaderSource(shader, source)
+      gl.compileShader(shader)
+      return shader
+    }
+    const program = gl.createProgram()!
+    gl.attachShader(program, compile(gl.VERTEX_SHADER,
+      'attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }'))
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, `
+      precision highp float;
+      uniform vec2 uRes; uniform float uTime; uniform vec2 uPointer;
+      uniform float uScroll; uniform float uLight;
+      float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float noise(vec2 p) {
+        vec2 i = floor(p), f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+                   mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+      }
+      float fbm(vec2 p) {
+        float v = 0.0, a = 0.55;
+        for (int i = 0; i < 5; i++) { v += a * noise(p); p = p * 2.03 + vec2(17.3, 9.1); a *= 0.5; }
+        return v;
+      }
+      void main() {
+        vec2 uv = gl_FragCoord.xy / uRes;
+        float aspect = uRes.x / uRes.y;
+        vec2 p = vec2(uv.x * aspect, uv.y);
+        float t = uTime * 0.045;
+        vec2 pointer = vec2(uPointer.x * aspect, uPointer.y);
+        float pull = exp(-2.6 * distance(p, pointer));
+        vec2 warp = vec2(fbm(p * 1.6 + t), fbm(p * 1.6 - t + 4.7));
+        float silk = fbm(p * 2.2 + warp * 1.9 + vec2(t * 0.7, -t * 0.45) + pull * 0.55);
+        float bands = 0.5 + 0.5 * sin(silk * 6.2831 + (uv.x - uv.y) * 2.2 - t * 2.0);
+        float depth = clamp(silk * 0.82 + bands * 0.28 + pull * 0.18, 0.0, 1.0);
+        depth = mix(depth, depth * 0.55, uScroll * 0.65);
+        vec3 black = vec3(0.0);
+        vec3 deepest = vec3(0.180, 0.0, 0.043);
+        vec3 deep = vec3(0.290, 0.0, 0.075);
+        vec3 mid = vec3(0.369, 0.0, 0.094);
+        vec3 burgundy = vec3(0.502, 0.0, 0.125);
+        vec3 dark = mix(black, deepest, smoothstep(0.05, 0.38, depth));
+        dark = mix(dark, deep, smoothstep(0.34, 0.58, depth));
+        dark = mix(dark, mid, smoothstep(0.56, 0.78, depth));
+        dark = mix(dark, burgundy, smoothstep(0.76, 0.98, depth));
+        float vignette = smoothstep(1.25, 0.25, distance(uv, vec2(0.5, 0.42)));
+        dark *= 0.55 + 0.45 * vignette;
+        vec3 light = mix(vec3(1.0), burgundy, clamp(depth * 0.42, 0.0, 0.42));
+        light = mix(light, mid, smoothstep(0.72, 1.0, depth) * 0.25);
+        gl_FragColor = vec4(mix(dark, light, uLight), 1.0);
+      }`))
+    gl.linkProgram(program)
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+    gl.useProgram(program)
+    const buffer = gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+    const position = gl.getAttribLocation(program, 'p')
+    gl.enableVertexAttribArray(position)
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0)
+    const uniform = (name: string) => gl.getUniformLocation(program, name)
+    const uRes = uniform('uRes'), uTime = uniform('uTime'), uPointer = uniform('uPointer')
+    const uScroll = uniform('uScroll'), uLight = uniform('uLight')
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const pointerTarget = { x: 0.72, y: 0.68 }
+    const pointer = { ...pointerTarget }
+    let scroll = 0, light = document.documentElement.dataset.theme === 'light' ? 1 : 0
+    let lightTarget = light, visible = true, frame = 0
+    const started = performance.now()
+    function resize() {
+      const scale = Math.min(window.devicePixelRatio || 1, 1.5) * 0.8
+      const width = Math.max(1, Math.round(canvas!.clientWidth * scale))
+      const height = Math.max(1, Math.round(canvas!.clientHeight * scale))
+      if (canvas!.width !== width || canvas!.height !== height) {
+        canvas!.width = width
+        canvas!.height = height
+        gl!.viewport(0, 0, width, height)
+      }
+    }
+    function draw(now: number) {
+      resize()
+      pointer.x += (pointerTarget.x - pointer.x) * 0.045
+      pointer.y += (pointerTarget.y - pointer.y) * 0.045
+      light += (lightTarget - light) * 0.06
+      gl!.uniform2f(uRes, canvas!.width, canvas!.height)
+      gl!.uniform1f(uTime, reduced ? 14 : (now - started) / 1000)
+      gl!.uniform2f(uPointer, pointer.x, pointer.y)
+      gl!.uniform1f(uScroll, scroll)
+      gl!.uniform1f(uLight, light)
+      gl!.drawArrays(gl!.TRIANGLES, 0, 3)
+    }
+    function loop(now: number) {
+      draw(now)
+      if (visible && !document.hidden && !reduced) frame = requestAnimationFrame(loop)
+    }
+    function start() {
+      cancelAnimationFrame(frame)
+      if (reduced) draw(performance.now())
+      else if (visible && !document.hidden) frame = requestAnimationFrame(loop)
+    }
+    function onPointer(event: PointerEvent) {
+      const rect = canvas!.getBoundingClientRect()
+      if (!rect.width || !rect.height) return
+      pointerTarget.x = Math.min(1.2, Math.max(-0.2, (event.clientX - rect.left) / rect.width))
+      pointerTarget.y = Math.min(1.2, Math.max(-0.2, 1 - (event.clientY - rect.top) / rect.height))
+    }
+    function onScroll() {
+      const height = canvas!.clientHeight || 1
+      scroll = Math.min(1, Math.max(0, window.scrollY / height))
+      if (reduced) draw(performance.now())
+    }
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting
+      start()
+    }, { threshold: 0 })
+    observer.observe(canvas)
+    const themeObserver = new MutationObserver(() => {
+      lightTarget = document.documentElement.dataset.theme === 'light' ? 1 : 0
+      if (reduced) { light = lightTarget; draw(performance.now()) }
+    })
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    window.addEventListener('pointermove', onPointer, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', start)
+    document.addEventListener('visibilitychange', start)
+    onScroll()
+    start()
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      themeObserver.disconnect()
+      window.removeEventListener('pointermove', onPointer)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', start)
+      document.removeEventListener('visibilitychange', start)
+      gl.deleteBuffer(buffer)
+      gl.deleteProgram(program)
+    }
+  }, [])
+  return <canvas ref={ref} className="hero-canvas" aria-hidden="true" />
+}
 
 function HomeHero({ locale, search }: { locale: Locale, search: ReactNode }) {
   const count = tools.length.toLocaleString(locale)
+  const stats = [
+    [count, label(locale, 'tools', 'أداة')],
+    [categoryList.length.toLocaleString(locale), label(locale, 'categories', 'فئة')],
+    [(0).toLocaleString(locale), label(locale, 'accounts', 'حسابات')],
+  ] as const
   return <section className="hero" aria-labelledby="home-title">
+    <BurgundyDepth />
     <div className="hero-content">
-      <h1 id="home-title">{label(locale, count + ' free tools.', count + ' أداة مجانية.')}
-        <br /><span>{label(locale, 'Your files stay yours.', 'ملفاتك تبقى معك.')}</span>
+      <p className="hero-eyebrow">{label(locale, 'Open Kit · Browser tools', 'Open Kit · أدوات المتصفح')}</p>
+      <h1 id="home-title">{label(locale, count + ' tools.', count + ' أداة.')}
+        {' '}<span>{label(locale, 'No account.', 'دون حساب.')}</span>
       </h1>
-      <p>{label(locale,
-        'Edit PDFs, images and video, format code, or get a quick calculation. It all runs in your browser, without an account.',
-        'حرّر ملفات PDF والصور والفيديو، ونسّق الشيفرات، وأنجز حساباتك بسرعة. كل ذلك في متصفحك دون حساب.')}</p>
+      <p className="hero-lede">{label(locale,
+        'PDFs, images, video, code and calculations — processed locally in your browser. Your files stay yours.',
+        'ملفات PDF والصور والفيديو والشيفرات والحسابات — تُعالج محليًا في متصفحك. ملفاتك تبقى معك.')}</p>
       {search}
-      <a className="hero-directory-link" href={href(locale, 'tools')}>
-        <LayoutGrid size={17} aria-hidden="true" />
-        {label(locale, 'Browse all tools', 'تصفّح كل الأدوات')}
-      </a>
+      <div className="hero-ctas">
+        <a className="button primary" href={href(locale, 'tools')}>
+          <LayoutGrid size={17} aria-hidden="true" />{label(locale, 'Browse all tools', 'تصفّح كل الأدوات')}
+        </a>
+        <a className="button hero-support" href={href(locale, 'support')}>
+          <Heart size={17} aria-hidden="true" />{label(locale, 'Support', 'ادعم المشروع')}
+        </a>
+      </div>
+      <dl className="hero-stats">
+        {stats.map(([value, name]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}
+      </dl>
     </div>
-    <nav className="hero-shortcuts" aria-labelledby="home-shortcuts">
-      <h2 id="home-shortcuts">{label(locale, 'Try a tool', 'جرّب أداة')}</h2>
-      <ul>
-        {toolShortcuts.map(({ id, detail }) => {
-          const tool = toolsById.get(id)!
-          const Icon = icon(tool.icon)
-          return <li key={id}>
-            <a href={href(locale, 'tools/' + id)}>
-              <span className="hero-shortcut-icon"><Icon size={20} strokeWidth={1.7} aria-hidden="true" /></span>
-              <span><strong>{t(tool.name, locale)}</strong><span className="hero-shortcut-detail">{t(detail, locale)}</span></span>
-            </a>
-          </li>
+  </section>
+}
+
+function CategorySets({ locale }: { locale: Locale }) {
+  const sectionRef = useRef<HTMLElement>(null)
+  const [armed, setArmed] = useState(false)
+  useEffect(() => {
+    const root = sectionRef.current
+    if (!root) return
+    const panels = [...root.querySelectorAll('.set-panel')]
+    if (!('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      panels.forEach(panel => panel.classList.add('revealed'))
+      return
+    }
+    setArmed(true)
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed')
+          observer.unobserve(entry.target)
+        }
+      }
+    }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' })
+    panels.forEach(panel => observer.observe(panel))
+    return () => observer.disconnect()
+  }, [])
+  const numeral = (index: number) => String(index + 1).padStart(2, '0')
+  return <section ref={sectionRef} className={armed ? 'category-sets sets-armed' : 'category-sets'}
+    aria-labelledby="category-sets-title">
+    <div className="sets-head">
+      <p className="hero-eyebrow">{label(locale, 'The directory', 'الدليل')}</p>
+      <h2 id="category-sets-title">{label(locale, 'Eleven sets. One directory.', 'إحدى عشرة مجموعة. دليل واحد.')}</h2>
+    </div>
+    <div className="sets-layout">
+      <nav className="sets-rail" aria-label={label(locale, 'Tool sets', 'مجموعات الأدوات')}>
+        {categoryList.map((key, index) => <a key={key} href={'#set-' + key}
+          aria-label={numeral(index) + ' · ' + t(categories[key], locale)}>{numeral(index)}</a>)}
+      </nav>
+      <div className="sets-panels">
+        {categoryList.map((key, index) => {
+          const inCategory = tools.filter(tool => tool.category === key)
+          const Icon = icon(key)
+          return <article key={key} id={'set-' + key} className="set-panel">
+            <span className="set-ghost" aria-hidden="true">{numeral(index)}</span>
+            <div className="set-panel-main">
+              <p className="set-kicker"><Icon size={16} aria-hidden="true" />
+                {numeral(index)} / 11 · {inCategory.length.toLocaleString(locale)} {label(locale, 'tools', 'أداة')}</p>
+              <h3><a href={href(locale, 'categories/' + key)}>{t(categories[key], locale)}</a></h3>
+              <ul className="set-examples">
+                {inCategory.slice(0, 4).map(tool => <li key={tool.id}>
+                  <a href={href(locale, 'tools/' + tool.id)}>{t(tool.name, locale)}<ChevronRight size={15} aria-hidden="true" /></a>
+                </li>)}
+              </ul>
+              <a className="button secondary set-link" href={href(locale, 'categories/' + key)}>
+                {label(locale, 'Browse ' + categories[key][0], 'تصفّح ' + categories[key][1])}
+              </a>
+            </div>
+          </article>
         })}
-      </ul>
-    </nav>
+      </div>
+    </div>
   </section>
 }
 
@@ -264,10 +469,11 @@ function Directory({ route, favorites, toggleFavorite, recent, ready }: Favorite
       {!collection && search}
       {collection === 'recent' && <RecentClear locale={locale} available={order.length > 0} />}
     </section>}
-    {!collection && (!isHome || !terms.length) && <nav className="category-strip" aria-label={label(locale, 'Filter by category', 'تصفّح حسب الفئة')}>
+    {!collection && !isHome && <nav className="category-strip" aria-label={label(locale, 'Filter by category', 'تصفّح حسب الفئة')}>
       <a className={!category ? 'selected' : ''} href={href(locale, 'tools')}><LayoutGrid size={15} />{label(locale, 'All tools', 'كل الأدوات')}</a>
       {categoryList.map(key => { const Icon = icon(key); return <a key={key} className={category === key ? 'selected' : ''} href={href(locale, 'categories/' + key)}><Icon size={15} />{t(categories[key], locale)}</a> })}
     </nav>}
+    {isHome && !terms.length && <CategorySets locale={locale} />}
     {isHome && !terms.length && <section className="directory-section">
       <div className="section-head"><h2>{label(locale, 'Popular tools', 'أدوات رائجة')}</h2>
         <a className="button secondary" href={href(locale, 'tools')}>{label(locale, 'View all tools', 'عرض كل الأدوات')}</a>
@@ -356,8 +562,70 @@ function ToolPage({ tool, locale, favorites, toggleFavorite, Component, ready }:
   </>
 }
 
+const supportLabels: Record<keyof typeof SUPPORT_LINKS, string> = {
+  githubSponsors: 'GitHub Sponsors',
+  kofi: 'Ko-fi',
+  paypal: 'PayPal',
+  buyMeACoffee: 'Buy Me a Coffee',
+  crypto: 'Crypto',
+}
+
+function SupportPage({ locale }: { locale: Locale }) {
+  const l = (en: string, ar: string) => label(locale, en, ar)
+  const extraLinks = (Object.entries(SUPPORT_LINKS) as [keyof typeof SUPPORT_LINKS, string | null][])
+    .filter(([key, url]) => key !== 'githubSponsors' && url)
+  return <article className="info-page support-page">
+    <p className="hero-eyebrow">{l('Support', 'الدعم')}</p>
+    <h1>{l('Support Open Kit', 'ادعم Open Kit')}</h1>
+    <p>{l('Open Kit is free, with no account and no paywall. Every tool runs locally in your browser, and your files stay on your device. If it saves you time, here is how to help it grow.',
+      'Open Kit مجاني، دون حساب ودون جدار دفع. تعمل كل أداة محليًا في متصفحك، وتبقى ملفاتك على جهازك. إذا وفّر عليك الوقت، فهذه طرق مساعدته على النمو.')}</p>
+    <section className="support-card support-donate" aria-labelledby="support-donate-title">
+      <div className="support-card-head">
+        <h2 id="support-donate-title">{l('Donate', 'تبرّع')}</h2>
+        <span className="support-status">{l('Launching soon — in review', 'قريبًا — قيد المراجعة')}</span>
+      </div>
+      <p>{l('Donations are not open yet. GitHub Sponsors is the planned route and is currently in review; this page will be updated the moment it goes live.',
+        'التبرعات غير متاحة بعد. GitHub Sponsors هي الطريقة المخطط لها وهي قيد المراجعة حاليًا؛ وسيُحدّث هذا الصفحة فور إطلاقها.')}</p>
+      <div className="support-actions">
+        {SUPPORT_LINKS.githubSponsors &&
+          <External href={SUPPORT_LINKS.githubSponsors}>{supportLabels.githubSponsors}</External>}
+        {extraLinks.map(([key, url]) =>
+          <External key={key} href={url!}>{supportLabels[key]}</External>)}
+        {config.supportUrl &&
+          <External href={config.supportUrl}>{l('Send a voluntary tip', 'قدّم دعمًا اختياريًا')}</External>}
+      </div>
+    </section>
+    <h2 className="support-subtitle">{l('Support without money', 'ادعم دون مال')}</h2>
+    <div className="support-grid">
+      <section className="support-card">
+        <Star size={22} strokeWidth={1.7} aria-hidden="true" />
+        <h3>{l('Star the repository', 'ضع نجمة على المستودع')}</h3>
+        <p>{l('Open Kit is open source. A star on GitHub helps other people find it.',
+          'Open Kit مفتوح المصدر. نجمة على GitHub تساعد الآخرين على اكتشافه.')}</p>
+        <External href="https://github.com/faresalhariri08-jpg/open-kit">
+          {l('Star on GitHub', 'ضع نجمة على GitHub')}</External>
+      </section>
+      <section className="support-card">
+        <LayoutGrid size={22} strokeWidth={1.7} aria-hidden="true" />
+        <h3>{l('Share a tool', 'شارك أداة')}</h3>
+        <p>{l('Send someone a link to a tool they need. Every tool has its own page, in English and Arabic.',
+          'أرسل لشخص ما رابط أداة يحتاجها. لكل أداة صفحتها الخاصة بالإنجليزية والعربية.')}</p>
+        <a className="button secondary" href={href(locale, 'tools')}>{l('Browse tools to share', 'تصفّح الأدوات للمشاركة')}</a>
+      </section>
+      <section className="support-card">
+        <ShieldCheck size={22} strokeWidth={1.7} aria-hidden="true" />
+        <h3>{l('Report a problem', 'أبلغ عن مشكلة')}</h3>
+        <p>{l('Found a bug or a tool that should exist? Send the details through the Contact page.',
+          'وجدت خللًا أو أداة ينبغي أن توجد؟ أرسل التفاصيل عبر صفحة التواصل.')}</p>
+        <a className="button secondary" href={href(locale, 'contact')}>{l('Contact', 'التواصل')}</a>
+      </section>
+    </div>
+  </article>
+}
+
 function Information({ route }: { route: Route }) {
   const { locale, info } = route
+  if (info === 'support') return <SupportPage locale={locale} />
   const l = (en: string, ar: string) => label(locale, en, ar)
   const text = {
     about: [
@@ -378,16 +646,10 @@ function Information({ route }: { route: Route }) {
       l('Browser support and available memory may affect processing limits. The invoice tool generates a general-purpose document. Confirm the fields and requirements that apply to your invoices.', 'قد يؤثر دعم المتصفح والذاكرة المتاحة على حدود المعالجة. تنشئ أداة الفاتورة مستندًا عامًا. تحقق من الحقول والمتطلبات التي تنطبق على فواتيرك.'),
       l('External payment and partner services apply their own terms. Support payments are voluntary.', 'تخضع خدمات الدفع والشركاء الخارجية لشروطها الخاصة. مدفوعات الدعم اختيارية.'),
     ],
-    support: [
-      l('Open Kit keeps its essential tools free. You can help by sharing a tool with someone who needs it or reporting a problem.', 'تبقى الأدوات الأساسية في Open Kit مجانية. يمكنك المساعدة بمشاركة أداة يحتاجها شخص آخر أو بالإبلاغ عن مشكلة.'),
-      ...(!config.supportUrl ? [l('Voluntary tips will be available once a payment link is configured.', 'سيتاح الدعم المالي الاختياري عند ضبط رابط الدفع.')] : []),
-    ],
   }
   return <article className="info-page">
     <h1>{t(infoNames[info!], locale)}</h1>
     {text[info!].map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-    {info === 'support' && (config.supportUrl ? <External href={config.supportUrl}>{l('Send a voluntary tip', 'قدّم دعمًا اختياريًا')}</External> :
-      <a className="button secondary" href={href(locale, 'contact')}>{l('Contact', 'تواصل')}</a>)}
     {info === 'contact' && config.contactEmail && <a className="button secondary" href={'mailto:' + config.contactEmail}>{l('Send email', 'أرسل بريدًا إلكترونيًا')}</a>}
   </article>
 }
