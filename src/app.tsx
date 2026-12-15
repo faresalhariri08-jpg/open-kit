@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react'
-import { ChevronRight, CircleDollarSign, Clock3, Code2, Globe2, Heart, LayoutGrid, Menu, Moon, Search, ShieldCheck, Star, Sun, X } from 'lucide-react'
+import { ArrowRight, ChevronRight, CircleDollarSign, Clock3, Code2, Globe2, Heart, LayoutGrid, Menu, Moon, Search, ShieldCheck, Star, Sun, X } from 'lucide-react'
 import { categories, href, infoNames, infoPages, popular, related, t, tools, toolsById, type Category, type Locale, type Route, type Tool, type ToolId } from './registry'
 import { icon } from './icons'
 import type { Props as ToolProps } from './tools/ui'
@@ -38,11 +38,12 @@ function Shell({ route, theme, toggleTheme, children }: { route: Route, theme: s
   const [mobile, setMobile] = useState(false)
   const { locale, path } = route
   const otherLocale = locale === 'ar' ? 'en' : 'ar'
-  return <div className="shell">
+  const arrival = path === ''
+  return <div className={arrival ? 'shell arrival-shell' : 'shell'}>
     <a className="skip-link" href="#main">{label(locale, 'Skip to content', 'انتقل إلى المحتوى')}</a>
     <header className="topbar">
-      <div className="top-brand"><button type="button" className="icon-button menu-toggle" aria-expanded={mobile} aria-controls="sidebar"
-        aria-label={label(locale, 'Toggle navigation', 'إظهار أو إخفاء التنقل')} onClick={() => setMobile(!mobile)}>{mobile ? <X size={20} /> : <Menu size={20} />}</button><Brand locale={locale} /></div>
+      <div className="top-brand">{!arrival && <button type="button" className="icon-button menu-toggle" aria-expanded={mobile} aria-controls="sidebar"
+        aria-label={label(locale, 'Toggle navigation', 'إظهار أو إخفاء التنقل')} onClick={() => setMobile(!mobile)}>{mobile ? <X size={20} /> : <Menu size={20} />}</button>}<Brand locale={locale} /></div>
       <nav className="top-actions" aria-label={label(locale, 'Preferences and support', 'التفضيلات والدعم')}>
         <a className="locale-switch" href={href(otherLocale, route.found ? path : '')} lang={otherLocale} hrefLang={otherLocale}>
           <Globe2 size={17} aria-hidden="true" />{otherLocale === 'ar' ? 'العربية' : 'English'}
@@ -54,7 +55,7 @@ function Shell({ route, theme, toggleTheme, children }: { route: Route, theme: s
         <SupportLink locale={locale} className="top-support" />
       </nav>
     </header>
-    <aside className={mobile ? 'sidebar open' : 'sidebar'} id="sidebar">
+    {!arrival && <aside className={mobile ? 'sidebar open' : 'sidebar'} id="sidebar">
       <nav aria-label={label(locale, 'Tools navigation', 'التنقل بين الأدوات')}>
         <div className="side-group">
           <SideLink url={href(locale, 'tools')} active={!path || path === 'tools'}><LayoutGrid size={17} />{label(locale, 'All tools', 'كل الأدوات')}</SideLink>
@@ -74,7 +75,7 @@ function Shell({ route, theme, toggleTheme, children }: { route: Route, theme: s
         <div className="side-support"><SupportLink locale={locale} /></div>
       </nav>
       <a className="side-privacy" href={href(locale, 'privacy')}><ShieldCheck size={17} aria-hidden="true" />{label(locale, 'Files stay on this device', 'تبقى ملفاتك على هذا الجهاز')}</a>
-    </aside>
+    </aside>}
     <main id="main" className="main" tabIndex={-1}>
       <div className="content">{children}
         <footer className="footer">
@@ -240,7 +241,7 @@ function BurgundyDepth() {
   return <canvas ref={ref} className="hero-canvas" aria-hidden="true" />
 }
 
-function HomeHero({ locale, search }: { locale: Locale, search: ReactNode }) {
+function HomeHero({ locale }: { locale: Locale }) {
   const count = tools.length.toLocaleString(locale)
   const stats = [
     [count, label(locale, 'tools', 'أداة')],
@@ -257,10 +258,9 @@ function HomeHero({ locale, search }: { locale: Locale, search: ReactNode }) {
       <p className="hero-lede">{label(locale,
         'PDFs, images, video, code and calculations — processed locally in your browser. Your files stay yours.',
         'ملفات PDF والصور والفيديو والشيفرات والحسابات — تُعالج محليًا في متصفحك. ملفاتك تبقى معك.')}</p>
-      {search}
       <div className="hero-ctas">
-        <a className="button primary" href={href(locale, 'tools')}>
-          <LayoutGrid size={17} aria-hidden="true" />{label(locale, 'Browse all tools', 'تصفّح كل الأدوات')}
+        <a className="button primary hero-enter" href={href(locale, 'tools')}>
+          {label(locale, 'Enter tools', 'ادخل إلى الأدوات')}<ArrowRight size={18} aria-hidden="true" className="hero-enter-arrow" />
         </a>
         <a className="button hero-support" href={href(locale, 'support')}>
           <Heart size={17} aria-hidden="true" />{label(locale, 'Support', 'ادعم المشروع')}
@@ -461,7 +461,7 @@ function Directory({ route, favorites, toggleFavorite, recent, ready }: Favorite
   const pageTitle = collection === 'favorites' ? label(locale, 'Favorites', 'المفضلة') : collection === 'recent' ? label(locale, 'Recently used', 'المستخدمة مؤخرًا') :
     category ? t(categories[category], locale) : label(locale, 'All tools', 'كل الأدوات')
   return <>
-    {isHome ? <HomeHero locale={locale} search={search} /> : <section className="page-intro">
+    {isHome ? <HomeHero locale={locale} /> : <section className="page-intro">
       <h1>{pageTitle}</h1>
       <p>{collection === 'favorites' ? label(locale, 'Star a tool to keep it here on this device.', 'أضف الأداة إلى المفضلة للاحتفاظ بها هنا على هذا الجهاز.') :
         collection === 'recent' ? label(locale, 'Jump back to tools you opened on this device.', 'عد بسرعة إلى الأدوات التي فتحتها على هذا الجهاز.') :
@@ -485,7 +485,7 @@ function Directory({ route, favorites, toggleFavorite, recent, ready }: Favorite
       <ToolGrid items={recent.slice(0, 3).map(byId)} {...gridProps} />
     </section>}
     {isHome && !terms.length && <HomeHighlights locale={locale} />}
-    <section className="directory-section">
+    {(!isHome || terms.length > 0) && <section className="directory-section">
       <div className="section-head"><h2 tabIndex={-1} ref={sectionTitle}>{terms.length ? label(locale, 'Search results', 'نتائج البحث') : isHome ? label(locale, 'All tools', 'كل الأدوات') :
         collection ? label(locale, 'Saved tools', 'الأدوات المحفوظة') : label(locale, 'Available tools', 'الأدوات المتاحة')}</h2>
         <span className="section-count" aria-live="polite">{displayed.length.toLocaleString(locale)} {label(locale, displayed.length === 1 ? 'tool' : 'tools', 'أداة')}</span>
@@ -503,7 +503,7 @@ function Directory({ route, favorites, toggleFavorite, recent, ready }: Favorite
         <span aria-live="polite">{(currentPage + 1).toLocaleString(locale)} / {pageCount.toLocaleString(locale)}</span>
         <button type="button" className="button secondary" disabled={currentPage + 1 === pageCount} onClick={() => moveTo(currentPage + 1)}>{label(locale, 'Next', 'التالي')}</button>
       </nav>}
-    </section>
+    </section>}
     {isHome && !terms.length && <PartnerLinks locale={locale} />}
   </>
 }

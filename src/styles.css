@@ -576,3 +576,60 @@ td:not(:first-child) { white-space: nowrap; }
   .set-panel, .tile, .button, .sets-rail a, .set-examples a { transition: none; }
   .sets-armed .set-panel { opacity: 1; transform: none; }
 }
+
+/* Arrival page — one black viewport, quiet nav, bottom-anchored type */
+.arrival-shell { display: block; min-block-size: 100svh; background: #000; }
+.arrival-shell .topbar {
+  position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 6;
+  background: transparent; border-block-end: 0; color: #fff;
+  padding-block: .9rem; padding-inline: clamp(1.1rem, 4vw, 3.2rem);
+}
+.arrival-shell .brand { color: #fff; }
+.arrival-shell .brand span span { color: #fff; border-block-end: 2px solid var(--burgundy); }
+.arrival-shell .locale-switch { color: rgba(255,255,255,.78); }
+.arrival-shell .locale-switch:hover, .arrival-shell .icon-button:hover { background: rgba(128,0,32,.4); color: #fff; }
+.arrival-shell .theme-toggle { border-color: rgba(255,255,255,.35); color: rgba(255,255,255,.85); }
+.arrival-shell .main { min-inline-size: 0; }
+.arrival-shell .content { max-inline-size: none; margin: 0; padding: 0; }
+.arrival-shell .content > :not(.hero):not(.footer) {
+  max-inline-size: 1420px; margin-inline: auto;
+  padding-inline: clamp(1.4rem, 4vw, 3.2rem);
+}
+.arrival-shell .footer {
+  max-inline-size: 1420px; margin-inline: auto;
+  padding-inline: clamp(1.4rem, 4vw, 3.2rem);
+}
+.arrival-shell .hero {
+  min-block-size: 100svh; margin: 0;
+  padding: clamp(5.5rem, 12vh, 8rem) clamp(1.4rem, 4vw, 3.2rem) clamp(1.4rem, 3.5vh, 2.2rem);
+  background: radial-gradient(120% 90% at 78% 8%, #5e0018 0%, #2e000b 42%, #000 78%), #000;
+  color: #fff;
+}
+:root[data-theme="light"] .arrival-shell .hero {
+  background: radial-gradient(120% 90% at 78% 8%, #5e0018 0%, #2e000b 42%, #000 78%), #000;
+  color: #fff;
+}
+.arrival-shell .hero-content {
+  max-inline-size: none; inline-size: 100%;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  min-block-size: calc(100svh - clamp(5.5rem, 12vh, 8rem) - clamp(1.4rem, 3.5vh, 2.2rem));
+}
+.arrival-shell .hero h1 { font-size: clamp(3.2rem, 11vw, 10.5rem); max-inline-size: 11ch; }
+:lang(ar) .arrival-shell .hero h1 { font-size: clamp(2.9rem, 9.5vw, 8.5rem); }
+.arrival-shell .hero-lede { margin-block: 1.5rem 1.9rem; }
+.arrival-shell .hero-ctas { margin-block-start: 0; }
+.arrival-shell .hero-ctas .button { min-block-size: 56px; padding-inline: 2.1rem; font-size: 1.05rem; font-weight: 750; }
+.arrival-shell .hero-enter { background: #fff; border-color: #fff; color: #000; }
+.arrival-shell .hero-enter:hover { background: var(--burgundy); border-color: var(--burgundy); color: #fff; }
+[dir="rtl"] .hero-enter-arrow { transform: rotate(180deg); }
+.arrival-shell .hero-support { color: #fff; border-color: rgba(255,255,255,.55); background: transparent; }
+.arrival-shell .hero-support:hover { border-color: #fff; background: rgba(128,0,32,.4); }
+.arrival-shell .hero-stats { max-inline-size: none; inline-size: 100%; margin-block-start: clamp(2.2rem, 7vh, 4.2rem); }
+@media (max-width: 740px) {
+  .arrival-shell .topbar { padding-inline: 1rem; }
+  .arrival-shell .support-link.top-support { display: none; }
+  .arrival-shell .hero { padding-inline: 1.1rem; }
+  .arrival-shell .content > :not(.hero):not(.footer), .arrival-shell .footer { padding-inline: 1rem; }
+  .arrival-shell .hero h1 { font-size: clamp(3rem, 15vw, 4.6rem); }
+  :lang(ar) .arrival-shell .hero h1 { font-size: clamp(2.7rem, 13.5vw, 4.2rem); }
+}
