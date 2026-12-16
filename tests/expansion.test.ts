@@ -11,9 +11,9 @@ const implementations = (await Promise.all(Object.values(groups).map((load) => l
 )
 const catalogById = new Map(catalog.map((entry) => [entry.id, entry]))
 
-test('the source catalog has 1500 ideas, and each listed expansion route has one implementation', () => {
-  assert.equal(catalog.length, 1500)
-  assert.equal(tools.length, 1500)
+test('the source catalog has 2000 ideas, and each listed expansion route has one implementation', () => {
+  assert.equal(catalog.length, 2000)
+  assert.equal(tools.length, 2000)
   assert.equal(toolsById.size, tools.length)
   for (const [number, id] of Object.entries(coreCoverage)) {
     assert(catalogById.has(Number(number)))

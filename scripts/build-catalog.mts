@@ -11,7 +11,7 @@ if (generated.size !== familyEntries.length) throw new Error('Duplicate tool fam
 const catalog = [...savedCatalog.filter((item) => !generated.has(item.id)), ...familyEntries]
   .sort((a, b) => a.id - b.id)
 const index = new Map(catalog.map((item) => [item.id, item]))
-if (index.size !== 1500 || catalog.some((item, i) => item.id !== i + 1)) throw new Error('Invalid catalog sequence')
+if (index.size !== 2000 || catalog.some((item, i) => item.id !== i + 1)) throw new Error('Invalid catalog sequence')
 const registered = new Set<number>()
 const slugs = new Set<string>()
 const output = []

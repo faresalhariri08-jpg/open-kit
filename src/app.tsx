@@ -127,7 +127,7 @@ function BurgundyDepth() {
         vec2 uv = gl_FragCoord.xy / uRes;
         float aspect = uRes.x / uRes.y;
         vec2 p = vec2(uv.x * aspect, uv.y);
-        float t = uTime * 0.045;
+        float t = uTime * 0.07;
         vec2 pointer = vec2(uPointer.x * aspect, uPointer.y);
         float pull = exp(-2.6 * distance(p, pointer));
         vec2 warp = vec2(fbm(p * 1.6 + t), fbm(p * 1.6 - t + 4.7));
@@ -145,7 +145,24 @@ function BurgundyDepth() {
         dark = mix(dark, mid, smoothstep(0.56, 0.78, depth));
         dark = mix(dark, burgundy, smoothstep(0.76, 0.98, depth));
         float vignette = smoothstep(1.25, 0.25, distance(uv, vec2(0.5, 0.42)));
-        dark *= 0.55 + 0.45 * vignette;
+        dark *= 0.72 + 0.28 * vignette;
+        // Glowing burgundy light pools drifting through the silk (no shapes, pure light)
+        float tt = uTime * 0.11;
+        vec2 l1 = vec2(0.78 + 0.16 * sin(tt * 0.9), 0.82 + 0.12 * cos(tt * 0.7));
+        vec2 l2 = vec2(0.18 + 0.14 * cos(tt * 0.6 + 2.1), 0.24 + 0.16 * sin(tt * 0.8 + 1.3));
+        vec2 l3 = vec2(0.55 + 0.22 * sin(tt * 0.45 + 4.0), 0.48 + 0.18 * cos(tt * 0.55));
+        float g1 = exp(-3.4 * distance(vec2(uv.x * aspect, uv.y), vec2(l1.x * aspect, l1.y)));
+        float g2 = exp(-4.2 * distance(vec2(uv.x * aspect, uv.y), vec2(l2.x * aspect, l2.y)));
+        float g3 = exp(-5.5 * distance(vec2(uv.x * aspect, uv.y), vec2(l3.x * aspect, l3.y)));
+        float breathe = 0.82 + 0.18 * sin(uTime * 0.55);
+        vec3 glowCol = vec3(0.502, 0.0, 0.125);
+        dark += glowCol * (g1 * 0.55 + g2 * 0.38 + g3 * 0.30) * breathe * (0.45 + silk);
+        // Pointer light: a soft burgundy lamp following the cursor
+        dark += glowCol * pull * pull * 0.85;
+        dark += vec3(0.29, 0.0, 0.075) * pull * 0.35;
+        // Specular sheen along silk bands
+        dark += glowCol * pow(bands, 6.0) * 0.22 * breathe;
+        dark *= 1.0 - uScroll * 0.35;
         vec3 light = mix(vec3(1.0), burgundy, clamp(depth * 0.42, 0.0, 0.42));
         light = mix(light, mid, smoothstep(0.72, 1.0, depth) * 0.25);
         gl_FragColor = vec4(mix(dark, light, uLight), 1.0);
@@ -681,6 +698,39 @@ export function App({ route, toolComponent }: { route: Route, toolComponent?: Co
     }
   }, [route.tool?.id])
   useEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
+  useEffect(() => {
+    // Glow/spotlight + scroll reveals + progress (test build animation layer)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const root = document.documentElement
+    let raf = 0
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const max = document.body.scrollHeight - innerHeight
+        root.style.setProperty('--scroll-progress', String(max > 0 ? Math.min(1, scrollY / max) : 0))
+      })
+    }
+    onScroll()
+    addEventListener('scroll', onScroll, { passive: true })
+    const targets = document.querySelectorAll('.tile, .home-highlight, .support-card, .directory-section > .section-head, .sets-head, .page-intro, .tool-intro')
+    let observer: IntersectionObserver | undefined
+    if (!reduced && 'IntersectionObserver' in window) {
+      root.classList.add('fx-armed')
+      observer = new IntersectionObserver(entries => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('inview'); observer!.unobserve(e.target) }
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })
+      targets.forEach((el, i) => { (el as HTMLElement).style.setProperty('--fx-delay', `${(i % 6) * 55}ms`); observer!.observe(el) })
+    } else targets.forEach(el => el.classList.add('inview'))
+    const onPointer = (e: PointerEvent) => {
+      const el = (e.target as HTMLElement).closest?.('.tile, .set-panel, .home-highlight, .support-card') as HTMLElement | null
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`)
+      el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`)
+    }
+    addEventListener('pointermove', onPointer, { passive: true })
+    return () => { removeEventListener('scroll', onScroll); removeEventListener('pointermove', onPointer); observer?.disconnect(); cancelAnimationFrame(raf) }
+  }, [route.path, route.tool?.id])
   function toggleFavorite(id: ToolId) {
     const updated = favorites.includes(id) ? favorites.filter(value => value !== id) : [...favorites, id]
     setFavorites(updated)

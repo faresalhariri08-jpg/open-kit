@@ -36,6 +36,11 @@ export const groups = {
   spreadsheetMetrics: () => import('./spreadsheet-metrics'),
   appliedModels: () => import('./applied-models'),
   planning: () => import('./planning'),
+  moreMedia: () => import('./more-media'),
+  moreDev: () => import('./more-dev'),
+  moreTextBusiness: () => import('./more-text-business'),
+  moreEducation: () => import('./more-education'),
+  moreGeneral: () => import('./more-general'),
 } satisfies Record<string, () => Promise<{ operations: Operation[] }>>
 
 export type Group = keyof typeof groups
