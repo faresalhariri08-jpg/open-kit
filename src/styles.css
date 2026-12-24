@@ -602,11 +602,11 @@ td:not(:first-child) { white-space: nowrap; }
 .arrival-shell .hero {
   min-block-size: 100svh; margin: 0;
   padding: clamp(5.5rem, 12vh, 8rem) clamp(1.4rem, 4vw, 3.2rem) clamp(1.4rem, 3.5vh, 2.2rem);
-  background: radial-gradient(120% 90% at 78% 8%, #5e0018 0%, #2e000b 42%, #000 78%), #000;
+  background: linear-gradient(180deg, #000 0%, transparent 30%, transparent 62%, #000 100%), radial-gradient(120% 90% at 78% 8%, #38000f 0%, #1c0007 42%, #000 78%), #000;
   color: #fff;
 }
 :root[data-theme="light"] .arrival-shell .hero {
-  background: radial-gradient(120% 90% at 78% 8%, #5e0018 0%, #2e000b 42%, #000 78%), #000;
+  background: linear-gradient(180deg, #000 0%, transparent 30%, transparent 62%, #000 100%), radial-gradient(120% 90% at 78% 8%, #38000f 0%, #1c0007 42%, #000 78%), #000;
   color: #fff;
 }
 .arrival-shell .hero-content {

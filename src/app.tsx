@@ -136,16 +136,19 @@ function BurgundyDepth() {
         float depth = clamp(silk * 0.82 + bands * 0.28 + pull * 0.18, 0.0, 1.0);
         depth = mix(depth, depth * 0.55, uScroll * 0.65);
         vec3 black = vec3(0.0);
-        vec3 deepest = vec3(0.180, 0.0, 0.043);
-        vec3 deep = vec3(0.290, 0.0, 0.075);
-        vec3 mid = vec3(0.369, 0.0, 0.094);
-        vec3 burgundy = vec3(0.502, 0.0, 0.125);
+        vec3 deepest = vec3(0.110, 0.0, 0.027);
+        vec3 deep = vec3(0.180, 0.0, 0.043);
+        vec3 mid = vec3(0.230, 0.0, 0.055);
+        vec3 burgundy = vec3(0.290, 0.0, 0.075);
         vec3 dark = mix(black, deepest, smoothstep(0.05, 0.38, depth));
         dark = mix(dark, deep, smoothstep(0.34, 0.58, depth));
         dark = mix(dark, mid, smoothstep(0.56, 0.78, depth));
         dark = mix(dark, burgundy, smoothstep(0.76, 0.98, depth));
         float vignette = smoothstep(1.25, 0.25, distance(uv, vec2(0.5, 0.42)));
-        dark *= 0.72 + 0.28 * vignette;
+        dark *= 0.45 + 0.35 * vignette;
+        // Black sections: top and bottom fall to pure black, burgundy holds the middle
+        dark *= smoothstep(0.0, 0.32, uv.y) * 0.55 + 0.45;
+        dark *= smoothstep(1.0, 0.68, uv.y) * 0.5 + 0.5;
         // Glowing burgundy light pools drifting through the silk (no shapes, pure light)
         float tt = uTime * 0.11;
         vec2 l1 = vec2(0.78 + 0.16 * sin(tt * 0.9), 0.82 + 0.12 * cos(tt * 0.7));
@@ -155,13 +158,13 @@ function BurgundyDepth() {
         float g2 = exp(-4.2 * distance(vec2(uv.x * aspect, uv.y), vec2(l2.x * aspect, l2.y)));
         float g3 = exp(-5.5 * distance(vec2(uv.x * aspect, uv.y), vec2(l3.x * aspect, l3.y)));
         float breathe = 0.82 + 0.18 * sin(uTime * 0.55);
-        vec3 glowCol = vec3(0.502, 0.0, 0.125);
-        dark += glowCol * (g1 * 0.55 + g2 * 0.38 + g3 * 0.30) * breathe * (0.45 + silk);
+        vec3 glowCol = vec3(0.290, 0.0, 0.075);
+        dark += glowCol * (g1 * 0.28 + g2 * 0.20 + g3 * 0.16) * breathe * (0.45 + silk);
         // Pointer light: a soft burgundy lamp following the cursor
-        dark += glowCol * pull * pull * 0.85;
-        dark += vec3(0.29, 0.0, 0.075) * pull * 0.35;
+        dark += glowCol * pull * pull * 0.4;
+        dark += vec3(0.18, 0.0, 0.043) * pull * 0.2;
         // Specular sheen along silk bands
-        dark += glowCol * pow(bands, 6.0) * 0.22 * breathe;
+        dark += glowCol * pow(bands, 6.0) * 0.1 * breathe;
         dark *= 1.0 - uScroll * 0.35;
         vec3 light = mix(vec3(1.0), burgundy, clamp(depth * 0.42, 0.0, 0.42));
         light = mix(light, mid, smoothstep(0.72, 1.0, depth) * 0.25);
