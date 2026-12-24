@@ -712,15 +712,35 @@ export function App({ route, toolComponent }: { route: Route, toolComponent?: Co
     }
     onScroll()
     addEventListener('scroll', onScroll, { passive: true })
-    const targets = document.querySelectorAll('.tile, .home-highlight, .support-card, .directory-section > .section-head, .sets-head, .page-intro, .tool-intro')
+    const revealSelector = '.tile, .home-highlight, .support-card, .directory-section > .section-head, .sets-head, .page-intro, .tool-intro'
     let observer: IntersectionObserver | undefined
+    let counter = 0
+    const register = (el: Element) => {
+      if (el.classList.contains('inview')) return
+      if (observer) {
+        ;(el as HTMLElement).style.setProperty('--fx-delay', `${(counter++ % 6) * 55}ms`)
+        observer.observe(el)
+      } else el.classList.add('inview')
+    }
     if (!reduced && 'IntersectionObserver' in window) {
       root.classList.add('fx-armed')
       observer = new IntersectionObserver(entries => {
         for (const e of entries) if (e.isIntersecting) { e.target.classList.add('inview'); observer!.unobserve(e.target) }
       }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })
-      targets.forEach((el, i) => { (el as HTMLElement).style.setProperty('--fx-delay', `${(i % 6) * 55}ms`); observer!.observe(el) })
-    } else targets.forEach(el => el.classList.add('inview'))
+    }
+    document.querySelectorAll(revealSelector).forEach(register)
+    // Pagination/search re-render tiles without a route change; observe
+    // dynamically added reveal targets so page 2+ tiles are not left hidden.
+    const mutations = new MutationObserver(records => {
+      for (const record of records) {
+        record.addedNodes.forEach(node => {
+          if (!(node instanceof Element)) return
+          if (node.matches(revealSelector)) register(node)
+          node.querySelectorAll(revealSelector).forEach(register)
+        })
+      }
+    })
+    mutations.observe(document.body, { childList: true, subtree: true })
     const onPointer = (e: PointerEvent) => {
       const el = (e.target as HTMLElement).closest?.('.tile, .set-panel, .home-highlight, .support-card') as HTMLElement | null
       if (!el) return
@@ -729,7 +749,7 @@ export function App({ route, toolComponent }: { route: Route, toolComponent?: Co
       el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`)
     }
     addEventListener('pointermove', onPointer, { passive: true })
-    return () => { removeEventListener('scroll', onScroll); removeEventListener('pointermove', onPointer); observer?.disconnect(); cancelAnimationFrame(raf) }
+    return () => { removeEventListener('scroll', onScroll); removeEventListener('pointermove', onPointer); observer?.disconnect(); mutations.disconnect(); cancelAnimationFrame(raf) }
   }, [route.path, route.tool?.id])
   function toggleFavorite(id: ToolId) {
     const updated = favorites.includes(id) ? favorites.filter(value => value !== id) : [...favorites, id]
