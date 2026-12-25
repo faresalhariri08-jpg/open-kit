@@ -32,9 +32,7 @@ Official Cloudflare references: [Static HTML](https://developers.cloudflare.com/
 
 ## Tool catalog
 
-Open Kit includes 1,500 tool pages per language. The 20 original routes remain available and the operation registry under `src/expansion/` maps 1,497 of the numbered proposals. Run `npm run catalog:status -- --list-pending` to view current counts and deferred entries.
-
-The 500 new pages cover 200 directed measurement conversions, 100 probability workflows, 100 CSV analytics workflows, and 100 applied calculators.
+Open Kit includes 2,000 tool pages per language (English and Arabic), across 11 categories, plus the original routes. Run `npm run catalog:status -- --list-pending` to view current counts and deferred entries.
 
 Files stay on your device. Video and audio conversion use a pinned FFmpeg WebAssembly build loaded on demand. PDFs use PDF.js and QPDF for local rendering and password operations. OCR models support English and Arabic and load from this site. The app can save drafts in browser storage when you select **Save draft locally**.
 
